@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clarke Advisory website</title>
-<meta name="claude:search" content="Website mock-up for Clarke Advisory, an AI consultancy. Visitors read about services, sort their weekly tasks in an interactive task scan, and draft a project brief. Ice blue and ink with hot pink, and a field of fine lines that untangles as the cursor moves. Also: consulting landing page, AI consultancy homepage.">
+<meta name="claude:search" content="Website mock-up for Clarke Advisory, an AI consultancy. Visitors read about services, sort their weekly tasks in an interactive task scan, and draft a project brief. Ice blue and ink with hot pink. As you scroll, a tangle of fine lines straightens, sorts into bars and fills the screen. Also: consulting landing page, AI consultancy homepage.">
 <meta name="description" content="Clarke Advisory designs, builds and tests AI systems around the way your team already works.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -28,13 +28,16 @@ p{margin:0;max-width:62ch;text-wrap:pretty}a{color:inherit}
 .logo{font-size:21px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}.logo svg{width:28px}
 .nav a:not(.logo,.btn){text-decoration:none;padding:12px 0}.nav a:not(.logo,.btn):hover{text-decoration:underline;text-underline-offset:5px}
 .nav .btn{min-height:44px;padding:0 16px}
-.hero{padding:clamp(36px,5vw,72px) max(5vw,16px) 0}
-.hero .w{display:grid;grid-template-columns:1.5fr 1fr;gap:28px 48px;align-items:end}
-.hero .w div{display:grid;gap:22px;justify-items:start}.hero p{font-size:19px}
-.field{position:relative;height:clamp(300px,46vh,500px);margin:28px calc(-1*max(5vw,16px)) 0;touch-action:pan-y}
-.field canvas{position:absolute;inset:0;width:100%;height:100%}
-.field span{position:absolute;bottom:14px;background:var(--bg);padding:3px 9px;font-size:15px}
-.field span:first-of-type{left:max(5vw,16px)}.field span:last-of-type{right:max(5vw,16px)}
+.story{height:430vh}
+.stage{position:sticky;top:65px;height:calc(100vh - 65px);height:calc(100svh - 65px);overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.scene{position:absolute;inset:0 0 auto;padding:clamp(24px,5vh,64px) max(5vw,16px) 12px;overflow:clip;pointer-events:none}
+.scene.on a{pointer-events:auto}
+.scene .w{display:grid;grid-template-columns:1.5fr 1fr;gap:20px 48px;align-items:end}
+.scene .w div{display:grid;gap:20px;justify-items:start}.scene p{font-size:19px}
+.scene h2{font-size:clamp(40px,6.4vw,84px);max-width:12ch}
+.scene.last{inset:0;display:grid;align-items:center;color:#06222e}.scene.last .w{width:100%;grid-template-columns:minmax(0,1fr)}
+.scene.last h2{max-width:14ch}.scene.last .btn{background:#06222e;color:#fff}.scene.last .btn:hover{background:#fff;color:#06222e}
 .head{display:grid;gap:18px;margin-bottom:clamp(32px,4vw,56px)}
 .svc{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
 .svc li{display:grid;grid-template-columns:1.05fr 1.5fr 200px;gap:20px 48px;align-items:center;padding:26px 0;border-top:1px solid var(--line)}
@@ -49,7 +52,8 @@ p{margin:0;max-width:62ch;text-wrap:pretty}a{color:inherit}
 .lane p{font-size:16px}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
 .steps li{border-top:2px solid var(--ink);padding-top:22px;position:relative;display:grid;gap:10px;align-content:start}
-.steps li::before{content:"";position:absolute;top:-9px;left:0;width:16px;height:16px;border-radius:50%;background:var(--ink)}.steps li:nth-child(2)::before{background:var(--hot)}
+.steps li::before{content:"";position:absolute;top:-9px;left:0;width:16px;height:16px;border-radius:50%;background:var(--ink)}.steps li::before{transition:background .2s}.steps li.hit::before{background:var(--hot)}
+.steps li::after{content:"";position:absolute;top:-4px;left:0;width:calc(100% + 32px);height:6px;background:var(--hot);transform:scaleX(var(--d,0));transform-origin:left}.steps li:last-child::after{width:100%}
 .steps small{font-size:15px;color:var(--soft)}
 .safe{background:var(--deep);color:#e4f4f9}.safe .w{display:grid;grid-template-columns:1fr 1.2fr;gap:40px 72px}
 .safe dl{margin:0}.safe dt{font:500 22px/1.2 "Funnel Display",sans-serif;padding-top:20px;border-top:1px solid #e4f4f940}.safe dd{margin:6px 0 22px;color:#b4d0db}
@@ -61,8 +65,11 @@ input,textarea{width:100%;font:16px/1.5 "Funnel Sans",system-ui,sans-serif;color
 textarea{min-height:190px;resize:vertical}
 .about{border-top:1px solid var(--line)}
 footer{background:var(--deep);color:#b4d0db;padding:40px max(5vw,16px)}footer .w{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;font-size:15px}
-@media(max-width:860px){.nav a:not(.logo,.btn){display:none}.hero .w,.pair,.safe .w,.pmd .w,.two{grid-template-columns:minmax(0,1fr)}.svc li{grid-template-columns:minmax(0,1fr) 120px}.svc svg{width:120px;height:58px;grid-column:2;grid-row:1}.svc li div{grid-column:1/-1}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}.field span{font-size:14px}}
+@media(max-width:860px){.nav a:not(.logo,.btn){display:none}.pair,.safe .w,.pmd .w,.two{grid-template-columns:minmax(0,1fr)}.svc li{grid-template-columns:minmax(0,1fr) 120px}.svc svg{width:120px;height:58px;grid-column:2;grid-row:1}.svc li div{grid-column:1/-1}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.scene .w{grid-template-columns:minmax(0,1fr)}.scene p{font-size:17px}.steps li::after{width:100%}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+/* Calm version: no scroll story, everything laid out in order. */
+@media(prefers-reduced-motion:reduce),(max-height:540px){.story{height:auto}.stage{position:static;height:auto;overflow:visible}.stage canvas{position:static;display:block;height:300px}.scene,.scene.last{position:static;padding-block:40px}.scene.last{background:var(--hot)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lane i{transition:none}}
 </style>
 </head>
@@ -72,12 +79,15 @@ footer{background:var(--deep);color:#b4d0db;padding:40px max(5vw,16px)}footer .w
 <a href="#services">Services</a><a href="#scan">Task scan</a><a href="#approach">Approach</a><a href="#about">About</a>
 <a class="btn" href="#brief">Start a brief</a></div></header>
 <main id="top">
-<section class="hero"><div class="w">
-<h1>Your team’s work, rebuilt with AI</h1>
+<section class="story" id="story"><div class="stage" id="stage">
+<canvas id="lines" role="img" aria-label="Tangled lines straighten, gather into three bars, and the pink one grows to fill the screen."></canvas>
+<div class="scene on"><div class="w"><h1>Your team’s work, rebuilt with AI</h1>
 <div><p>Clarke Advisory designs, builds and tests AI systems around the way your people already work. Then we teach your team to run them.</p>
-<a class="btn" href="#scan">Scan your team’s week</a></div></div>
-<div class="field" id="field"><canvas id="lines" role="img" aria-label="Tangled lines on the left straighten into an orderly set on the right. One pink line can be followed all the way through."></canvas><span>How work arrives</span><span>How it runs after</span></div>
-</section>
+<a class="btn" href="#scan">Scan your team’s week</a></div></div></div>
+<div class="scene"><div class="w"><h2>We follow the thread</h2><div><p>First we look at how the work really happens, and find the tasks worth fixing.</p></div></div></div>
+<div class="scene"><div class="w"><h2>Then sort what AI should do</h2><div><p>Some tasks go to AI. Some it drafts and you check. Some stay with a person.</p></div></div></div>
+<div class="scene last"><div class="w"><h2>Built around your team.<br>Tested before launch.</h2><div><a class="btn" href="#services">See how we can help</a></div></div></div>
+</div></section>
 
 <section class="band" id="services" style="background:var(--panel)"><div class="w">
 <div class="head"><h2>Six ways we can help</h2><p class="soft">Take one, or run them in order. Each is scoped before it starts, so you know what you’ll have at the end.</p></div>
@@ -130,46 +140,84 @@ footer{background:var(--deep);color:#b4d0db;padding:40px max(5vw,16px)}footer .w
 
 <script>
 {
-const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)');
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce),(max-height:540px)');
+const tasks=[['Weekly and monthly reports',5,0],['Chasing updates and reminders',3,0],['Answering repeat questions',6,1],['Writing documents and emails',7,1],['Meeting notes and actions',4,1],['Sensitive conversations',4,2],['Final decisions and sign-off',3,2]];
+const lanes=[['Hand to AI','Repeatable, low risk and easy to check.'],['AI drafts, you check','Faster with AI, but a person owns the result.'],['Keep with a person','Judgement and trust are the job.']];
+const sums=()=>lanes.map((_,l)=>tasks.reduce((a,t)=>a+(t[2]===l?t[1]:0),0));
 
-// Hero: lines run tangled up to a "lens", then in order. The lens follows the pointer.
-const cv=$('#lines'),cx=cv.getContext('2d'),box=$('#field'),N=38;
+// Opening story. Everything is drawn from one number: how far the visitor has scrolled (0 to 1).
+// Tangle, then order, then three bars (sized by the task scan), then the pink bar fills the screen.
+const cv=$('#lines'),cx=cv.getContext('2d'),story=$('#story'),stage=$('#stage'),scenes=[...stage.querySelectorAll('.scene')];
+const N=39,PINK=6,HOT='#ff2e7e',clamp=v=>Math.max(0,Math.min(1,v)),mix=(a,b,k)=>a+(b-a)*k;
+const smooth=v=>{v=clamp(v);return v*v*(3-2*v)},span=(v,a,b)=>smooth((v-a)/(b-a));
 const rnd=i=>{const v=Math.sin(i*127.1+11.7)*43758.5453;return v-Math.floor(v)};
-const seeds=[...Array(N)].map((_,i)=>({s:rnd(i),a:rnd(i+99)*6.28,f:1.4+rnd(i+50)*2.6}));
-let W=0,H=0,lens=.5,goal=.5,py=.5,goalY=.5,on=false,seen=true,raf=0;
-const ease=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)};
+const seeds=[...Array(N)].map((_,i)=>({s:rnd(i),a:rnd(i+99)*6.28,f:1.2+rnd(i+50)*2.4}));
+const order=seeds.map((_,i)=>i).filter(i=>i!==PINK).concat(PINK);
+// When each scene's words arrive and leave. One set is gone before the next appears.
+const cues=[[-2,-1,.09,.16],[.17,.25,.36,.42],[.44,.52,.68,.74],[.87,.94,2,3]];
+let W=0,H=0,gutter=16,wide=0,top0=0,top2=0,p=0,aim=0,near=.6,nearAim=.6,py=.5,pyAim=.5,bump=0,over=false,seen=true,raf=0;
+function measure(){
+  const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  const box=scenes[0].querySelector('.w').getBoundingClientRect();gutter=box.left;wide=box.width;
+  top0=still.matches?10:Math.min(H-170,Math.max(scenes[0].offsetHeight,scenes[1].offsetHeight)+6);
+  top2=still.matches?10:Math.min(H-210,scenes[2].offsetHeight+6);
+}
 function draw(t){
-  const css=getComputedStyle(document.body),ink=css.color;
+  const css=getComputedStyle(document.body),ink=css.color,fh=H-top0-24,lens=mix(near,-.45,span(p,.1,.36));
   cx.clearRect(0,0,W,H);
-  const step=Math.max(6,W/170),hot=Math.round(N*.42);
-  for(let n=0;n<=N;n++){
-    const i=n===N?hot:n;if(n===hot)continue;
-    const o=seeds[i],tidy=H*(.08+.8*i/(N-1));
+  const fill=span(p,.76,.87),slot=(H-top2-20)/3,bh=Math.min(84,slot*.5),s=sums(),big=Math.max(...s,1),step=Math.max(60,Math.min(170,W/7));
+  const bar=g=>({y:top2+slot*g+slot-bh/2-4,w:Math.max(6,wide*s[g]/big)});
+  if(fill<1)for(const i of order){
+    const g=Math.floor(i/13),j=i%13,o=seeds[i],b=bar(g),k=span(p,.43+g*.012+j*.001,.54+g*.012+j*.001),drop=g?span(p,.73+(2-g)*.01,.8+(2-g)*.01)*H:0;
+    if(drop>=H)continue;
+    const tidy=top0+fh*(.06+.88*i/(N-1)),by=b.y+(j-6)*bh/13,x0=mix(-10,gutter,k),x1=mix(W+10,gutter+b.w,k),hot=i===PINK;
     cx.beginPath();
-    for(let x=-step;x<=W+step;x+=step){
-      const u=x/W,m=1-ease((u-lens+.24)/.34);
-      const wild=H*(.48+(o.s-.5)*.72+.17*Math.sin(u*o.f*5+o.a+t*.00022)+.09*Math.sin(u*o.f*11-o.a+t*.00031));
-      let y=tidy+(wild-tidy)*m;
-      const dx=(x-lens*W)/110,dy=y-py*H;
-      y+=dy*.75*Math.exp(-dx*dx-(dy/55)**2);
-      x<0?cx.moveTo(x,y):cx.lineTo(x,y);
+    for(let q=0;q<=step;q++){
+      const x=mix(x0,x1,q/step),u=x/W,m=1-smooth((u-lens+.24)/.34);
+      const wild=top0+fh*(.5+(o.s-.5)*.62+.17*Math.sin(u*o.f*4.6+o.a+t*.00024)+.09*Math.sin(u*o.f*10-o.a+t*.00033));
+      let y=mix(tidy,wild,m);
+      if(bump>.01){const dx=(x-near*W)/110,dy=y-py*H;y+=dy*.75*bump*Math.exp(-dx*dx-(dy/55)**2)}
+      y=mix(y,by,k)+drop;
+      q?cx.lineTo(x,y):cx.moveTo(x,y);
     }
-    const h=i===hot;cx.strokeStyle=h?'#ff2e7e':ink;cx.globalAlpha=h?1:.62;cx.lineWidth=h?4:1;cx.stroke();
+    cx.strokeStyle=hot||(!g&&k>.55)?HOT:ink;cx.lineWidth=mix(hot?4:1,bh/13+1,k);cx.globalAlpha=hot?1:mix(.62,1,k);cx.stroke();cx.globalAlpha=1;
   }
-  cx.globalAlpha=1;
+  const lab=span(p,.54,.6)*(1-span(p,.69,.73));
+  if(lab>0){cx.font='500 17px "Funnel Sans",system-ui,sans-serif';cx.fillStyle=ink;
+    lanes.forEach((l,g)=>{const y=bar(g).y-bh/2-9;cx.save();cx.beginPath();cx.rect(0,y-18,W,24);cx.clip();cx.fillText(l[0],gutter,y+(1-lab)*26);cx.restore()})}
+  if(fill>0){const b=bar(0),y=mix(b.y-bh/2,0,fill),x=mix(gutter,0,fill);cx.fillStyle=HOT;cx.fillRect(x,y,mix(gutter+b.w,W,fill)-x,mix(b.y+bh/2,H,fill)-y)}
+  scenes.forEach((e,i)=>{
+    const c=cues[i],w=e.firstElementChild;if(still.matches){w.style.transform='';return}
+    const a=span(p,c[0],c[1]),z=span(p,c[2],c[3]);e.classList.toggle('on',a>.5&&z<.5);
+    w.style.transform=`translateY(${((1-a)-z)*(i===3?innerHeight:e.offsetHeight+10)}px)`;
+  });
 }
+function readScroll(){const r=story.getBoundingClientRect();aim=still.matches?0:clamp((65-r.top)/(r.height-stage.offsetHeight||1))}
 function tick(t){
-  raf=0;if(!on)goal=.5+.13*Math.sin(t*.00035);
-  lens+=(goal-lens)*.06;py+=(goalY-py)*.08;draw(t);
-  if(seen&&!still.matches)raf=requestAnimationFrame(tick);
+  raf=0;if(!over)nearAim=.6+.1*Math.sin(t*.00035);
+  p+=(aim-p)*.16;if(Math.abs(aim-p)<.0004)p=aim;
+  near+=(nearAim-near)*.06;py+=(pyAim-py)*.08;bump+=((over&&p<.4?1:0)-bump)*.08;
+  draw(t);if(seen&&!still.matches)raf=requestAnimationFrame(tick);
 }
-const go=()=>{if(still.matches)draw(0);else if(!raf&&seen)raf=requestAnimationFrame(tick)};
-const sizer=new ResizeObserver(()=>{const d=Math.min(2,devicePixelRatio||1);W=box.clientWidth;H=box.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);draw(0);go()});sizer.observe(box);
-const watcher=new IntersectionObserver(e=>{seen=e[0].isIntersecting;go()});watcher.observe(box);
-box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();on=true;goal=.18+.68*(e.clientX-r.left)/W;goalY=(e.clientY-r.top)/H});
-box.addEventListener('pointerleave',()=>on=false);
-still.addEventListener('change',go);
-const themer=new MutationObserver(()=>draw(0));themer.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+const go=()=>{if(still.matches){p=0;near=.6;bump=0;draw(0)}else if(!raf&&seen)raf=requestAnimationFrame(tick)};
+const again=()=>{measure();readScroll();draw(performance.now());go()};
+readScroll();p=aim;
+const sizer=new ResizeObserver(again);sizer.observe(stage);
+document.fonts?.ready.then(again);still.addEventListener('change',again);
+const watcher=new IntersectionObserver(e=>{seen=e[0].isIntersecting;go()});watcher.observe(stage);
+stage.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=stage.getBoundingClientRect();over=true;nearAim=.2+.66*(e.clientX-r.left)/W;pyAim=(e.clientY-r.top)/H});
+stage.addEventListener('pointerleave',()=>over=false);
+scenes[0].querySelector('a').addEventListener('focus',e=>{if(p>.1&&e.target.matches(':focus-visible'))scrollTo(0,0)});
+const themer=new MutationObserver(()=>draw(performance.now()));themer.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+// The same pink thread runs through the four steps as they scroll past.
+const steps=[...document.querySelectorAll('.steps li')];
+function thread(){
+  steps.forEach((li,i)=>{const r=li.getBoundingClientRect(),row=steps.filter(o=>Math.abs(o.offsetTop-li.offsetTop)<4),n=row.indexOf(li);
+    const run=still.matches?row.length:clamp((innerHeight*.86-r.top)/(innerHeight*.42))*row.length;
+    li.style.setProperty('--d',clamp(run-n));li.classList.toggle('hit',run>n)});
+}
+addEventListener('scroll',()=>{readScroll();thread()},{passive:true});addEventListener('resize',thread);thread();
 
 // Service drawings: p (0 to 1) is the pointer's position along the row.
 const R=n=>[...Array(n).keys()];
@@ -190,12 +238,9 @@ document.querySelectorAll('.svc li').forEach((li,k)=>{
 });
 
 // Task scan. Lane: 0 hand to AI, 1 AI drafts and a person checks, 2 keep with a person.
-const tasks=[['Weekly and monthly reports',5,0],['Chasing updates and reminders',3,0],['Answering repeat questions',6,1],['Writing documents and emails',7,1],['Meeting notes and actions',4,1],['Sensitive conversations',4,2],['Final decisions and sign-off',3,2]];
-const lanes=[['Hand to AI','Repeatable, low risk and easy to check.'],['AI drafts, you check','Faster with AI, but a person owns the result.'],['Keep with a person','Judgement and trust are the job.']];
-const sums=()=>lanes.map((_,l)=>tasks.reduce((a,t)=>a+(t[2]===l?t[1]:0),0));
 $('#tasks').innerHTML=tasks.map((t,i)=>`<div class="task"><span>${t[0]}</span><button type="button" data-i="${i}" data-d="-1" aria-label="Fewer hours: ${t[0]}">−</button><output id="h${i}"></output><button type="button" data-i="${i}" data-d="1" aria-label="More hours: ${t[0]}">+</button></div>`).join('');
 $('#lanes').innerHTML=lanes.map((l,i)=>`<div class="lane"><div><h3>${l[0]}</h3><span class="num" id="n${i}"></span></div><i id="b${i}"></i><p class="soft">${l[1]}</p></div>`).join('');
-const show=()=>{tasks.forEach((t,i)=>$('#h'+i).textContent=t[1]+' hrs');const s=sums(),all=s.reduce((a,b)=>a+b)||1;s.forEach((v,i)=>{$('#n'+i).textContent=v+' hrs';$('#b'+i).style.width=v/all*100+'%'})};
+const show=()=>{tasks.forEach((t,i)=>$('#h'+i).textContent=t[1]+' hrs');const s=sums(),all=s.reduce((a,b)=>a+b)||1;s.forEach((v,i)=>{$('#n'+i).textContent=v+' hrs';$('#b'+i).style.width=v/all*100+'%'});if(still.matches)draw(0)};
 $('#tasks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=tasks[b.dataset.i];t[1]=Math.max(0,Math.min(40,t[1]+ +b.dataset.d));show()});
 $('#use').addEventListener('click',()=>{
   const mine=lanes.map((l,i)=>l[0]+': '+(tasks.filter(t=>t[2]===i&&t[1]).map(t=>`${t[0].toLowerCase()} (${t[1]} hrs)`).join(', ')||'nothing yet')).join('\n');
