@@ -4,258 +4,116 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clarke Advisory website</title>
-<meta name="claude:search" content="Website mock-up for Clarke Advisory, an AI consultancy. Visitors read about services, sort their weekly tasks in an interactive task scan, and draft a project brief. Ice blue and ink with hot pink. As you scroll, a tangle of fine lines straightens, sorts into bars and fills the screen. Also: consulting landing page, AI consultancy homepage.">
-<meta name="description" content="Clarke Advisory designs, builds and tests AI systems around the way your team already works.">
+<meta name="claude:search" content="Shop-style website mock-up for Clarke Advisory. Visitors browse ready-made AI kits on a shelf, try a working scanner, automation builder and tracker, play a learning hub lesson, see team progress, draft a project scope and fill a basket. Ice blue and ink with hot pink, and fine lines that untangle on scroll. Also: online store, AI toolkit homepage.">
+<meta name="description" content="Ready-made kits that help your team find, build and look after its own AI automations.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e4f4f9);--soft:light-dark(#35525e,#a4c3cf);--line:light-dark(#06222e38,#e4f4f933);--panel:light-dark(#fff,#0c3140);--deep:light-dark(#06222e,#03151d);--hot:#ff2e7e;--hot-ink:light-dark(#b80a4f,#ff86b3)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Funnel Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.logo,.num{font-family:"Funnel Display","Funnel Sans",system-ui,sans-serif;font-weight:500;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1{font-size:clamp(40px,6.4vw,84px);max-width:12ch}h2{font-size:clamp(32px,4.4vw,52px);max-width:18ch}h3{font-size:clamp(22px,2.4vw,28px)}
-p{margin:0;max-width:62ch;text-wrap:pretty}a{color:inherit}
-:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
-.w{max-width:1240px;margin:auto}
-.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
-.soft{color:var(--soft)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:4px;background:var(--ink);color:var(--bg);font:500 16px "Funnel Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
-.btn:hover{background:var(--hot);color:#06222e}
-.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
-.nav .w{display:flex;align-items:center;gap:28px;min-height:64px}
-.logo{font-size:21px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}.logo svg{width:28px}
-.nav a:not(.logo,.btn){text-decoration:none;padding:12px 0}.nav a:not(.logo,.btn):hover{text-decoration:underline;text-underline-offset:5px}
-.nav .btn{min-height:44px;padding:0 16px}
-.story{height:430vh}
-.stage{position:sticky;top:65px;height:calc(100vh - 65px);height:calc(100svh - 65px);overflow:hidden}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
-.scene{position:absolute;inset:0 0 auto;padding:clamp(24px,5vh,64px) max(5vw,16px) 12px;overflow:clip;pointer-events:none}
-.scene.on a{pointer-events:auto}
-.scene .w{display:grid;grid-template-columns:1.5fr 1fr;gap:20px 48px;align-items:end}
-.scene .w div{display:grid;gap:20px;justify-items:start}.scene p{font-size:19px}
-.scene h2{font-size:clamp(40px,6.4vw,84px);max-width:12ch}
-.scene.last{inset:0;display:grid;align-items:center;color:#06222e}.scene.last .w{width:100%;grid-template-columns:minmax(0,1fr)}
-.scene.last h2{max-width:14ch}.scene.last .btn{background:#06222e;color:#fff}.scene.last .btn:hover{background:#fff;color:#06222e}
-.head{display:grid;gap:18px;margin-bottom:clamp(32px,4vw,56px)}
-.svc{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
-.svc li{display:grid;grid-template-columns:1.05fr 1.5fr 200px;gap:20px 48px;align-items:center;padding:26px 0;border-top:1px solid var(--line)}
-.svc svg{width:200px;height:96px;fill:none;stroke:var(--ink);stroke-width:1;overflow:visible}.svc .k{stroke:var(--hot);stroke-width:2.5}
-.svc b{display:block;font-weight:500;margin-top:8px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:40px 64px;align-items:start}
-.task{display:grid;grid-template-columns:1fr 44px 58px 44px;align-items:center;border-top:1px solid var(--line);padding:7px 0}
-.task button{width:44px;height:44px;border:1px solid var(--line);border-radius:4px;background:none;color:inherit;font:500 20px "Funnel Sans",sans-serif;cursor:pointer}.task button:hover{border-color:var(--ink)}
-.task output{text-align:center;font-variant-numeric:tabular-nums}
-.lane{padding:16px 0;border-top:1px solid var(--line)}.lane div{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-.lane .num{font-size:38px;white-space:nowrap}.lane i{display:block;height:14px;background:var(--ink);margin:10px 0;transition:width .35s}.lane:first-child i{background:var(--hot)}
-.lane p{font-size:16px}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
-.steps li{border-top:2px solid var(--ink);padding-top:22px;position:relative;display:grid;gap:10px;align-content:start}
-.steps li::before{content:"";position:absolute;top:-9px;left:0;width:16px;height:16px;border-radius:50%;background:var(--ink)}.steps li::before{transition:background .2s}.steps li.hit::before{background:var(--hot)}
-.steps li::after{content:"";position:absolute;top:-4px;left:0;width:calc(100% + 32px);height:6px;background:var(--hot);transform:scaleX(var(--d,0));transform-origin:left}.steps li:last-child::after{width:100%}
-.steps small{font-size:15px;color:var(--soft)}
-.safe{background:var(--deep);color:#e4f4f9}.safe .w{display:grid;grid-template-columns:1fr 1.2fr;gap:40px 72px}
-.safe dl{margin:0}.safe dt{font:500 22px/1.2 "Funnel Display",sans-serif;padding-top:20px;border-top:1px solid #e4f4f940}.safe dd{margin:6px 0 22px;color:#b4d0db}
-.pmd{background:var(--hot);color:#06222e}.pmd .w{display:grid;grid-template-columns:1.2fr 1fr;gap:36px 72px;align-items:center}
-.pmd .w>div{display:grid;gap:18px}.pmd pre{margin:0;padding:26px;background:#06222e;color:#e4f4f9;font:15px/1.65 ui-monospace,Menlo,monospace;overflow-x:auto;border-radius:4px}
-.two{display:grid;grid-template-columns:1fr 1.2fr;gap:36px 72px}.two>div{display:grid;gap:18px;align-content:start}
-form{display:grid;gap:16px}label{font-weight:500;display:grid;gap:6px}
-input,textarea{width:100%;font:16px/1.5 "Funnel Sans",system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--soft);border-radius:4px;padding:12px}
-textarea{min-height:190px;resize:vertical}
-.about{border-top:1px solid var(--line)}
-footer{background:var(--deep);color:#b4d0db;padding:40px max(5vw,16px)}footer .w{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;font-size:15px}
-@media(max-width:860px){.nav a:not(.logo,.btn){display:none}.pair,.safe .w,.pmd .w,.two{grid-template-columns:minmax(0,1fr)}.svc li{grid-template-columns:minmax(0,1fr) 120px}.svc svg{width:120px;height:58px;grid-column:2;grid-row:1}.svc li div{grid-column:1/-1}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){.scene .w{grid-template-columns:minmax(0,1fr)}.scene p{font-size:17px}.steps li::after{width:100%}}
-@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
-/* Calm version: no scroll story, everything laid out in order. */
-@media(prefers-reduced-motion:reduce),(max-height:540px){.story{height:auto}.stage{position:static;height:auto;overflow:visible}.stage canvas{position:static;display:block;height:300px}.scene,.scene.last{position:static;padding-block:40px}.scene.last{background:var(--hot)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lane i{transition:none}}
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <header class="nav"><div class="w">
 <a class="logo" href="#top"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 5C10 5 9 20 27 20M1 14H27M1 23C10 23 9 8 27 8"/></svg>Clarke Advisory</a>
-<a href="#services">Services</a><a href="#scan">Task scan</a><a href="#approach">Approach</a><a href="#about">About</a>
-<a class="btn" href="#brief">Start a brief</a></div></header>
+<nav class="links" aria-label="Main"><a href="#shelf">Shop</a><a href="#try">Try the kit</a><a href="#hub">Learning hub</a><a href="#scope">Scoping</a><a href="#projects">Projects</a></nav>
+<details class="menu"><summary>Menu</summary><nav aria-label="Menu"><a href="#shelf">Shop</a><a href="#try">Try the kit</a><a href="#hub">Learning hub</a><a href="#scope">Scoping</a><a href="#projects">Projects</a></nav></details>
+<button class="btn" id="basketBtn" type="button">Basket <span id="count">0</span></button></div></header>
+
 <main id="top">
 <section class="story" id="story"><div class="stage" id="stage">
-<canvas id="lines" role="img" aria-label="Tangled lines straighten, gather into three bars, and the pink one grows to fill the screen."></canvas>
-<div class="scene on"><div class="w"><h1>Your team’s work, rebuilt with AI</h1>
-<div><p>Clarke Advisory designs, builds and tests AI systems around the way your people already work. Then we teach your team to run them.</p>
-<a class="btn" href="#scan">Scan your team’s week</a></div></div></div>
-<div class="scene"><div class="w"><h2>We follow the thread</h2><div><p>First we look at how the work really happens, and find the tasks worth fixing.</p></div></div></div>
-<div class="scene"><div class="w"><h2>Then sort what AI should do</h2><div><p>Some tasks go to AI. Some it drafts and you check. Some stay with a person.</p></div></div></div>
-<div class="scene last"><div class="w"><h2>Built around your team.<br>Tested before launch.</h2><div><a class="btn" href="#services">See how we can help</a></div></div></div>
+<canvas id="lines" role="img" aria-label="Tangled lines straighten and gather into three bars. The pink one grows to fill the screen."></canvas>
+<div class="scene on"><div class="w"><h1>Your team can automate its own work</h1>
+<div><p>We make the kit: a scanner to find what’s worth fixing, a guide to help you build it, and a tracker to keep it running. It all works inside your own Claude account.</p>
+<div class="row"><a class="btn" href="#shelf">Shop the kit</a><a class="btn line" href="#try">Try it free</a></div></div></div></div>
+<div class="scene"><div class="w"><h2>First, find what’s worth fixing</h2><div><p>The Scanner asks everyone about their week, then sorts it: what AI can take, what it can draft, and what stays with a person.</p></div></div></div>
+<div class="scene last"><div class="w"><h2>Then build it yourselves, one step at a time</h2><div><a class="btn" href="#shelf">Shop the kit</a></div></div></div>
 </div></section>
 
-<section class="band" id="services" style="background:var(--panel)"><div class="w">
-<div class="head"><h2>Six ways we can help</h2><p class="soft">Take one, or run them in order. Each is scoped before it starts, so you know what you’ll have at the end.</p></div>
-<ul class="svc">
-<li><h3>AI advisory</h3><div><p class="soft">Where AI is worth your time, where it isn’t, and what to do first. For leadership teams who need a plan they can defend.</p><b>You get: a ranked list of what to build</b></div><svg viewBox="0 0 200 96" aria-hidden="true"></svg></li>
-<li><h3>Claude set-up and enablement</h3><div><p class="soft">Claude configured around your policies, tone and tools, with shared skills your whole team can install.</p><b>You get: a working set-up in your own account</b></div><svg viewBox="0 0 200 96" aria-hidden="true"></svg></li>
-<li><h3>Five-week build cohort</h3><div><p class="soft">Up to six people, one session a week plus office hours. Everyone brings a real problem from their job and builds the answer.</p><b>You get: one working automation per person</b></div><svg viewBox="0 0 200 96" aria-hidden="true"></svg></li>
-<li><h3>Agents and automations</h3><div><p class="soft">Helpdesks, reports and workflows that run on a schedule, and hand over to a person when they should.</p><b>You get: an agent that’s live and documented</b></div><svg viewBox="0 0 200 96" aria-hidden="true"></svg></li>
-<li><h3>Workday and HR systems</h3><div><p class="soft">AI for HRIS teams: business processes in plain English, data load checks, report audits and release impact summaries.</p><b>You get: skills built for your HRIS team</b></div><svg viewBox="0 0 200 96" aria-hidden="true"></svg></li>
-<li><h3>Testing and assurance</h3><div><p class="soft">We put your assistant through the questions that tend to go wrong, before your employees ask them.</p><b>You get: a scored report and a fix list</b></div><svg viewBox="0 0 200 96" aria-hidden="true"></svg></li>
-</ul></div></section>
-
-<section class="band" id="scan"><div class="w">
-<div class="head"><h2>Where would AI fit in your week?</h2><p class="soft">Set the hours your team spends on each task. The scan sorts them by how much human judgement they need.</p></div>
-<div class="pair"><div id="tasks"></div>
-<div><div id="lanes" aria-live="polite"></div><p style="margin:18px 0"><button class="btn" id="use" type="button">Use this in a brief</button></p><p class="soft" style="font-size:15px">Starting hours are examples. This is a first sort, not a savings estimate.</p></div></div>
+<section class="band panel" id="shelf"><div class="w">
+<div class="head split"><h2>Off the shelf</h2><p class="soft">Ready to use, priced up front, and made to run without us. Buy one piece or the full kit.</p></div>
+<ul class="shelf three" id="shelf1"></ul>
+<div class="kit"><div><h3>The Automation Kit</h3><p>Scanner, Builder and Tracker together, for one team.</p></div><p class="price"><span id="kitPrice"></span> <small>once, saves <span id="kitSave"></span></small></p><button class="btn" type="button" data-kit>Add the full kit</button></div>
+<ul class="shelf four" id="shelf2"></ul>
+<p class="soft small">Draft prices, excluding VAT.</p>
 </div></section>
 
-<section class="band" id="approach" style="background:var(--panel)"><div class="w">
-<div class="head"><h2>From first session to everyday use</h2></div>
-<ol class="steps">
-<li><h3>Spark</h3><p>A 90-minute session showing your team or leadership what’s possible today.</p><small>Up to 20 people</small></li>
-<li><h3>Build</h3><p>Real problems turned into working tools, by us or alongside your team.</p><small>Five weeks for a cohort</small></li>
-<li><h3>Scale</h3><p>Skills packaged and shared, with short how-to clips for everyone else.</p><small>Clips of 90 seconds to 3 minutes</small></li>
-<li><h3>Sustain</h3><p>Everything maintained as the models change, with regular office hours.</p><small>2 to 8 hours a month</small></li>
-</ol></div></section>
+<section class="band" id="try"><div class="w">
+<div class="head split"><h2>Try the kit on your own week</h2><p class="soft">A small working version of all three tools. Pick a task, build it, then track it. Nothing you type leaves this page.</p></div>
+<div class="bench">
+<div class="tabs" role="tablist" aria-label="Kit tools" id="tabs">
+<button role="tab" id="t0" aria-controls="p0"><b>Scan</b><span>Find what to fix</span></button>
+<button role="tab" id="t1" aria-controls="p1"><b>Build</b><span>Write the automation</span></button>
+<button role="tab" id="t2" aria-controls="p2"><b>Track</b><span>Keep it running</span></button></div>
 
-<section class="band safe"><div class="w"><h2>Careful by design</h2><dl>
-<dt>Your data stays with you</dt><dd>We work inside your own accounts and build on policies and processes, not personal records.</dd>
-<dt>People make the people decisions</dt><dd>Dismissals, health, grievances and pay always go to a human. We write that in from day one.</dd>
-<dt>Tested before launch</dt><dd>Nothing reaches staff until it has been checked against realistic questions, including awkward ones.</dd>
-</dl></div></section>
+<div class="pane" role="tabpanel" id="p0" aria-labelledby="t0"><div>
+<div class="chips" role="group" aria-label="Your team" id="teams"></div>
+<div id="tasks"></div>
+<form class="add" id="addTask"><label for="newTask">Add a task from your own week</label><div><input id="newTask" autocomplete="off" maxlength="60" placeholder="For example, updating the rota"><button class="btn line">Add</button></div></form>
+</div><div class="out"><div id="ranked" aria-live="polite"></div></div></div>
 
-<section class="band pmd"><div class="w"><div><h2>For People teams, there’s people.md</h2><p>Our specialist HR brand. It starts with one file that teaches AI how your People team works: your policies, your levels, your tone and your red lines.</p></div>
-<pre># people.md
+<div class="pane" role="tabpanel" id="p1" aria-labelledby="t1" hidden><div class="qs">
+<label for="bName">What’s the job?<input id="bName" maxlength="60" autocomplete="off"></label>
+<fieldset><legend>When should it happen?</legend><div class="chips" id="bWhen"></div></fieldset>
+<fieldset><legend>What does it need to look at?</legend><div class="chips" id="bSrc"></div></fieldset>
+<label for="bGood">What does a good one look like?<small>One point per line. This is the part that makes it yours.</small><textarea id="bGood" rows="4"></textarea></label>
+<label for="bWho">Who checks it before it’s used?<input id="bWho" maxlength="40" autocomplete="off"></label>
+<fieldset><legend>What must always go to a person?</legend><div class="chips" id="bStop"></div></fieldset>
+</div><div class="out"><div class="file"><div class="bar"><span id="fName"></span><button type="button" class="btn line" id="copy">Copy</button></div><pre id="skill" tabindex="0" aria-label="Your skill file"></pre></div>
+<p class="soft small">Paste it into Claude and ask to save it as a skill. Try it on three real examples before you rely on it.</p>
+<button class="btn" type="button" id="toTrack">Add it to the tracker</button></div></div>
 
-## How we write
-- Warm, direct, no legalese
+<div class="pane wide" role="tabpanel" id="p2" aria-labelledby="t2" hidden><div class="tally" id="tally" aria-live="polite"></div><div class="board" id="board"></div>
+<div class="row"><button class="btn" type="button" data-kit>Add the full kit to your basket</button><button class="btn line" type="button" id="reset">Start again</button></div></div>
+</div>
+<div class="diff"><p><b>The full Scanner</b> interviews each person in Claude and merges the answers into one ranked list for the team.</p><p><b>The full Builder</b> asks follow-up questions, writes the skill, then helps you test it.</p><p><b>The full Tracker</b> is a shared board, with a reminder when something’s due a check.</p></div>
+</div></section>
 
-## Always hand to a human
-- [x] Dismissals and ER cases
-- [x] Health and disclosures</pre></div></section>
+<section class="band dark" id="hub"><div class="w">
+<div class="head split"><h2>A learning hub that fits between meetings</h2><p>Lessons run from 90 seconds to three minutes. Each one ends with something you’ve made and can use that day.</p></div>
+<div class="lesson"><div class="player"><div class="screen"><canvas id="vid" role="img" aria-label="Line drawing of an office being built around Claude, piece by piece"></canvas><button type="button" class="big" id="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span>Play lesson one, free</span></button></div>
+<p class="cap" id="cap"></p>
+<div class="ctl"><button type="button" class="btn" id="play">Play</button><input type="range" id="seek" min="0" max="56" step="0.1" value="0" aria-label="Lesson position"><span id="time">0:00 / 0:56</span></div></div>
+<div class="quiz"><h3>Why Claude forgets</h3><p>Your long chat was going well. Now it’s making silly mistakes. What’s the best fix?</p><div id="opts"></div><p id="ans" role="status"></p><div class="prog"><i id="pbar"></i></div><p class="small" id="ptext"></p></div></div>
+<div class="tracks" id="tracks"></div>
+<div class="progress"><div><h3>See who’s getting on with it</h3><p>Every lesson has a quick check, so you can see progress without chasing. Answer the one above and your row fills in.</p><p class="small soft">Priya, Sam, Jo and Ali are examples.</p></div><div id="team"></div></div>
+<div class="buy"><div><h3>The learning hub, for one team</h3><p>All five tracks, with lessons kept up to date as Claude changes. Open it to the whole company for a one-off £50 a head.</p></div><p class="price">£500 <small>a month, 12-month minimum</small></p><button class="btn" type="button" data-add="hub">Add</button></div>
+</div></section>
 
-<section class="band about" id="about"><div class="w two"><h2>Built by someone who’s run the systems</h2><div><p style="font-size:20px">Clarke Advisory is led by a former Workday solutions architect, with years spent running HR systems at a global fintech and a Big Four consultancy.</p><p class="soft">That means advice from someone who has owned the process, the data and the deadline. You work directly with the person doing the building.</p></div></div></section>
+<section class="band panel" id="scope"><div class="w">
+<div class="head split"><h2>Bigger job? Scope it before you spend</h2><p class="soft">Answer five questions and see a first draft. Sometimes the honest answer is that you don’t need a project at all.</p></div>
+<div class="two"><div class="qs">
+<fieldset><legend>What do you want to build?</legend><div class="chips" id="sType"></div></fieldset>
+<fieldset><legend>Who’s it for?</legend><div class="chips" id="sWho"></div></fieldset>
+<fieldset><legend>Does it touch personal data?</legend><div class="chips" id="sData"></div></fieldset>
+<label for="sSys">Which systems are involved?<input id="sSys" maxlength="80" autocomplete="off" placeholder="For example, Workday and SharePoint"></label>
+<fieldset><legend>When do you need it?</legend><div class="chips" id="sWhen"></div></fieldset>
+</div><article class="sheet" id="sheet" aria-live="polite"></article></div>
+<div class="gets"><p><b>What a paid scope gives you</b></p><p>A written plan, with what’s in and what’s out</p><p>A cost range and the risks to settle first</p><p>A plain yes or no on whether it’s worth doing</p><p>Yours to keep, whoever builds it</p></div>
+</div></section>
 
-<section class="band" id="brief" style="background:var(--panel)"><div class="w two"><div><h2>Tell us what’s eating your week</h2><p class="soft">A few lines is plenty. If AI isn’t the right answer, we’ll say so.</p></div>
-<form id="form" novalidate><label for="mail">Work email<input id="mail" type="email" autocomplete="email"></label><label for="msg">What would you like to fix?<textarea id="msg"></textarea></label><div><button class="btn">Send brief</button></div><p id="note" role="status"></p></form></div></section>
+<section class="band" id="projects"><div class="w"><div class="two">
+<div class="stack"><h2>When you want us in the room</h2><p>We take on a few projects at a time, and most of our diary is already spoken for. Every project starts with a scope, so we both know it’s worth doing.</p>
+<p>Already have the Scanner? Its price comes off a two-week build booked within 60 days.</p>
+<form id="wait" novalidate><label for="wmail">Join the waiting list</label><div><input id="wmail" type="email" autocomplete="email" placeholder="you@company.com"><button class="btn">Join</button></div><p class="small" id="wnote" role="status"></p></form></div>
+<ul class="rows"><li><h3>Two-week build</h3><p class="soft">Your team’s rules, tone and five working skills, set up in your own account.</p></li><li><h3>Five-week cohort</h3><p class="soft">Up to six people. Each brings a real problem and leaves with a working automation.</p></li><li><h3>Workday and HR systems</h3><p class="soft">AI for HRIS teams: report audits, data load checks and release notes in plain English.</p></li></ul>
+</div></div></section>
+
+<section class="band panel" id="faq"><div class="w">
+<h2>Before you buy</h2>
+<dl class="faq">
+<div><dt>What do we need?</dt><dd>Claude, on a plan that lets you add skills. The set-up page shows which settings to switch on.</dd></div>
+<div><dt>Do we need someone technical?</dt><dd>No. If you can explain a job to a new starter, you can build an automation for it.</dd></div>
+<div><dt>Do you see our data?</dt><dd>No. The kit runs inside your own Claude account, so your files and answers stay there.</dd></div>
+<div><dt>What if we get stuck?</dt><dd>Every step has a worked example and a help page. If that doesn’t sort it, email us.</dd></div>
+<div><dt>We use Copilot. Does it work?</dt><dd>The scan questions, the tracker and most lessons carry over. The ready-made skills are written for Claude.</dd></div>
+<div><dt>Should we automate everything?</dt><dd>No. Dismissals, health, grievances and pay decisions stay with people. The Builder asks where your line is, and writes it into every automation.</dd></div>
+</dl>
+<div class="about"><h3>Made by someone who’s run the systems</h3><p>Clarke Advisory is led by a former Workday solutions architect, with years spent running HR systems at a global fintech and a Big Four consultancy. For People teams, we also run people.md, our specialist HR brand.</p></div>
+</div></section>
 </main>
-<footer><div class="w"><span>Clarke Advisory Ltd, registered in England and Wales</span><span>Website mock-up, December 2026</span></div></footer>
+<footer><div class="w"><nav aria-label="Footer"><a href="#shelf">Shop</a><a href="#try">Try the kit</a><a href="#hub">Learning hub</a><a href="#scope">Scoping</a><a href="#projects">Projects</a><a href="#faq">Questions</a></nav><span>Clarke Advisory Ltd, registered in England and Wales. Website mock-up, December 2026.</span></div></footer>
 
-<script>
-{
-const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce),(max-height:540px)');
-const tasks=[['Weekly and monthly reports',5,0],['Chasing updates and reminders',3,0],['Answering repeat questions',6,1],['Writing documents and emails',7,1],['Meeting notes and actions',4,1],['Sensitive conversations',4,2],['Final decisions and sign-off',3,2]];
-const lanes=[['Hand to AI','Repeatable, low risk and easy to check.'],['AI drafts, you check','Faster with AI, but a person owns the result.'],['Keep with a person','Judgement and trust are the job.']];
-const sums=()=>lanes.map((_,l)=>tasks.reduce((a,t)=>a+(t[2]===l?t[1]:0),0));
-
-// Opening story. Everything is drawn from one number: how far the visitor has scrolled (0 to 1).
-// Tangle, then order, then three bars (sized by the task scan), then the pink bar fills the screen.
-const cv=$('#lines'),cx=cv.getContext('2d'),story=$('#story'),stage=$('#stage'),scenes=[...stage.querySelectorAll('.scene')];
-const N=39,PINK=6,HOT='#ff2e7e',clamp=v=>Math.max(0,Math.min(1,v)),mix=(a,b,k)=>a+(b-a)*k;
-const smooth=v=>{v=clamp(v);return v*v*(3-2*v)},span=(v,a,b)=>smooth((v-a)/(b-a));
-const rnd=i=>{const v=Math.sin(i*127.1+11.7)*43758.5453;return v-Math.floor(v)};
-const seeds=[...Array(N)].map((_,i)=>({s:rnd(i),a:rnd(i+99)*6.28,f:1.2+rnd(i+50)*2.4}));
-const order=seeds.map((_,i)=>i).filter(i=>i!==PINK).concat(PINK);
-// When each scene's words arrive and leave. One set is gone before the next appears.
-const cues=[[-2,-1,.09,.16],[.17,.25,.36,.42],[.44,.52,.68,.74],[.87,.94,2,3]];
-let W=0,H=0,gutter=16,wide=0,top0=0,top2=0,p=0,aim=0,near=.6,nearAim=.6,py=.5,pyAim=.5,bump=0,over=false,seen=true,raf=0;
-function measure(){
-  const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
-  const box=scenes[0].querySelector('.w').getBoundingClientRect();gutter=box.left;wide=box.width;
-  top0=still.matches?10:Math.min(H-170,Math.max(scenes[0].offsetHeight,scenes[1].offsetHeight)+6);
-  top2=still.matches?10:Math.min(H-210,scenes[2].offsetHeight+6);
-}
-function draw(t){
-  const css=getComputedStyle(document.body),ink=css.color,fh=H-top0-24,lens=mix(near,-.45,span(p,.1,.36));
-  cx.clearRect(0,0,W,H);
-  const fill=span(p,.76,.87),slot=(H-top2-20)/3,bh=Math.min(84,slot*.5),s=sums(),big=Math.max(...s,1),step=Math.max(60,Math.min(170,W/7));
-  const bar=g=>({y:top2+slot*g+slot-bh/2-4,w:Math.max(6,wide*s[g]/big)});
-  if(fill<1)for(const i of order){
-    const g=Math.floor(i/13),j=i%13,o=seeds[i],b=bar(g),k=span(p,.43+g*.012+j*.001,.54+g*.012+j*.001),drop=g?span(p,.73+(2-g)*.01,.8+(2-g)*.01)*H:0;
-    if(drop>=H)continue;
-    const tidy=top0+fh*(.06+.88*i/(N-1)),by=b.y+(j-6)*bh/13,x0=mix(-10,gutter,k),x1=mix(W+10,gutter+b.w,k),hot=i===PINK;
-    cx.beginPath();
-    for(let q=0;q<=step;q++){
-      const x=mix(x0,x1,q/step),u=x/W,m=1-smooth((u-lens+.24)/.34);
-      const wild=top0+fh*(.5+(o.s-.5)*.62+.17*Math.sin(u*o.f*4.6+o.a+t*.00024)+.09*Math.sin(u*o.f*10-o.a+t*.00033));
-      let y=mix(tidy,wild,m);
-      if(bump>.01){const dx=(x-near*W)/110,dy=y-py*H;y+=dy*.75*bump*Math.exp(-dx*dx-(dy/55)**2)}
-      y=mix(y,by,k)+drop;
-      q?cx.lineTo(x,y):cx.moveTo(x,y);
-    }
-    cx.strokeStyle=hot||(!g&&k>.55)?HOT:ink;cx.lineWidth=mix(hot?4:1,bh/13+1,k);cx.globalAlpha=hot?1:mix(.62,1,k);cx.stroke();cx.globalAlpha=1;
-  }
-  const lab=span(p,.54,.6)*(1-span(p,.69,.73));
-  if(lab>0){cx.font='500 17px "Funnel Sans",system-ui,sans-serif';cx.fillStyle=ink;
-    lanes.forEach((l,g)=>{const y=bar(g).y-bh/2-9;cx.save();cx.beginPath();cx.rect(0,y-18,W,24);cx.clip();cx.fillText(l[0],gutter,y+(1-lab)*26);cx.restore()})}
-  if(fill>0){const b=bar(0),y=mix(b.y-bh/2,0,fill),x=mix(gutter,0,fill);cx.fillStyle=HOT;cx.fillRect(x,y,mix(gutter+b.w,W,fill)-x,mix(b.y+bh/2,H,fill)-y)}
-  scenes.forEach((e,i)=>{
-    const c=cues[i],w=e.firstElementChild;if(still.matches){w.style.transform='';return}
-    const a=span(p,c[0],c[1]),z=span(p,c[2],c[3]);e.classList.toggle('on',a>.5&&z<.5);
-    w.style.transform=`translateY(${((1-a)-z)*(i===3?innerHeight:e.offsetHeight+10)}px)`;
-  });
-}
-function readScroll(){const r=story.getBoundingClientRect();aim=still.matches?0:clamp((65-r.top)/(r.height-stage.offsetHeight||1))}
-function tick(t){
-  raf=0;if(!over)nearAim=.6+.1*Math.sin(t*.00035);
-  p+=(aim-p)*.16;if(Math.abs(aim-p)<.0004)p=aim;
-  near+=(nearAim-near)*.06;py+=(pyAim-py)*.08;bump+=((over&&p<.4?1:0)-bump)*.08;
-  draw(t);if(seen&&!still.matches)raf=requestAnimationFrame(tick);
-}
-const go=()=>{if(still.matches){p=0;near=.6;bump=0;draw(0)}else if(!raf&&seen)raf=requestAnimationFrame(tick)};
-const again=()=>{measure();readScroll();draw(performance.now());go()};
-readScroll();p=aim;
-const sizer=new ResizeObserver(again);sizer.observe(stage);
-document.fonts?.ready.then(again);still.addEventListener('change',again);
-const watcher=new IntersectionObserver(e=>{seen=e[0].isIntersecting;go()});watcher.observe(stage);
-stage.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=stage.getBoundingClientRect();over=true;nearAim=.2+.66*(e.clientX-r.left)/W;pyAim=(e.clientY-r.top)/H});
-stage.addEventListener('pointerleave',()=>over=false);
-scenes[0].querySelector('a').addEventListener('focus',e=>{if(p>.1&&e.target.matches(':focus-visible'))scrollTo(0,0)});
-const themer=new MutationObserver(()=>draw(performance.now()));themer.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-
-// The same pink thread runs through the four steps as they scroll past.
-const steps=[...document.querySelectorAll('.steps li')];
-function thread(){
-  steps.forEach((li,i)=>{const r=li.getBoundingClientRect(),row=steps.filter(o=>Math.abs(o.offsetTop-li.offsetTop)<4),n=row.indexOf(li);
-    const run=still.matches?row.length:clamp((innerHeight*.86-r.top)/(innerHeight*.42))*row.length;
-    li.style.setProperty('--d',clamp(run-n));li.classList.toggle('hit',run>n)});
-}
-addEventListener('scroll',()=>{readScroll();thread()},{passive:true});addEventListener('resize',thread);thread();
-
-// Service drawings: p (0 to 1) is the pointer's position along the row.
-const R=n=>[...Array(n).keys()];
-const art=[
- p=>R(11).map(i=>[`M0 ${4+i*8.8}L${60+90*p} 48L200 ${40+i*1.6}`,i===5]),
- p=>R(9).map(i=>{const r=8+i*(4+p*1.4);return[`M${100-r*2} 90A${r*2} ${r} 0 0 1 ${100+r*2} 90`,i===4]}),
- p=>R(6).map(i=>{const h=14+i*(4+p*9);return[`M${8+i*32} 92V${92-h}H${32+i*32}V92`,i===5]}),
- p=>R(8).map(i=>{const a=i*22.5+p*70,c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180),q=k=>`${(100+44*k*c).toFixed(1)} ${(48+44*k*s).toFixed(1)}`;return[`M${q(1)}A44 15 ${a} 1 1 ${q(-1)}A44 15 ${a} 1 1 ${q(1)}`,i===2]}),
- p=>R(12).map(i=>[i%2?`M200 ${5+i*7.8}H${110-60*p}`:`M0 ${5+i*7.8}H${90+60*p}`,i===6]),
- p=>R(11).map(i=>[i===3||i===7?`M0 ${4+i*8.8}H${60+70*p}`:`M0 ${4+i*8.8}H200`,i===3]).concat([[`M${64+70*p} 0V96`,false]])];
-document.querySelectorAll('.svc li').forEach((li,k)=>{
-  const svg=li.querySelector('svg'),paint=p=>svg.innerHTML=art[k](p).map(([d,h])=>`<path d="${d}"${h?' class="k"':''}/>`).join('');
-  let now=.35,to=.35,run=0;paint(now);
-  const move=()=>{now+=(to-now)*.14;paint(now);run=Math.abs(to-now)>.003?requestAnimationFrame(move):0};
-  const aim=v=>{if(still.matches)return;to=v;if(!run)run=requestAnimationFrame(move)};
-  li.addEventListener('pointermove',e=>{const r=li.getBoundingClientRect();aim((e.clientX-r.left)/r.width)});
-  li.addEventListener('pointerleave',()=>aim(.35));
-});
-
-// Task scan. Lane: 0 hand to AI, 1 AI drafts and a person checks, 2 keep with a person.
-$('#tasks').innerHTML=tasks.map((t,i)=>`<div class="task"><span>${t[0]}</span><button type="button" data-i="${i}" data-d="-1" aria-label="Fewer hours: ${t[0]}">−</button><output id="h${i}"></output><button type="button" data-i="${i}" data-d="1" aria-label="More hours: ${t[0]}">+</button></div>`).join('');
-$('#lanes').innerHTML=lanes.map((l,i)=>`<div class="lane"><div><h3>${l[0]}</h3><span class="num" id="n${i}"></span></div><i id="b${i}"></i><p class="soft">${l[1]}</p></div>`).join('');
-const show=()=>{tasks.forEach((t,i)=>$('#h'+i).textContent=t[1]+' hrs');const s=sums(),all=s.reduce((a,b)=>a+b)||1;s.forEach((v,i)=>{$('#n'+i).textContent=v+' hrs';$('#b'+i).style.width=v/all*100+'%'});if(still.matches)draw(0)};
-$('#tasks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=tasks[b.dataset.i];t[1]=Math.max(0,Math.min(40,t[1]+ +b.dataset.d));show()});
-$('#use').addEventListener('click',()=>{
-  const mine=lanes.map((l,i)=>l[0]+': '+(tasks.filter(t=>t[2]===i&&t[1]).map(t=>`${t[0].toLowerCase()} (${t[1]} hrs)`).join(', ')||'nothing yet')).join('\n');
-  const m=$('#msg'),old=m.value.split('Our week, from the task scan:')[0].trim();
-  m.value=(old?old+'\n\n':'')+'Our week, from the task scan:\n'+mine;$('#brief').scrollIntoView();m.focus({preventScroll:true})});
-$('#form').addEventListener('submit',e=>{e.preventDefault();const m=$('#mail');
-  if(!m.value||!m.checkValidity()){$('#note').textContent='Please add an email address, like name@example.com.';m.focus();return}
-  if(!$('#msg').value.trim()){$('#note').textContent='Please add a line about what you’d like to fix.';$('#msg').focus();return}
-  $('#note').textContent='This is a mock-up, so nothing was sent. The form gets connected when the site goes live.'});
-show();
-const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({h:tasks.map(t=>t[1]),mail:$('#mail').value,msg:$('#msg').value}));
-const back=d=>{if(!d?.h)return;d.h.forEach((v,i)=>{if(tasks[i])tasks[i][1]=v});$('#mail').value=d.mail||'';$('#msg').value=d.msg||'';show()};
-hot?.ready?hot.ready(back):back(hot?.data);
-}
-</script>
+<div class="tray" id="tray" hidden><div class="w"><span id="traySum"></span><button class="btn" type="button" id="trayBtn">View basket</button></div></div>
+<dialog id="basket" aria-labelledby="bTitle"><div class="bhead"><h2 id="bTitle">Your basket</h2><button type="button" class="btn line" id="close">Close</button></div><div id="items"></div>
+<form id="order" novalidate><label for="omail">Work email<input id="omail" type="email" autocomplete="email"></label><button class="btn">Go to payment</button><p class="small" id="onote" role="status"></p></form></dialog>
+<script src="site.js"></script>
 </body>
 </html>
