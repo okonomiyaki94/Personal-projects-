@@ -3,36 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Clarke Advisory website</title>
-<meta name="claude:search" content="Shop-style website mock-up for Clarke Advisory. Visitors browse ready-made AI kits on a shelf, try a working scanner, automation builder and tracker, play a learning hub lesson, see team progress, draft a project scope and fill a basket. Ice blue and ink with hot pink, and fine lines that untangle on scroll. Also: online store, AI toolkit homepage.">
-<meta name="description" content="Ready-made kits that help your team find, build and look after its own AI automations.">
+<title>people.md website</title>
+<meta name="claude:search" content="Shop-style website mock-up for people.md, AI kits and lessons for HR teams. Visitors copy a free starter file, browse ready-made kits on a shelf, try a working scanner, automation builder and tracker, play a lesson, compare a monthly membership with a team learning hub, draft a project scope and fill a basket. Ice blue and ink, with many lines meeting at one point and a pink line running straight through. Also: online store, HR toolkit homepage.">
+<meta name="description" content="Ready-made kits and short lessons that help your People team find, build and look after its own AI automations.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <header class="nav"><div class="w">
-<a class="logo" href="#top"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 5C10 5 9 20 27 20M1 14H27M1 23C10 23 9 8 27 8"/></svg>Clarke Advisory</a>
-<nav class="links" aria-label="Main"><a href="#shelf">Shop</a><a href="#try">Try the kit</a><a href="#hub">Learning hub</a><a href="#scope">Scoping</a><a href="#projects">Projects</a></nav>
-<details class="menu"><summary>Menu</summary><nav aria-label="Menu"><a href="#shelf">Shop</a><a href="#try">Try the kit</a><a href="#hub">Learning hub</a><a href="#scope">Scoping</a><a href="#projects">Projects</a></nav></details>
+<a class="logo" href="#top"><svg class="mark" viewBox="0 0 38 28" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M0 .6 11.8 14 38 7.4M0 5.1 11.8 14 38 9.6M0 9.5 11.8 14 38 11.8M0 18.5 11.8 14 38 16.2M0 22.9 11.8 14 38 18.4M0 27.4 11.8 14 38 20.6"/><path d="M0 14H38" stroke="#ff2e7e" stroke-width="2.6"/></svg>people.md</a>
+<nav class="links" aria-label="Main"><a href="#shelf">Shop</a><a href="#try">Try the kit</a><a href="#hub">Learn</a><a href="#join">Membership</a><a href="#scope">Scoping</a><a href="#projects">Projects</a></nav>
+<details class="menu"><summary>Menu</summary><nav aria-label="Menu"><a href="#shelf">Shop</a><a href="#try">Try the kit</a><a href="#hub">Learn</a><a href="#join">Membership</a><a href="#scope">Scoping</a><a href="#projects">Projects</a></nav></details>
 <button class="btn" id="basketBtn" type="button">Basket <span id="count">0</span></button></div></header>
 
 <main id="top">
 <section class="story" id="story"><div class="stage" id="stage">
-<canvas id="lines" role="img" aria-label="Tangled lines straighten and gather into three bars. The pink one grows to fill the screen."></canvas>
-<div class="scene on"><div class="w"><h1>Your team can automate its own work</h1>
+<canvas id="lines" role="img" aria-label="Tangled lines meet at one point and come out in order, with a pink line running straight through. They gather into three bars, and the pink one grows to fill the screen."></canvas>
+<div class="scene on"><div class="w"><h1>Teach AI how your People team works</h1>
 <div><p>We make the kit: a scanner to find what’s worth fixing, a guide to help you build it, and a tracker to keep it running. It all works inside your own Claude account.</p>
 <div class="row"><a class="btn" href="#shelf">Shop the kit</a><a class="btn line" href="#try">Try it free</a></div></div></div></div>
 <div class="scene"><div class="w"><h2>First, find what’s worth fixing</h2><div><p>The Scanner asks everyone about their week, then sorts it: what AI can take, what it can draft, and what stays with a person.</p></div></div></div>
 <div class="scene last"><div class="w"><h2>Then build it yourselves, one step at a time</h2><div><a class="btn" href="#shelf">Shop the kit</a></div></div></div>
 </div></section>
 
+<section class="band" id="file"><div class="w">
+<div class="head split"><h2>It starts with one file</h2><div class="stack"><p>people.md is a plain text file that tells AI how your People team does things. Every skill you build with us reads it first, so drafts sound like you and the hard calls stay with a person.</p>
+<div class="row"><button class="btn" type="button" id="starter">Copy the starter file</button></div><p class="soft small" id="starterNote" role="status">Free. Paste it into Claude and fill in the gaps.</p></div></div></div>
+<div class="fan"><svg id="fan" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Tangled lines meet at one point, then fan out, and each becomes a line in the people.md file"></svg><ul id="fanRows"></ul></div></section>
+
 <section class="band panel" id="shelf"><div class="w">
 <div class="head split"><h2>Off the shelf</h2><p class="soft">Ready to use, priced up front, and made to run without us. Buy one piece or the full kit.</p></div>
 <ul class="shelf three" id="shelf1"></ul>
 <div class="kit"><div><h3>The Automation Kit</h3><p>Scanner, Builder and Tracker together, for one team.</p></div><p class="price"><span id="kitPrice"></span> <small>once, saves <span id="kitSave"></span></small></p><button class="btn" type="button" data-kit>Add the full kit</button></div>
 <ul class="shelf four" id="shelf2"></ul>
-<p class="soft small">Draft prices, excluding VAT.</p>
+<p class="soft small">Draft prices. Membership includes VAT. Everything else is plus VAT.</p>
 </div></section>
 
 <section class="band" id="try"><div class="w">
@@ -74,7 +79,8 @@
 <div class="quiz"><h3>Why Claude forgets</h3><p>Your long chat was going well. Now it’s making silly mistakes. What’s the best fix?</p><div id="opts"></div><p id="ans" role="status"></p><div class="prog"><i id="pbar"></i></div><p class="small" id="ptext"></p></div></div>
 <div class="tracks" id="tracks"></div>
 <div class="progress"><div><h3>See who’s getting on with it</h3><p>Every lesson has a quick check, so you can see progress without chasing. Answer the one above and your row fills in.</p><p class="small soft">Priya, Sam, Jo and Ali are examples.</p></div><div id="team"></div></div>
-<div class="buy"><div><h3>The learning hub, for one team</h3><p>All five tracks, with lessons kept up to date as Claude changes. Open it to the whole company for a one-off £50 a head.</p></div><p class="price">£500 <small>a month, 12-month minimum</small></p><button class="btn" type="button" data-add="hub">Add</button></div>
+<div id="join"><div class="buy"><div><h3>Learning on your own</h3><p>Membership opens every lesson, plus a new ready-to-install skill each month. Try the Foundations track and this month’s skill free for two weeks. Cancel online any time.</p></div><p class="price">£19.99 <small>a month, including VAT</small></p><button class="btn" type="button" data-add="member" data-say="Start free">Start free</button></div>
+<div class="buy"><div><h3>Learning as a team</h3><p>The learning hub opens every lesson to your whole team and shows who’s done what. Open it to the whole company for a one-off £50 a head.</p></div><p class="price">£500 <small>a month, 12-month minimum</small></p><button class="btn" type="button" data-add="hub">Add</button></div></div>
 </div></section>
 
 <section class="band panel" id="scope"><div class="w">
@@ -106,10 +112,10 @@
 <div><dt>We use Copilot. Does it work?</dt><dd>The scan questions, the tracker and most lessons carry over. The ready-made skills are written for Claude.</dd></div>
 <div><dt>Should we automate everything?</dt><dd>No. Dismissals, health, grievances and pay decisions stay with people. The Builder asks where your line is, and writes it into every automation.</dd></div>
 </dl>
-<div class="about"><h3>Made by someone who’s run the systems</h3><p>Clarke Advisory is led by a former Workday solutions architect, with years spent running HR systems at a global fintech and a Big Four consultancy. For People teams, we also run people.md, our specialist HR brand.</p></div>
+<div class="about"><h3>Made by someone who’s run the systems</h3><p>people.md is led by a former Workday solutions architect, with years spent running HR systems at a global fintech and a Big Four consultancy. It’s part of Clarke Advisory, which looks after the contracts and any projects outside HR.</p></div>
 </div></section>
 </main>
-<footer><div class="w"><nav aria-label="Footer"><a href="#shelf">Shop</a><a href="#try">Try the kit</a><a href="#hub">Learning hub</a><a href="#scope">Scoping</a><a href="#projects">Projects</a><a href="#faq">Questions</a></nav><span>Clarke Advisory Ltd, registered in England and Wales. Website mock-up, December 2026.</span></div></footer>
+<footer><div class="w"><nav aria-label="Footer"><a href="#shelf">Shop</a><a href="#try">Try the kit</a><a href="#hub">Learn</a><a href="#join">Membership</a><a href="#scope">Scoping</a><a href="#projects">Projects</a><a href="#faq">Questions</a></nav><span>people.md is a trading name of Clarke Advisory Ltd, registered in England and Wales. Website mock-up, December 2026.</span></div></footer>
 
 <div class="tray" id="tray" hidden><div class="w"><span id="traySum"></span><button class="btn" type="button" id="trayBtn">View basket</button></div></div>
 <dialog id="basket" aria-labelledby="bTitle"><div class="bhead"><h2 id="bTitle">Your basket</h2><button type="button" class="btn line" id="close">Close</button></div><div id="items"></div>

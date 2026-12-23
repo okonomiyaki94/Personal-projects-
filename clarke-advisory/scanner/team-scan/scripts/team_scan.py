@@ -9,7 +9,7 @@ with a "# Work scan" heading, plus groups.json if it's there.
 """
 import argparse, csv, datetime, hashlib, html, json, math, os, re, sys
 
-BRAND = "Clarke Advisory"
+BRAND = "people.md"
 
 # ---- Weights. The report explains these in words, so change both together. ----
 FIT = {"routine": 1.0, "check": 0.6, "judgement": 0.0}
@@ -266,7 +266,7 @@ CSS = """
 h1,h2,h3,.logo{font-family:"Funnel Display","Funnel Sans",system-ui,sans-serif;font-weight:500;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
 p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}p{max-width:64ch;text-wrap:pretty}
 .w{max-width:1080px;margin:auto;padding:0 max(4vw,16px)}header{background:var(--ice);padding:26px 0 0}section{padding:56px 0;border-top:1px solid var(--line)}section.first{border:0}
-.logo{font-size:20px;display:flex;align-items:center;gap:10px}.logo svg{width:27px}.bar{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.logo{font-size:20px;display:flex;align-items:center;gap:10px}.logo svg{width:34px}.bar{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
 h1{font-size:clamp(36px,6vw,68px);max-width:15ch;margin:56px 0 18px}h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:10px}h3{font-size:23px}
 .lead{font-size:19px}.soft{color:var(--soft)}.small{font-size:15px}
 .map{display:grid;grid-template-columns:38% 1fr;margin-top:40px}.map svg{width:100%;height:100%;display:block;overflow:visible}
@@ -278,7 +278,7 @@ footer{background:var(--ink);color:#b4d0db;padding:26px 0;font-size:15px}
 @media print{@page{size:A4;margin:12mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{font-size:10.5pt}.w{padding:0 7mm}header{padding-top:6mm}h1{font-size:31pt;margin:8mm 0 4mm;max-width:20ch}.lead{font-size:12pt}header .gap{height:7mm!important}h2{font-size:20pt}h3{font-size:14pt}section{padding:5mm 0}.build{break-before:page;border:0}.how .two p{font-size:9.5pt}
 .map{--k:.8;grid-template-columns:30% 1fr;margin:5mm 0 0}.map li{height:9.6mm;grid-template-columns:minmax(0,1fr) 66px 132px;gap:10px;font-size:10pt}.map li span{font-size:9pt}.map li span:last-child{display:block}.top,.rows{margin-top:4mm}.top{gap:3.5mm}.top li{grid-template-columns:1fr 1.9fr;padding-top:4mm}.pair{grid-template-columns:1fr 1.9fr}.two{grid-template-columns:1fr 1fr}.map,.top li,.rows li,.two,footer{break-inside:avoid}.how{break-inside:avoid}}
 """
-LOGO = '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 5C10 5 9 20 27 20M1 14H27M1 23C10 23 9 8 27 8"/></svg>'
+LOGO = '<svg viewBox="0 0 38 28" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true"><path d="M0 .6 11.8 14 38 7.4M0 5.1 11.8 14 38 9.6M0 9.5 11.8 14 38 11.8M0 18.5 11.8 14 38 16.2M0 22.9 11.8 14 38 18.4M0 27.4 11.8 14 38 20.6"/><path d="M0 14H38" stroke="#ff2e7e" stroke-width="2.6"/></svg>'
 
 
 def threads(tasks):

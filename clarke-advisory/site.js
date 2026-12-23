@@ -1,10 +1,10 @@
-// Clarke Advisory site. Plain JavaScript, no build step.
-// Sections: products, state, opening story, shelf, scan, build, track, lesson, scope, basket.
+// people.md site. Plain JavaScript, no build step.
+// Sections: products, state, opening story, starter file, shelf, scan, build, track, lesson, scope, basket.
 {
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const calm=matchMedia('(prefers-reduced-motion:reduce)'),still=matchMedia('(prefers-reduced-motion:reduce),(max-height:540px)');
-const gbp=n=>'£'+n.toLocaleString('en-GB'),HOT='#ff2e7e',INK='#06222e';
+const gbp=n=>'£'+n.toLocaleString('en-GB',n%1?{minimumFractionDigits:2,maximumFractionDigits:2}:{}),HOT='#ff2e7e',INK='#06222e';
 const clamp=v=>Math.max(0,Math.min(1,v)),mix=(a,b,k)=>a+(b-a)*k,smooth=v=>{v=clamp(v);return v*v*(3-2*v)},span=(v,a,b)=>smooth((v-a)/(b-a));
 const rnd=i=>{const v=Math.sin(i*127.1+11.7)*43758.5453;return v-Math.floor(v)},R=n=>[...Array(n).keys()];
 
@@ -16,59 +16,65 @@ const P={
   track:{n:'Tracker',unit:'team',one:350,text:'Shows every automation your team has: who owns it, what it covers and when it was last checked.',face:'#9fd3e3',line:INK,hot:HOT,label:['Tracker']},
   hub:{n:'Learning hub',unit:'team',mo:500,note:'12-month minimum',text:'Short lessons that each end with something made. New starters can catch up on their own.',face:'#0f566d',line:'#dff1f7',hot:HOT,label:['Learning','hub']},
   scope:{n:'Project scope',unit:'project',one:950,text:'Tell us about a bigger job. Get back a written plan, a cost range and a plain yes or no.',face:'#fff',line:INK,hot:HOT,label:['Project','scope']},
-  drop:{n:'Monthly skill',unit:'person',mo:12,note:'per person',text:'One new ready-to-install skill each month, with a short note on what changed in AI and why it matters.',face:HOT,line:INK,hot:'#fff',label:['Monthly','skill']},
-  test:{n:'HR Assistant Test Pack',unit:'assistant',one:2500,note:'first year, then £1,200',text:'150 realistic employee questions, what a good answer looks like, and a scoring sheet. From people.md.',face:INK,line:'#dff1f7',hot:HOT,label:['HR Assistant','Test Pack']}
+  member:{n:'Membership',unit:'person',mo:19.99,note:'first two weeks free',text:'For HR people learning on their own. Every lesson, a new ready-to-install skill each month, and a short note on what changed in AI.',face:HOT,line:INK,hot:'#fff',label:['Membership']},
+  test:{n:'HR Assistant Test Pack',unit:'assistant',one:2500,note:'first year, then £1,200',text:'150 realistic employee questions, what a good answer looks like, and a scoring sheet.',face:INK,line:'#dff1f7',hot:HOT,label:['HR Assistant','Test Pack']}
 };
 const price=p=>p.mo?`${gbp(p.mo)} <small>a month${p.note?', '+p.note:''}</small>`:`${gbp(p.one)} <small>${p.note||'once, per '+p.unit}</small>`;
 
 /* ---------- Sample tasks for the scan. f: 0 same every time, 1 needs a read-through, 2 needs judgement ---------- */
 const T=(n,h,f,src,good)=>({n,h,f,src,good});
 const TEAMS={
-  People:[T('Weekly headcount report',3,0,['Spreadsheets','Our main system'],'One page\nHeadcount by team, with joiners and leavers\nAnything unusual explained in one line'),
+  People:[T('Weekly headcount report',3,0,['Spreadsheets','HR system'],'One page\nHeadcount by team, with joiners and leavers\nAnything unusual explained in one line'),
     T('Answering policy questions',6,1,['Documents','Chat messages'],'The answer comes from the handbook, with the section named\nWarm and plain, no legal language\nSays so when the handbook doesn’t cover it'),
-    T('Interview feedback emails',4,1,['Email','Our main system'],'Two positives and one constructive point\nKind, specific and short\nThanks them for their time'),
+    T('Interview feedback emails',4,1,['Email','HR system'],'Two positives and one constructive point\nKind, specific and short\nThanks them for their time'),
     T('New starter checklists',2,0,['Documents','Calendar'],'Every task has an owner and a date\nFirst-day details are right at the top\nMatches the role and location'),
     T('Grievance and absence meetings',3,2,['Documents'],'Notes gathered in date order\nFacts only, no opinions')],
-  Finance:[T('Monthly spend summary',4,0,['Spreadsheets','Our main system'],'One page\nSpend against budget by team\nThe three biggest changes explained'),
-    T('Chasing late invoices',5,1,['Email','Our main system'],'Polite and short\nIncludes the invoice number, amount and due date\nFirmer after the second reminder'),
-    T('Expense queries',3,1,['Documents','Chat messages'],'Quotes the policy section\nClear yes or no\nSays what to do next'),
-    T('Matching invoices to orders',6,0,['Documents','Our main system'],'Every invoice is matched or flagged\nDifferences are shown side by side'),
-    T('Budget decisions',3,2,['Spreadsheets'],'Options set out side by side\nAssumptions listed')],
-  Operations:[T('Weekly status report',4,0,['Spreadsheets','Chat messages'],'One page\nWhat’s done, what’s next, what’s stuck\nNames an owner for anything stuck'),
-    T('Meeting notes and actions',5,1,['Calendar','Documents'],'Decisions first, then actions\nEvery action has an owner and a date'),
-    T('Supplier renewals',2,0,['Documents','Calendar'],'Lists renewals due in the next 90 days\nShows cost and notice period'),
-    T('Updating how-to guides',3,1,['Documents'],'Numbered steps\nWritten for a new starter\nChanges listed at the top'),
-    T('Handling complaints',4,2,['Email'],'Timeline of what happened\nFacts only')],
-  Sales:[T('Pipeline update',3,0,['Our main system','Spreadsheets'],'One page\nWhat moved, what’s stuck and what’s at risk'),
-    T('Call follow-up emails',6,1,['Email','Calendar'],'Sent the same day\nWhat we agreed, then the next step\nSounds like me'),
-    T('First draft of proposals',5,1,['Documents','Email'],'Opens with their problem in their words\nUses our price list exactly'),
-    T('Tidying up contact records',4,0,['Our main system'],'No duplicates\nMissing details listed for someone to fill in'),
-    T('Negotiating terms',4,2,['Documents'],'Past terms gathered in one place')]
+  Recruitment:[T('Weekly hiring update',3,0,['HR system','Spreadsheets'],'One page\nOpen roles, stage and next step\nAnything stuck for two weeks is flagged'),
+    T('Booking interviews',6,0,['Calendar','Email'],'Three times offered\nEveryone has the right time zone\nThe candidate knows who they’re meeting'),
+    T('First draft of job adverts',4,1,['Documents','Email'],'Plain English, no jargon\nShows the pay range and location\nFive must-haves at most'),
+    T('Interview feedback emails',4,1,['Email','HR system'],'Two positives and one constructive point\nKind, specific and short\nThanks them for their time'),
+    T('Choosing who to interview',5,2,['Documents'],'Evidence gathered against the criteria\nNo scores and no ranking')],
+  Reward:[T('Monthly payroll changes',5,0,['HR system','Spreadsheets'],'Every change has an approver and a date\nTotals match last month plus the changes'),
+    T('Benefits questions',4,1,['Documents','Chat messages'],'Quotes the benefits guide, with the page\nClear yes or no\nSays what to do next'),
+    T('Pay review letters',3,0,['Spreadsheets','Documents'],'Every figure matches the approved list\nName, role and start date checked'),
+    T('Market pay summaries',3,1,['Spreadsheets'],'One page per role\nSource and date for every figure\nGaps in the data are named'),
+    T('Individual pay requests',2,2,['HR system'],'Facts set out side by side\nNo recommendation')],
+  Learning:[T('Training reminders',3,0,['HR system','Email'],'Friendly and short\nSays what’s due and by when\nGoes to the manager after two reminders'),
+    T('Course feedback summary',3,1,['Spreadsheets'],'Three things to keep, three to change\nReal quotes, with no names'),
+    T('Outlines for new sessions',5,1,['Documents'],'Starts with what people will do differently\nOne activity every 15 minutes'),
+    T('Attendance records',2,0,['Calendar','HR system'],'Every session matched to its list\nMissing names flagged'),
+    T('Performance conversations',3,2,['Documents'],'Past goals and notes gathered in date order')],
+  'HR systems':[T('Report requests',5,1,['HR system','Email'],'Says which fields and filters were used\nTotals checked against a known number'),
+    T('Checking data loads',4,0,['Spreadsheets','HR system'],'Every row passed or flagged\nReasons in plain English'),
+    T('Release notes for the team',3,1,['Documents'],'What changes for you, first\nNo product names people won’t know'),
+    T('New user access',2,0,['Email','HR system'],'Role matches the approved request\nApprover named'),
+    T('Changing a process',3,2,['Documents'],'Today’s steps written down\nWho’s affected is listed')]
 };
 const LANES=[['Hand to AI','same every time'],['AI drafts, you check','needs a read-through'],['Keep with a person','needs judgement']];
 const FITS=['Routine','Needs a check','Judgement'],STAGES=['Idea','Building','Testing','Live'];
-const WHEN=['When I ask','Every day','Every Monday','At month end','When something arrives'],SRC=['Email','Calendar','Spreadsheets','Documents','Chat messages','Our main system'],STOP=['Pay','Health','Complaints','Contracts','Anything it isn’t sure about'];
+const WHEN=['When I ask','Every day','Every Monday','At month end','When something arrives'],SRC=['Email','Calendar','Spreadsheets','Documents','Chat messages','HR system'],STOP=['Pay','Health','Grievances','Dismissals','Anything it isn’t sure about'];
 
 /* ---------- State, kept in this browser only ---------- */
 const copyTasks=t=>TEAMS[t].map(x=>({...x}));
 const fresh=()=>({v:1,tab:0,team:'People',tasks:copyTasks('People'),b:null,basket:{},lesson:false,scope:{type:'Helpdesk assistant',who:'Whole company',data:'Yes',sys:'',when:'This quarter'},
-  cards:[{id:1,n:'Meeting notes to actions',o:'Priya',h:4,s:3,d:12},{id:2,n:'New starter checklist',o:'Sam',h:2,s:3,d:47},{id:3,n:'Expense queries',o:'Jo',h:3,s:2,d:0},{id:4,n:'Supplier renewals',o:'Ali',h:2,s:0,d:0}]});
+  cards:[{id:1,n:'Meeting notes to actions',o:'Priya',h:4,s:3,d:12},{id:2,n:'New starter checklist',o:'Sam',h:2,s:3,d:47},{id:3,n:'Benefits questions',o:'Jo',h:3,s:2,d:0},{id:4,n:'Probation reminders',o:'Ali',h:2,s:0,d:0}]});
 let S=fresh();
 const KEY='clarke-site-1',save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const sums=()=>LANES.map((_,l)=>S.tasks.reduce((a,t)=>a+(t.f===l?t.h:0),0));
 
 /* ---------- Opening story: everything is drawn from how far the visitor has scrolled (0 to 1) ---------- */
 const cv=$('#lines'),cx=cv.getContext('2d'),story=$('#story'),stage=$('#stage'),scenes=all('.scene');
-const N=39,PINK=6,seeds=R(N).map(i=>({s:rnd(i),a:rnd(i+99)*6.28,f:1.2+rnd(i+50)*2.4})),order=R(N).filter(i=>i!==PINK).concat(PINK);
+const N=39,PINK=6,seeds=R(N).map(i=>({s:rnd(i),a:rnd(i+99)*6.28,f:1.2+rnd(i+50)*2.4})),order=R(N).filter(i=>i!==PINK).concat(PINK),MID=(N-1)/2;
+const slotOf=i=>((i===PINK?MID:i>PINK&&i<=MID?i-1:i)-MID)/MID; // place in the fan, -1 to 1, with pink dead centre
 const cues=[[-2,-1,.07,.15],[.17,.27,.62,.69],[.79,.88,2,3]]; // arrive from, to; leave from, to
-let W=0,H=0,gutter=16,wide=0,top0=0,p=0,aim=0,near=.6,nearAim=.6,py=.5,pyAim=.5,bump=0,over=false,seen=true,raf=0;
+let W=0,H=0,gutter=16,wide=0,top0=0,p=0,aim=0,near=.34,nearAim=.34,over=false,seen=true,raf=0;
 function measure(){
   const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
   const box=scenes[0].querySelector('.w').getBoundingClientRect();gutter=box.left;wide=box.width;
   top0=still.matches?10:Math.min(H-200,Math.max(scenes[0].offsetHeight,scenes[1].offsetHeight)+6);
 }
 function draw(t){
-  const ink=getComputedStyle(document.body).color,fh=H-top0-24,lens=mix(near,-.45,span(p,.07,.33));
+  const ink=getComputedStyle(document.body).color,fh=H-top0-24,open=span(p,.07,.33),pin=mix(near,-.3,open),mid=top0+fh/2; // pin: the point where every line meets
   cx.clearRect(0,0,W,H);
   const fill=span(p,.7,.82),slot=(H-top0-20)/3,bh=Math.min(84,slot*.5),s=sums(),big=Math.max(...s,1),step=Math.max(60,Math.min(170,W/7));
   const bar=g=>({y:top0+slot*g+slot-bh/2-4,w:Math.max(6,wide*s[g]/big)});
@@ -78,10 +84,10 @@ function draw(t){
     const tidy=top0+fh*(.06+.88*i/(N-1)),by=b.y+(j-6)*bh/13,x0=mix(-10,gutter,k),x1=mix(W+10,gutter+b.w,k),hot=i===PINK;
     cx.beginPath();
     for(let q=0;q<=step;q++){
-      const x=mix(x0,x1,q/step),u=x/W,m=1-smooth((u-lens+.24)/.34);
-      const wild=top0+fh*(.5+(o.s-.5)*.62+.17*Math.sin(u*o.f*4.6+o.a+t*.00024)+.09*Math.sin(u*o.f*10-o.a+t*.00033));
-      let y=mix(tidy,wild,m);
-      if(bump>.01){const dx=(x-near*W)/110,dy=y-py*H;y+=dy*.75*bump*Math.exp(-dx*dx-(dy/55)**2)}
+      const x=mix(x0,x1,q/step),u=x/W;let y=mid;
+      if(u<pin){const d=(pin-u)/pin;if(!hot)y+=d*fh*((o.s-.5)*.95+.15*Math.sin(u*o.f*6+o.a+t*.00026)+.08*Math.sin(u*o.f*13-o.a+t*.00035))} // tangled, closing in
+      else y+=slotOf(i)*fh*.27*(u-pin)/(1-pin); // straight out, in order
+      y=mix(y,tidy,open);
       y=mix(y,by,k)+drop;q?cx.lineTo(x,y):cx.moveTo(x,y);
     }
     cx.strokeStyle=hot||(!g&&k>.55)?HOT:ink;cx.lineWidth=mix(hot?4:1,bh/13+1,k);cx.globalAlpha=hot?1:mix(.62,1,k);cx.stroke();cx.globalAlpha=1;
@@ -98,20 +104,53 @@ function draw(t){
 }
 function readScroll(){const r=story.getBoundingClientRect();aim=still.matches?0:clamp((65-r.top)/(r.height-stage.offsetHeight||1))}
 function tick(t){
-  raf=0;if(!over)nearAim=.6+.1*Math.sin(t*.00035);
+  raf=0;if(!over)nearAim=.34+.03*Math.sin(t*.0004);
   p+=(aim-p)*.16;if(Math.abs(aim-p)<.0004)p=aim;
-  near+=(nearAim-near)*.06;py+=(pyAim-py)*.08;bump+=((over&&p<.3?1:0)-bump)*.08;
+  near+=(nearAim-near)*.05;
   draw(t);if(seen&&!still.matches)raf=requestAnimationFrame(tick);
 }
-const go=()=>{if(still.matches){p=0;near=.6;bump=0;draw(0)}else if(!raf&&seen)raf=requestAnimationFrame(tick)};
+const go=()=>{if(still.matches){p=0;near=.34;draw(0)}else if(!raf&&seen)raf=requestAnimationFrame(tick)};
 const again=()=>{measure();readScroll();draw(performance.now());go()};
 readScroll();p=aim;
 const sizer=new ResizeObserver(again);sizer.observe(stage);document.fonts?.ready.then(again);still.addEventListener('change',again);
 const watcher=new IntersectionObserver(e=>{seen=e[0].isIntersecting;go()});watcher.observe(stage);
-stage.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=stage.getBoundingClientRect();over=true;nearAim=.2+.66*(e.clientX-r.left)/W;pyAim=(e.clientY-r.top)/H});
+stage.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=stage.getBoundingClientRect();over=true;nearAim=.2+.4*(e.clientX-r.left)/W});
 stage.addEventListener('pointerleave',()=>over=false);addEventListener('scroll',readScroll,{passive:true});
 scenes[0].querySelectorAll('a').forEach(a=>a.addEventListener('focus',()=>{if(p>.08&&a.matches(':focus-visible'))scrollTo(0,0)}));
 const themer=new MutationObserver(()=>draw(performance.now()));themer.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---------- The starter file: the same point, with each line ending at a line of text ---------- */
+const FILE=['# people.md','## How we sound','Warm, direct, plain English','Say “team member”, not “employee”','## Where answers live','The handbook first, then the People team','## Always hand to a person','Dismissals, grievances, health and pay','## What good looks like','Two examples you’re proud of'],ON=6;
+const STARTER=`# people.md
+How our People team works. Read this before you help with anything.
+
+## How we sound
+- Warm, direct, plain English
+- Say "team member", not "employee"
+- We never say: [add a phrase you can't stand]
+
+## Where answers live
+- The handbook first: [file name or link]
+- Then the People team: [inbox or channel]
+- If two sources disagree, say so. Don't pick one.
+
+## Always hand to a person
+- Dismissals, grievances, health and pay
+- Any decision about a named person
+- Anything you aren't sure about
+
+## What good looks like
+- [Paste two examples you're proud of, and say why they work]
+`;
+$('#fanRows').innerHTML=FILE.map((t,i)=>`<li class="${t[0]==='#'?'h':''}${i===ON?' on':''}"><span>${t}</span></li>`).join('');
+const fan=$('#fan'),rowY=i=>(i+.5)*100/FILE.length;fan.innerHTML=FILE.map((_,i)=>`<path${i===ON?' class="hot"':''}/>`).join('');
+const strands=[...fan.children];fan.append(strands[ON]);
+function drawFan(t){strands.forEach((e,i)=>{const h=rowY(ON),pt=.42;if(i===ON){e.setAttribute('d',`M0 ${h}H100`);return}let d='';
+  for(let q=0;q<=30;q++){const u=pt*q/30,k=1-q/30,y=h+k*((rnd(i+3)-.62)*105+12*Math.sin(u*15+rnd(i)*6.3+t)+6*Math.sin(u*31+rnd(i+40)*6.3-t*1.3));d+=(q?'L':'M')+(u*100).toFixed(1)+' '+y.toFixed(2)}e.setAttribute('d',d+`L100 ${rowY(i)}`)})}
+let fanRaf=0,fanSeen=false;const sway=t=>{fanRaf=0;drawFan(t*.0004);if(fanSeen&&!calm.matches)fanRaf=requestAnimationFrame(sway)};
+const fanWatch=new IntersectionObserver(e=>{fanSeen=e[0].isIntersecting;if(fanSeen&&!calm.matches)fanRaf||=requestAnimationFrame(sway)});drawFan(0);fanWatch.observe(fan);
+const copyText=async(text,shown)=>{try{await navigator.clipboard.writeText(text);return true}catch{if(shown){const r=document.createRange();r.selectNodeContents(shown);const s=getSelection();s.removeAllRanges();s.addRange(r)}return false}};
+$('#starter').addEventListener('click',async()=>{$('#starterNote').textContent=await copyText(STARTER)?'Copied. Paste it into Claude and fill in the gaps.':'Your browser blocked the copy. Allow copying for this page, then try again.'});
 
 /* ---------- Shelf: each box is drawn, and its pattern follows the pointer ---------- */
 // Patterns fill a 190 by 150 area. q is the pointer, 0 to 1. Each entry is [path, highlighted, filled].
@@ -121,16 +160,16 @@ const art={
   track:q=>R(9).map(i=>[`M0 ${10+i*16.2}H${(50+130*Math.abs(Math.sin(i*1.7+q*1.6))).toFixed(1)}`,i===3]),
   hub:q=>R(9).map(i=>{const r=12+i*(6+q*3);return[`M${95-r} 150A${r} ${r*(1.1+q*.3)} 0 0 1 ${95+r} 150`,i===4]}),
   scope:q=>R(13).map(i=>[`M0 ${4+i*11.8}L${50+90*q} 75L190 ${(48+i*4.5).toFixed(1)}`,i===6]),
-  drop:q=>R(12).map(i=>{const x=4+(i%4)*47,y=4+Math.floor(i/4)*49;return[`M${x} ${y}h40v40h-40z`,i===Math.min(11,Math.floor(q*12)),i===Math.min(11,Math.floor(q*12))]}),
+  member:q=>R(12).map(i=>{const x=4+(i%4)*47,y=4+Math.floor(i/4)*49;return[`M${x} ${y}h40v40h-40z`,i===Math.min(11,Math.floor(q*12)),i===Math.min(11,Math.floor(q*12))]}),
   test:q=>R(13).map(i=>{const no=i===4||i===9;return[no?`M0 ${4+i*11.8}H${40+90*q}`:`M0 ${4+i*11.8}H190`,no]}).concat([[`M${46+90*q} 0V150`,false]])
 };
 const pattern=(id,q)=>art[id](q).map(([d,h,f])=>`<path d="${d}" stroke="${h?P[id].hot:P[id].line}" stroke-width="${id==='track'?7:h?4:1.3}" fill="${f?P[id].hot:'none'}"/>`).join('');
 const boxed=id=>{const k=P[id],dark=k.line!==INK;return `<svg viewBox="0 0 224 300" aria-hidden="true"><path d="M0 16L26 0H224L196 16z" fill="${k.face}" stroke="${INK}"/><path d="M0 16L26 0H224L196 16z" fill="#fff" opacity=".35"/><path d="M196 16L224 0V286L196 300z" fill="${k.face}" stroke="${INK}"/><path d="M196 16L224 0V286L196 300z" fill="#000" opacity=".28"/><path d="M0 16H196V300H0z" fill="${k.face}" stroke="${INK}"/>
 <g fill="${dark?'#fff':INK}" font-family="Funnel Display,Funnel Sans,sans-serif" font-weight="500" font-size="27" letter-spacing="-.5">${k.label.map((l,i)=>`<text x="14" y="${50+i*28}">${l}</text>`).join('')}</g>
 <svg x="3" y="114" width="190" height="150" viewBox="0 0 190 150" overflow="hidden"><g class="art" fill="none">${pattern(id,.5)}</g></svg>
-<text x="14" y="287" font-family="Funnel Sans,sans-serif" font-size="12.5" fill="${dark?'#fff':INK}">Clarke Advisory</text></svg>`};
+<text x="14" y="287" font-family="Funnel Display,Funnel Sans,sans-serif" font-weight="500" font-size="15" letter-spacing="-.3" fill="${dark?'#fff':INK}">people.md</text></svg>`};
 const shelf=ids=>ids.map(id=>`<li data-id="${id}"><div class="stand">${boxed(id)}</div><div class="info"><h3>${P[id].n}</h3><p class="soft">${P[id].text}</p><p class="price">${price(P[id])}</p><button class="btn" type="button" data-add="${id}">Add</button></div></li>`).join('');
-$('#shelf1').innerHTML=shelf(KIT);$('#shelf2').innerHTML=shelf(['hub','scope','drop','test']);
+$('#shelf1').innerHTML=shelf(KIT);$('#shelf2').innerHTML=shelf(['member','hub','scope','test']);
 all('.shelf li').forEach(li=>{
   const g=li.querySelector('.art'),id=li.dataset.id;let now=.5,to=.5,run=0;
   const move=()=>{now+=(to-now)*.16;g.innerHTML=pattern(id,now);run=Math.abs(to-now)>.004?requestAnimationFrame(move):0},go=v=>{if(calm.matches)return;to=v;run||=requestAnimationFrame(move)};
@@ -175,7 +214,7 @@ const slug=n=>(n.toLowerCase().normalize('NFKD').replace(/\b(claude|anthropic)\b
 function skillText(){
   const b=S.b,n=(b.n.trim()||'My task').replace(/[<>]/g,''),low=/^[A-Z][a-z]/.test(n)?n[0].toLowerCase()+n.slice(1):n,who=b.who.trim()||'the person who asked',good=b.good.split('\n').map(x=>x.trim()).filter(Boolean);
   const when={'When I ask':'Use when someone asks for help with it.','Every day':'Use for the daily run, or when someone asks.','Every Monday':'Use for the Monday run, or when someone asks.','At month end':'Use for the month-end run, or when someone asks.','When something arrives':'Use when a new item arrives that needs it.'}[b.when];
-  return ['---',`name: ${slug(n)}`,`description: "Helps with this job: ${low.replace(/["\\]/g,'')}. ${when}"`,'---','',`# ${n}`,'','## Before you start',...(b.src.length?[`- Look in: ${b.src.join(', ')}`]:['- Ask where the information lives']),'- If anything is missing, ask for it. Never guess.','','## Steps',/^(When I|When s)/.test(b.when)?'1. Read the request, then find what it needs in the places above.':'1. Gather what’s new since last time.','2. Write a draft that matches “What good looks like”.','3. Check every name, number and date against the source.','4. List anything you’re unsure about at the top.',`5. Show it to ${who} and wait for a yes.`,'','## What good looks like',...(good.length?good:['Ask for one good example first']).map(g=>'- '+g),'','## Always hand to a person',...(b.stop.length?b.stop:['Anything it isn’t sure about']).map(s=>'- '+s.replace('it isn’t','you aren’t'))].join('\n');
+  return ['---',`name: ${slug(n)}`,`description: "Helps with this job: ${low.replace(/["\\]/g,'')}. ${when}"`,'---','',`# ${n}`,'','## Before you start','- Read people.md first, if there is one.',...(b.src.length?[`- Look in: ${b.src.join(', ')}`]:['- Ask where the information lives']),'- If anything is missing, ask for it. Never guess.','','## Steps',/^(When I|When s)/.test(b.when)?'1. Read the request, then find what it needs in the places above.':'1. Gather what’s new since last time.','2. Write a draft that matches “What good looks like”.','3. Check every name, number and date against the source.','4. List anything you’re unsure about at the top.',`5. Show it to ${who} and wait for a yes.`,'','## What good looks like',...(good.length?good:['Ask for one good example first']).map(g=>'- '+g),'','## Always hand to a person',...(b.stop.length?b.stop:['Anything it isn’t sure about']).map(s=>'- '+s.replace('it isn’t','you aren’t'))].join('\n');
 }
 let shown=null;
 function drawSkill(){const lines=skillText().split('\n'),old=shown&&new Set(shown);$('#fName').textContent=slug(S.b.n)+' / SKILL.md';$('#skill').innerHTML=lines.map(l=>`<span${old&&l&&!old.has(l)?' class="new"':''}>${esc(l)}</span>`).join('');shown=lines}
@@ -184,7 +223,7 @@ function drawBuild(){
   chips('#bWhen',WHEN,x=>S.b.when===x,x=>{S.b.when=x;drawSkill()});chips('#bSrc',SRC,x=>S.b.src.includes(x),x=>{S.b.src=flip(S.b.src,x);drawSkill()});chips('#bStop',STOP,x=>S.b.stop.includes(x),x=>{S.b.stop=flip(S.b.stop,x);drawSkill()});drawSkill();
 }
 [['#bName','n'],['#bGood','good'],['#bWho','who']].forEach(([id,k])=>$(id).addEventListener('input',e=>{S.b[k]=e.target.value;drawSkill();save()}));
-$('#copy').addEventListener('click',async()=>{const b=$('#copy');try{await navigator.clipboard.writeText(skillText());b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('#skill'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, now copy'}setTimeout(()=>b.textContent='Copy',2200)});
+$('#copy').addEventListener('click',async()=>{const b=$('#copy');b.textContent=await copyText(skillText(),$('#skill'))?'Copied':'Selected, now copy';setTimeout(()=>b.textContent='Copy',2200)});
 $('#toTrack').addEventListener('click',()=>{const n=S.b.n.trim()||'My task',c=S.cards.find(c=>c.mine&&c.n===n);if(!c)S.cards.push({id:Date.now(),n,o:S.b.who.trim()||'You',h:S.b.h||2,s:1,d:0,mine:true});drawBoard();openTab(2,true);toBench();save()});
 
 /* ---------- 3. Track ---------- */
@@ -266,9 +305,9 @@ function route(){const s=S.scope;if(s.type==='Not sure yet')return['scan','Start
   if(s.who==='Just my team'&&s.data==='No'&&s.type!=='Joining up systems')return['kit','You may not need a project','This looks small enough to build yourselves with the Automation Kit.'];return['scope','Worth a proper scope','There’s enough here to get wrong. Settle the points above before anyone starts building.']}
 function drawScope(){const s=S.scope,t=TYPES[s.type],r=route(),sys=s.sys.trim(),settle=[t[2]];
   if(s.data!=='No')settle.push(s.data==='Yes'?'What personal data it may read, and who approves that':'Whether personal data is involved at all');if(sys)settle.push(`How to connect safely to ${sys}`);if(s.who==='Whole company')settle.push('Who supports it once it’s live');if(s.when==='This month')settle.push('What can wait for version two');
-  const who={'Just my team':'your team','A few teams':'a few teams','Whole company':'the whole company','Customers':'your customers'}[s.who];
+  const who={'Just my team':'your team','A few teams':'a few teams','Whole company':'the whole company','Candidates':'your candidates'}[s.who]||'your team';
   $('#sheet').innerHTML=`<h3>Draft scope: ${esc(s.type==='Not sure yet'?'finding a starting point':s.type.toLowerCase())}</h3><p>A tool for ${who} to ${t[0]}${s.when==='No rush'?'':`, wanted ${s.when.toLowerCase()}`}.</p><h4>Not in version one</h4><ul><li>${t[1]}</li></ul><h4>To settle first</h4><ul>${settle.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="route"><h3>${r[1]}</h3><p>${r[2]}</p>${r[0]==='kit'?`<button class="btn" type="button" data-kit>Add the full kit, ${gbp(KIT_PRICE)}</button>`:`<button class="btn" type="button" data-add="${r[0]}" data-say="Add the ${P[r[0]].n}, ${gbp(P[r[0]].one)}">Add</button>`}</div>`;drawBasket()}
-function drawScopeForm(){const c=(el,k,l)=>chips(el,l,x=>S.scope[k]===x,x=>{S.scope[k]=x;drawScope()});c('#sType','type',Object.keys(TYPES));c('#sWho','who',['Just my team','A few teams','Whole company','Customers']);c('#sData','data',['Yes','No','Not sure']);c('#sWhen','when',['No rush','This quarter','This month']);$('#sSys').value=S.scope.sys;drawScope()}
+function drawScopeForm(){const c=(el,k,l)=>chips(el,l,x=>S.scope[k]===x,x=>{S.scope[k]=x;drawScope()});c('#sType','type',Object.keys(TYPES));c('#sWho','who',['Just my team','A few teams','Whole company','Candidates']);c('#sData','data',['Yes','No','Not sure']);c('#sWhen','when',['No rush','This quarter','This month']);$('#sSys').value=S.scope.sys;drawScope()}
 $('#sSys').addEventListener('input',e=>{S.scope.sys=e.target.value;drawScope();save()});
 
 /* ---------- Basket ---------- */
@@ -278,9 +317,9 @@ function totals(){let one=0,mo=0,n=0;for(const[id,q]of Object.entries(S.basket))
 const plural={person:'people'},units=(q,u)=>`${q} ${q===1?u:plural[u]||u+'s'}`,sumText=t=>[t.one&&gbp(t.one)+' once',t.mo&&gbp(t.mo)+' a month'].filter(Boolean).join(' and ');
 function drawBasket(){
   const t=totals(),n=Object.keys(S.basket).length;$('#count').textContent=n;$('#basketBtn').setAttribute('aria-label',`Basket, ${n} ${n===1?'item':'items'}`);$('#tray').hidden=!n;document.body.classList.toggle('has',!!n);$('#traySum').textContent=sumText(t);
-  all('[data-add]').forEach(b=>{const on=!!S.basket[b.dataset.add];b.setAttribute('aria-pressed',on);b.textContent=on?'In basket':b.dataset.say||'Add';b.setAttribute('aria-label',`${on?'Remove':'Add'} ${P[b.dataset.add].n}${on?' from':' to'} basket`)});
+  all('[data-add]').forEach(b=>{const on=!!S.basket[b.dataset.add];b.setAttribute('aria-pressed',on);b.textContent=on?'In basket':b.dataset.say||'Add';if(b.dataset.say&&!on)b.removeAttribute('aria-label');else b.setAttribute('aria-label',on?`In basket: ${P[b.dataset.add].n}. Remove`:`Add ${P[b.dataset.add].n} to basket`)});
   all('[data-kit]').forEach(b=>{const on=kits()>0;b.setAttribute('aria-pressed',on);b.dataset.say||=b.textContent;b.textContent=on?'Kit in basket':b.dataset.say});
-  $('#items').innerHTML=n?Object.entries(S.basket).map(([id,q])=>`<div class="item" data-id="${id}"><b>${P[id].n}</b><span>${P[id].mo?gbp(P[id].mo*q)+' a month':gbp(P[id].one*q)}</span><div class="step"><button type="button" data-q="-1" aria-label="Fewer: ${P[id].n}">−</button><output>${units(q,P[id].unit)}</output><button type="button" data-q="1" aria-label="More: ${P[id].n}">+</button></div><span class="soft small">${P[id].note||''}</span></div>`).join('')+(t.off?`<div class="sum"><span>Full kit saving</span><span>−${gbp(t.off)}</span></div>`:'')+(t.one?`<div class="sum t"><span>To pay once</span><span>${gbp(t.one)}</span></div>`:'')+(t.mo?`<div class="sum${t.one?'':' t'}"><span>Each month</span><span>${gbp(t.mo)}</span></div>`:'')+'<p class="soft small">Draft prices, excluding VAT.</p>':'<p>Nothing in here yet. The Scanner is a good place to start.</p>';
+  $('#items').innerHTML=n?Object.entries(S.basket).map(([id,q])=>`<div class="item" data-id="${id}"><b>${P[id].n}</b><span>${P[id].mo?gbp(P[id].mo*q)+' a month':gbp(P[id].one*q)}</span><div class="step"><button type="button" data-q="-1" aria-label="Fewer: ${P[id].n}">−</button><output>${units(q,P[id].unit)}</output><button type="button" data-q="1" aria-label="More: ${P[id].n}">+</button></div><span class="soft small">${P[id].note||''}</span></div>`).join('')+(t.off?`<div class="sum"><span>Full kit saving</span><span>−${gbp(t.off)}</span></div>`:'')+(t.one?`<div class="sum t"><span>To pay once</span><span>${gbp(t.one)}</span></div>`:'')+(t.mo?`<div class="sum${t.one?'':' t'}"><span>Each month</span><span>${gbp(t.mo)}</span></div>`:'')+`<p class="soft small">Draft prices. ${S.basket.member?n>1?'Membership includes VAT. Everything else is plus VAT.':'Including VAT. Nothing to pay for the first two weeks.':'Plus VAT.'}</p>`:'<p>Nothing in here yet. The Scanner is a good place to start.</p>';
   $('#order').hidden=!n;save();
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),k=e.target.closest('[data-kit]');
@@ -302,7 +341,7 @@ function drawAll(){
 $('#reset').addEventListener('click',()=>{const f=fresh();Object.assign(S,{team:f.team,tasks:f.tasks,cards:f.cards,b:null,tab:0});drawAll();toBench()});
 const good=d=>d&&d.v===1&&Array.isArray(d.tasks)&&Array.isArray(d.cards);
 let kept;try{kept=JSON.parse(localStorage.getItem(KEY))}catch{} // read before the first save
-const boot=d=>{const old=good(d?.s)?d.s:kept;if(good(old))S={...fresh(),...old};Object.keys(S.basket).forEach(k=>{if(!P[k])delete S.basket[k]});if(d?.m)['#omail','#wmail','#newTask'].forEach((id,i)=>$(id).value=d.m[i]||'');drawAll()};
+const boot=d=>{const old=good(d?.s)?d.s:kept;if(good(old))S={...fresh(),...old};if(!TEAMS[S.team])Object.assign(S,{team:'People',tasks:copyTasks('People')});Object.keys(S.basket).forEach(k=>{if(!P[k])delete S.basket[k]});if(d?.m)['#omail','#wmail','#newTask'].forEach((id,i)=>$(id).value=d.m[i]||'');drawAll()};
 boot();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({s:S,m:['#omail','#wmail','#newTask'].map(i=>$(i).value)}));hot?.ready?hot.ready(boot):boot(hot?.data);
 }
