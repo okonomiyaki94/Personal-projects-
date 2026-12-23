@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One thread brand ideas</title>
+<meta name="claude:search" content="Brand exploration showing how people.md and Clarke Advisory can share one identity. Tangled lines turn into the text of a file, and a single pink thread runs down the whole page. Compare three logo ideas and three colour schemes, and see them applied to a website, a phone app, a social profile and a report. Also: brand board, logo options, visual identity.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Funnel+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--field:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e4f4f9);--soft:light-dark(#35525e,#a4c3cf);--panel:light-dark(#fff,#0c3140);--line:light-dark(#06222e33,#e4f4f933);--hot:#ff2e7e;--on:#06222e;--two:light-dark(#9fd3e3,#0f566d)}
+:root[data-theme=light],:root[data-p=ice]{color-scheme:light}:root[data-theme=dark],:root[data-p=night]{color-scheme:dark}
+:root[data-p=ice]{color-scheme:light}:root[data-p=night]{color-scheme:dark}
+:root[data-p=coral]{color-scheme:light;--field:#f6f2ea;--ink:#14161f;--soft:#55565c;--panel:#fff;--line:#14161f33;--hot:#ff6b4a;--on:#14161f;--two:#3dd6a3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--field);color:var(--ink);font:17px/1.55 "Funnel Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.wm,.big{font-family:"Funnel Display","Funnel Sans",system-ui,sans-serif;font-weight:500;line-height:1.06;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,60px);max-width:14ch}h2{font-size:clamp(30px,4vw,48px);max-width:18ch}h3{font-size:24px}p{margin:0;max-width:60ch;text-wrap:pretty}ul{list-style:none;margin:0;padding:0}
+main{position:relative}section{padding:clamp(52px,7vw,96px) max(5vw,16px);position:relative}.w{max-width:1240px;margin:auto}.soft{color:var(--soft)}.small{font-size:15px}
+.head{display:grid;grid-template-columns:1.2fr 1fr;gap:16px 64px;align-items:end;margin-bottom:clamp(28px,4vw,52px)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+/* The page thread sits above panel colours and below words. */
+#thread{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}#thread path{fill:none;stroke:var(--hot);stroke-width:5;stroke-linecap:round}
+.w,.up{position:relative}h1,h2,h3,p,button,.up,.row{position:relative;z-index:2}
+.via{position:absolute;width:0;height:0}
+
+.file{display:grid;grid-template-columns:42% 1fr;margin:clamp(20px,3vw,36px) calc(-1*max(5vw,16px)) 0 calc(-1*max(5vw,16px))}.wide{max-width:none}
+.file svg{width:100%;height:0;min-height:100%;display:block;overflow:visible}.file li{height:39px;display:flex;align-items:center;line-height:1.15;padding:0 16px 0 14px;font-size:18px}.file .h{font-weight:600}.file li span{position:relative;z-index:2}.file .hot span{background:var(--hot);color:var(--on);padding:5px 12px;margin-left:-14px}
+.ln path{fill:none;stroke:var(--ink);vector-effect:non-scaling-stroke}
+
+.marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1px}.mk3{display:grid;grid-template-rows:260px auto;gap:20px}.show{background:var(--panel);display:grid;place-items:center;padding:20px;color:var(--ink)}.mk3:nth-child(2) .show{background:var(--two)}.mk3:nth-child(3) .show{background:var(--ink);color:var(--field)}
+.lock{display:inline-flex;align-items:center;gap:.36em;white-space:nowrap}.lock svg{height:1.05em;width:auto;overflow:visible;flex:none}.show .lock{font-size:clamp(28px,3.7vw,50px)}
+.wm i{display:inline-block;width:.23em;height:.23em;border-radius:50%;background:var(--hot);margin:0 .05em}
+.txt{display:grid;gap:10px;align-content:start;padding-right:26px;justify-items:start}.sizes{display:flex;align-items:center;gap:18px;height:48px}.sizes span{display:grid;place-items:center;border-radius:22%;background:var(--ink);color:var(--field)}.sizes svg{width:62%;height:62%;overflow:visible}
+button{font:500 16px/1.2 "Funnel Sans",system-ui,sans-serif;min-height:44px;padding:0 17px;border:1px solid var(--ink);border-radius:4px;background:none;color:var(--ink);cursor:pointer}button:hover{background:var(--ink);color:var(--field)}button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:var(--on)}
+
+.pair{display:grid;grid-template-columns:1fr 1fr;margin:0 calc(-1*max(5vw,16px))}.pair>div{padding:clamp(28px,4vw,56px) max(5vw,16px);display:grid;gap:14px;align-content:start;min-height:230px}.pair p{max-width:44ch}.pair .lock{font-size:clamp(27px,3.4vw,44px);margin-bottom:18px}.pmd{background:var(--panel)}.cla{background:var(--ink);color:var(--field)}
+.pick{display:flex;flex-wrap:wrap;gap:10px 34px;margin-bottom:26px}.pick div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+.apps{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:30px}.mock{background:var(--panel);border-radius:6px;position:static;box-shadow:0 26px 50px -34px #06222e99}
+.web{grid-column:1/9;height:470px}.phone{grid-column:9/13;grid-row:1/3;border-radius:34px;border:9px solid var(--ink);padding:24px 20px;display:flex;flex-direction:column;gap:14px}.social{grid-column:1/6}.rep{grid-column:6/9}
+.web{background:var(--field);border:1px solid var(--line);padding:18px 26px;position:relative;overflow:hidden}.web .bar{display:flex;gap:22px;align-items:center;font-size:15px}.web .bar .lock{font-size:22px;margin-right:auto}.web .big{font-size:clamp(32px,4.3vw,54px);max-width:12ch;margin:34px 0 18px}.go{display:inline-flex;align-items:center;min-height:42px;padding:0 17px;background:var(--ink);color:var(--field);border-radius:4px;font-weight:500;font-size:15px}
+.web .ln{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px;opacity:.75}
+.phone .lock{font-size:22px}.scr{height:200px;margin:0 -20px;background:var(--two);position:relative;overflow:hidden}.scr svg{width:100%;height:100%}.done{display:grid;grid-template-columns:repeat(16,1fr);gap:3px}.done i{height:20px;background:var(--line)}.done i:nth-child(-n+5){background:var(--ink)}.phone h3{font-size:21px}.li{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:2px}.phone .go{justify-content:center;margin-top:auto;background:var(--hot);color:var(--on);min-height:48px;font-size:16px}
+.ban{height:104px;background:var(--field);border-radius:6px 6px 0 0;border:1px solid var(--line);border-bottom:0;overflow:hidden}.ban svg{width:100%;height:100%}.ava{width:78px;height:78px;border-radius:50%;background:var(--ink);color:var(--field);display:grid;place-items:center;margin:-44px 0 0 20px;border:4px solid var(--panel);position:relative;z-index:2}.ava svg{width:42px;overflow:visible}.body{padding:10px 20px 22px;display:grid;gap:8px}.diff{font-size:16px;display:grid;gap:4px;margin-top:6px}.diff span{padding:7px 11px;border-radius:3px;position:relative;z-index:2}.diff .a{background:var(--field);text-decoration:line-through;text-decoration-thickness:1px}.diff .b{background:var(--hot);color:var(--on)}
+.rep{padding:18px;display:flex;flex-direction:column;gap:8px}.rep .lock{font-size:16px}.rep h3{font-size:22px;margin-top:8px}.rep ol{margin:8px 0 0;padding:0 0 0 38%;list-style:none;font-size:14px;line-height:1.2}.rep li{height:32px;display:flex;align-items:center;border-bottom:1px solid var(--line)}.rep p{margin-top:auto;font-size:13px}
+
+.tree{display:grid;grid-template-columns:1fr 1.15fr;gap:32px 72px}.tree ul{padding-left:64px}.tree li{display:grid;grid-template-columns:200px 1fr;gap:4px 20px;padding:17px 0;align-items:baseline;position:relative}.tree li::before{content:"";position:absolute;left:-42px;top:33px;width:28px;height:2px;background:var(--ink)}.tree .wm{font-size:27px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 72px}.two .big{font-size:clamp(25px,3vw,36px);padding:16px 0;border-top:1px solid var(--line)}.gap{display:grid;gap:16px}
+footer{background:var(--ink);color:var(--field);padding:34px max(5vw,16px);font-size:15px;position:relative;z-index:2}
+@media(min-width:901px){.scr{height:300px}}
+@media(max-width:900px){.apps{grid-template-columns:minmax(0,1fr)}.apps>*{grid-column:auto;grid-row:auto}.phone{max-width:340px;width:100%;justify-self:center;min-height:560px}.head,.tree,.two{grid-template-columns:minmax(0,1fr)}.rep{min-height:320px}}
+@media(max-width:700px){.marks{grid-template-columns:minmax(0,1fr);gap:40px}.mk3{grid-template-rows:190px auto}.show .lock{font-size:42px}.pair{grid-template-columns:minmax(0,1fr)}.pair>div{min-height:0}.file{grid-template-columns:27% 1fr}.file li{font-size:15.5px;height:41px}.web{height:430px;padding:16px}.web .bar span:not(.lock):not(.wm){display:none}.tree ul{padding-left:44px}.tree li{grid-template-columns:minmax(0,1fr)}.tree li::before{left:-28px;width:18px}#thread path{stroke-width:4}}
+</style>
+</head>
+<body>
+<main id="top">
+<svg id="thread" aria-hidden="true"><path id="tp"/></svg>
+
+<section style="padding-top:clamp(26px,4vw,52px);padding-bottom:clamp(40px,5vw,70px)"><div class="w head" style="margin:0 auto"><h1>Yes, they’re the same idea</h1><p>A .md file is just lines of text. Your thread is one of those lines: the one that matters most. So people.md is where the thread ends up.</p></div>
+<div class="file" id="file"><svg class="ln" id="hero" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Tangled lines straighten out, and each becomes a line of text in a people.md file"></svg><ul id="rows"></ul></div></section>
+
+<section style="background:var(--field);padding-top:24px"><div class="w"><div class="head"><h2>Three ways to draw it</h2><p>The first is my pick. Choose any of them, and the examples further down will change to match.</p></div><div class="marks" id="marks"></div></div></section>
+
+<section style="padding-bottom:0"><div class="w"><div class="head"><h2>One palette, two volumes</h2><p>Keep the colours you like. people.md gets the bright version, because it’s the one people meet. Clarke Advisory goes quiet: dark, with one pink line. Pink always means “follow this”, never decoration.</p></div></div>
+<div class="pair"><div class="pmd"><span class="lock" data-lock="p"></span><p>The name people see, join and buy from. The shop, the learning hub, the membership and the posts.</p></div><div class="cla"><i class="via" data-v style="left:97%;top:6%"></i><span class="lock" data-lock="c"></span><p>The company behind it. Contracts, invoices, and projects that aren’t about HR.</p></div></div></section>
+
+<section id="use"><div class="w"><div class="head"><h2>The thread runs through everything</h2><p>One line passes through the app, the website, the profile and the report. Try your earlier coral and mint too, and see which feels like you.</p></div>
+<div class="pick"><div role="group" aria-label="Logo" id="pl"></div><div role="group" aria-label="Colours" id="pc"></div></div>
+<div class="apps">
+<article class="mock web" aria-label="Website example"><div class="bar up"><span class="lock" data-lock="p"></span><span>Shop</span><span>Learn</span><span>Scoping</span></div><p class="big">Teach AI how your People team works</p><span class="go up">Try the scan</span><svg class="ln" data-ln="15" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></article>
+<article class="mock phone" aria-label="Membership app example"><span class="lock up" data-lock="p"></span><div class="scr"><svg class="ln" data-ln="9" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div><h3>Why Claude forgets</h3><p class="soft small">Today’s lesson, 2 minutes</p><div class="done up" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="small">5 of 16 lessons done</p><div class="li up"><b>This month’s skill</b><span class="soft small">Probation reviews, ready to install</span></div><div class="li up"><b>What changed</b><span class="soft small">Three things worth knowing in January</span></div><p class="small" style="margin-top:auto">Free for two weeks, then £19.99 a month.</p><span class="go up" style="margin-top:0">Start free</span></article>
+<article class="mock social" aria-label="Social profile example"><div class="ban"><svg class="ln" data-ln="11" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div><div class="ava" data-mark></div><div class="body"><h3 class="wm" data-word></h3><p class="small soft">A Clarke Advisory company</p><div class="diff"><span class="a">Annual review, written from memory</span><span class="b">Monthly check-in, drafted by AI, approved by the manager</span></div></div></article>
+<article class="mock rep" aria-label="Report example"><span class="lock up" data-lock="c"></span><h3>Start with policy questions</h3><ol class="up"><li><b>Policy questions</b></li><li>Meeting actions</li><li>Interview feedback</li><li>Headcount report</li></ol><p class="soft">Made with the people.md Scanner</p></article>
+</div></div></section>
+
+<section style="background:var(--panel)" id="names"><div class="w tree"><div class="gap" style="align-content:start"><h2>Every product is a file</h2><p>This was in your strategy doc, and the thread makes it stronger. The menu reads like a folder, and each file is one stop along the line.</p><p class="soft">It also gives new products a name straight away.</p></div><ul id="tree"></ul></div></section>
+
+<section><div class="w two"><div class="gap" style="align-content:start"><h2>Lines that go with it</h2><p>Keep your favourite as the main one. The other two are for posts and page headings, where the thread does the talking.</p></div><div><p class="big">Teach AI how your People team works.</p><p class="big">Find the thread. Follow it.</p><p class="big">Work gets tangled. Start with one line.</p></div></div></section>
+
+<section style="background:var(--panel)"><div class="w two"><h2>Where I’d be careful</h2><div class="gap"><p><b>The name is hard to own.</b> .md is a common file ending, so others can use names like it. The thread is the part that’s yours, so use it everywhere.</p><p><b>Not everyone knows what .md means.</b> Say it once, early: “the file that teaches AI about your people”.</p><p><b>Pink is for shapes and big blocks.</b> It’s too light for small text on white, so keep words dark.</p></div></div></section>
+</main>
+<footer><div class="w">Brand ideas for people.md and Clarke Advisory, December 2026. The examples show sample content.</div></footer>
+<script>
+{
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],R=n=>[...Array(n).keys()],calm=matchMedia('(prefers-reduced-motion:reduce)');
+const smooth=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)},rnd=i=>{const v=Math.sin(i*127.1+11.7)*43758.5453;return v-Math.floor(v)};
+/* Logos: change a shape here and it changes everywhere */
+const L=(d,w=2.3,c='currentColor')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`,H='var(--hot)';
+const MARK={
+  lines:`<svg viewBox="0 0 28 28" aria-hidden="true">${L('M1.5 23C8.5 23 7.5 6.5 14 6.5H25.5')}${L('M1.5 5C8.5 5 7.5 21.5 14 21.5H20')}${L('M1.5 14H27',2.9,H)}</svg>`,
+  dot:`<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 26V9M5 14.2a6.2 6.2 0 1 1 0 .1" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="19.5" r="2.7" fill="${H}"/></svg>`,
+  hash:`<svg viewBox="0 0 34 28" aria-hidden="true">${L('M11 3L7.5 25')}${L('M20.5 3L17 25')}${L('M2 18.5H23.5')}${L('M4 9.5H22C28 9.5 27 4 33 4',2.9,H)}</svg>`,
+  clarke:`<svg viewBox="0 0 28 28" aria-hidden="true">${L('M1 5C10 5 9 20 27 20',1.7)}${L('M1 23C10 23 9 8 27 8',1.7)}${L('M1 14H27',2.5,H)}</svg>`};
+const IDEAS=[['lines','Sorted lines','Your Clarke Advisory logo, but the lines come out as text on a page. Side by side, the two look like family.','It needs the name beside it until people know it.'],
+  ['dot','The dot','The thread ends at the dot in people.md. It’s the simplest, and it works at any size.','Plenty of brands have a coloured dot.'],
+  ['hash','The heading mark','A # starts every heading in a .md file. One stroke is your thread, and it runs on.','Most HR people will see a hashtag.']];
+const COLS=[['ice','Ice and pink'],['night','Night and pink'],['coral','Coral and mint, your earlier plan']];
+let S={logo:'lines',p:''};
+const word=l=>`<span class="wm">people${l==='dot'?'<i></i>':'.'}md</span>`,lock=l=>(l==='dot'?'':MARK[l])+word(l);
+$('#marks').innerHTML=IDEAS.map(([k,n,t,w])=>`<div class="mk3"><div class="show up"><span class="lock">${lock(k)}</span></div><div class="txt"><div class="sizes up" aria-hidden="true">${[48,32,20].map(s=>`<span style="width:${s}px;height:${s}px">${MARK[k]}</span>`).join('')}</div><h3>${n}</h3><p>${t}</p><p class="soft">Watch out: ${w[0].toLowerCase()+w.slice(1)}</p><button type="button" data-logo="${k}">Use this one</button></div></div>`).join('');
+$('#pl').innerHTML=IDEAS.map(([k,n])=>`<button type="button" data-logo="${k}">${n}</button>`).join('');$('#pc').innerHTML=COLS.map(([k,n])=>`<button type="button" data-p="${k}">${n}</button>`).join('');
+function paint(){
+  all('[data-lock]').forEach(e=>e.innerHTML=e.dataset.lock==='c'?MARK.clarke+'<span class="wm">Clarke Advisory</span>':lock(S.logo));all('[data-mark]').forEach(e=>e.innerHTML=MARK[S.logo]);all('[data-word]').forEach(e=>e.innerHTML=word(S.logo));
+  S.p?document.documentElement.dataset.p=S.p:delete document.documentElement.dataset.p;
+  const cur=S.p||(getComputedStyle(document.body).backgroundColor==='rgb(6, 34, 46)'?'night':'ice');
+  all('button[data-logo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.logo===S.logo));all('button[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===cur));
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.logo)S.logo=b.dataset.logo;if(b.dataset.p)S.p=b.dataset.p;paint();route()});
+
+/* First picture: each tangled line ends at a line of text */
+const FILE=['# people.md','## How we sound','Warm, direct, plain English','Say “team member”, not “employee”','## Where answers live','The handbook first, then the People team','## Always hand to a person','Dismissals, grievances, health and pay','## What good looks like','Two examples you’re proud of'],HOTROW=6;
+$('#rows').innerHTML=FILE.map((t,i)=>`<li class="${t[0]==='#'?'h':''}${i===HOTROW?' hot':''}"><span${i===HOTROW?' id="from"':''}>${t}</span></li>`).join('');
+const wave=(n,i,t,seed)=>{const order=(i*7+seed)%n,y0=10+80*(order+.5)/n,y1=(i+.5)*100/n;let d='';for(let q=0;q<=48;q++){const u=q/48,k=smooth((u-.36)/.5),y=y0+9*Math.sin(u*8+rnd(i+seed)*6.3+t)+5*Math.sin(u*15+rnd(i+seed+40)*6.3-t*1.3);d+=(q?'L':'M')+(u*100).toFixed(1)+' '+(y+(y1-y)*k).toFixed(2)}return d};
+const hero=$('#hero');hero.innerHTML=FILE.map((_,i)=>`<path style="${i===HOTROW?'stroke:var(--hot);stroke-width:5':'stroke-width:1.5'}"/>`).join('');const hp=[...hero.children];hero.append(hp[HOTROW]);
+all('[data-ln]').forEach((s,k)=>{const n=+s.dataset.ln;s.innerHTML=R(n).map(i=>`<path stroke-width="1.1" d="${wave(n,i,0,k+3)}"/>`).join('')});
+let raf=0,seen=true;const drawHero=t=>hp.forEach((p,i)=>p.setAttribute('d',wave(FILE.length,i,t*.00045,0)));
+const tick=t=>{raf=0;drawHero(t);if(seen&&!calm.matches)raf=requestAnimationFrame(tick)};const run=()=>{if(calm.matches)drawHero(0);else if(!raf&&seen)raf=requestAnimationFrame(tick)};
+const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting;run()});io.observe(hero);calm.addEventListener('change',()=>{run();route()});
+
+const TREE=[['scan.md','Find what’s worth fixing'],['build.md','Make it yourselves, a question at a time'],['track.md','See what’s running, and what needs a check'],['learn.md','The membership: lessons and a new skill each month'],['scope.md','Plan a bigger job before you spend'],['changelog.md','What changed in AI this month, for free']];
+$('#tree').innerHTML=TREE.map(([a,b])=>`<li><span class="wm up">${a}</span><span class="up">${b}</span></li>`).join('');
+
+/* The page thread: a smooth line through real places on the page, worked out after layout */
+const tp=$('#tp'),main=$('main');let len=0,table=[];
+function route(){
+  const m=main.getBoundingClientRect(),W=m.width,small=W<701,box=e=>{const r=(typeof e==='string'?$(e):e).getBoundingClientRect();return{l:r.left-m.left,r:r.right-m.left,t:r.top-m.top,b:r.bottom-m.top,w:r.width,h:r.height}};
+  const f=box('#from'),P=[],add=(x,y)=>P.push([x,y]);
+  add(f.r-4,(f.t+f.b)/2);
+  const marks=all('.mk3'),mt=box('#marks'),edge=small?W-8:Math.min(W-20,mt.r+Math.max(24,(W-1240)/8));
+  if(small)add(edge,f.b+90);else{add(Math.min(W-40,f.r+W*.16),f.t+50);add(edge,f.b+170)}
+  add(edge,mt.t+60);add(edge,mt.b-40);
+  const pr=box('.pair');add(edge,pr.t-60);add(edge,pr.b-60);
+  const web=box('.web'),ph=box('.phone'),scr=box('.scr'),ban=box('.ban'),rep=box('.rep ol');
+  const card=box('.rep'),row=box('.rep b'),ln=box('.web .ln'),y1=(row.t+row.b)/2;
+  if(W>900){ // app, then website, then round to the profile and across to the report
+    add(edge,scr.t-70);add(edge-2,scr.t+52);add(scr.l+scr.w*.6,scr.t+scr.h*.62);add(scr.l-22,scr.t+scr.h*.55);add(ln.l+ln.w*.72,ln.t+ln.h*.62);add(ln.l+ln.w*.3,ln.t+ln.h*.36);add(web.l,ln.t+ln.h*.6);add(web.l-30,web.b+20);add(ban.l,ban.t+62);add(ban.l+ban.w*.5,ban.t+44);add(ban.r,ban.t+58);add(rep.l+8,rep.t+rep.h*.62);add(rep.l+rep.w*.2,rep.t+rep.h*.36);add(row.l-7,y1);
+  }else{
+    add(edge,web.t+60);add(ln.l+ln.w*.7,ln.t+ln.h*.45);add(ln.l+ln.w*.25,ln.t+ln.h*.7);add(8,web.b+22);add(ph.l-(ph.l>30?22:4),scr.t+30);add(scr.l+scr.w*.4,scr.t+scr.h*.6);add(scr.r-10,scr.t+scr.h*.5);add(Math.min(edge,ph.r+20),scr.b+90);add(Math.min(edge,ph.r+20),ph.b-60);add(ban.l+ban.w*.62,ban.t+36);add(ban.l+ban.w*.3,ban.t+66);add(7,ban.b+30);add(7,card.t-30);add(rep.l+rep.w*.12,rep.t+rep.h*.55);add(row.l-7,y1);
+  }
+  const li=all('#tree li').map(box),x=li[0].l-(small?28:42),nx=box('#names'),Q=[[row.r+7,y1]],to=(a,b)=>Q.push([a,b]),g=card.r+(W>900?15:8);
+  to(g,y1+46);to(g,card.b-20);if(W<=900){to(W*.55,nx.t-20);to(8,nx.t+26);to(8,li[0].t-50)}
+  to(x,li[0].t-30);to(x,li[0].t+34);to(x,li[2].t+34);to(x,li[4].t+34);to(x,li[5].t+34);
+  const spline=P=>{let d=`M${P[0].map(v=>v.toFixed(1))}`;for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],c=P[i+1],e=P[i+2]||c,k=.17;d+=`C${[b[0]+(c[0]-a[0])*k,b[1]+(c[1]-a[1])*k,c[0]-(e[0]-b[0])*k,c[1]-(e[1]-b[1])*k,c[0],c[1]].map(v=>v.toFixed(1))}`}return d};
+  tp.setAttribute('d',spline(P)+spline(Q));
+  len=tp.getTotalLength();table=R(301).map(i=>{const q=tp.getPointAtLength(len*i/300);return q.y});for(let i=1;i<301;i++)table[i]=Math.max(table[i],table[i-1]);follow();
+}
+function follow(){ // the thread is drawn down to wherever the reader has got to
+  if(calm.matches){tp.style.strokeDasharray='none';return}
+  const y=scrollY-main.offsetTop+innerHeight*.86,end=scrollY+innerHeight>=document.documentElement.scrollHeight-4;let i=table.findIndex(v=>v>y);if(i<0||end)i=300;tp.style.strokeDasharray=`${len*i/300} ${len}`;
+}
+addEventListener('scroll',follow,{passive:true});const ro=new ResizeObserver(()=>route());ro.observe(main);document.fonts?.ready.then(()=>route());
+const mo=new MutationObserver(paint);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+paint();drawHero(0);run();route();
+const hot=window.claude?.hot,back=d=>{if(d?.logo&&MARK[d.logo]){S=d;paint();route()}};hot?.snapshot?.(()=>S);hot?.ready?hot.ready(back):back(hot?.data);
+}
+</script>
+</body>
+</html>
