@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Clarke Advisory clip</title>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500&family=Funnel+Sans:wght@500&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#06222e;display:grid;place-items:center;min-height:100vh}canvas{height:100vh;max-width:100vw;object-fit:contain}</style></head>
+<body><canvas id="c" width="1080" height="1350"></canvas>
+<script>
+// Every frame is computed from time alone, so any render is repeatable: call seek(seconds).
+const W=1080,H=1350,END=14,BG='#dff1f7',INK='#06222e',HOT='#ff2e7e',cx=c.getContext('2d'),N=39,PINK=6;
+const cl=v=>Math.max(0,Math.min(1,v)),io=v=>{v=cl(v);return v<.5?4*v**3:1-(-2*v+2)**3/2},out=v=>1-(1-cl(v))**4,ss=v=>{v=cl(v);return v*v*(3-2*v)};
+const at=(t,a,b,f=io)=>f((t-a)/(b-a)),mix=(a,b,k)=>a+(b-a)*k;
+const rnd=i=>{const v=Math.sin(i*127.1+11.7)*43758.5453;return v-Math.floor(v)};
+const seed=[...Array(N)].map((_,i)=>({s:rnd(i),a:rnd(i+99)*6.28,f:1.2+rnd(i+50)*2}));
+const bars=[{y:610,w:620,n:'Hand to AI'},{y:860,w:920,n:'AI drafts, you check'},{y:1110,w:480,n:'Keep with a person'}],BH=92;
+const DISP='"Funnel Display",sans-serif',SANS='"Funnel Sans",sans-serif';
+
+// Text rises out of a mask line by line, and leaves upwards before the next text arrives.
+function text(t,lines,x,y,size,a,b,{fill=INK,font=DISP,lh=1.08,first=false}={}){
+  lines.forEach((s,i)=>{
+    const inn=first?1:at(t,a+i*.11,a+.55+i*.11,out),off=at(t,b+i*.05,b+.28+i*.05);
+    if(inn<=0||off>=1)return;
+    const top=y+i*size*lh;cx.save();cx.beginPath();cx.rect(0,top-size*.95,W,size*1.24);cx.clip();
+    cx.font=`500 ${size}px ${font}`;cx.letterSpacing=font===DISP?`${-size*.02}px`:'0px';cx.fillStyle=fill;
+    cx.fillText(s,x,top+(1-inn)*size*1.3-off*size*1.3);cx.restore();
+  });
+}
+function field(t){
+  const lens=mix(1.45,-.45,at(t,2.2,4.3,ss));
+  const order=[...Array(N).keys()].filter(i=>i!==PINK).concat(PINK);
+  for(const i of order){
+    const g=Math.floor(i/13),j=i%13,o=seed[i],bar=bars[g],late=g*.12+j*.012;
+    const k=at(t,4.7+late,5.6+late),tidy=500+i*20.5,barY=bar.y+(j-6)*(BH/13);
+    const x0=mix(-20,80,k),x1=mix(W+20,80+bar.w,k),drop=at(t,7.55+(2-g)*.07,8.1+(2-g)*.07)*(g?900:0);
+    if(drop>=900)continue;
+    cx.beginPath();
+    for(let q=0;q<=120;q++){
+      const x=mix(x0,x1,q/120),u=x/W,m=1-ss((u-lens+.2)/.4);
+      const wild=890+(o.s-.5)*560+150*Math.sin(u*o.f*4.4+o.a+t*.55)+80*Math.sin(u*o.f*9-o.a+t*.8);
+      const y=mix(mix(tidy,wild,m),barY,k)+drop;
+      q?cx.lineTo(x,y):cx.moveTo(x,y);
+    }
+    const hot=i===PINK;
+    cx.strokeStyle=hot||(g===0&&k>.55)?HOT:INK;
+    cx.lineWidth=mix(hot?9:2,BH/13+1.2,k);cx.globalAlpha=hot?1:mix(.68,1,k);cx.stroke();cx.globalAlpha=1;
+  }
+}
+function seek(t){
+  cx.fillStyle=BG;cx.fillRect(0,0,W,H);
+  if(t<8.4)field(t);
+  text(t,['Work arrives','like this'],80,190,128,0,2.15,{first:true});
+  text(t,['We follow','the thread'],80,190,128,2.65,4.55);
+  text(t,['Then sort what','AI should do'],80,190,128,5,7.25);
+  bars.forEach((b,i)=>text(t,[b.n],80,b.y-BH/2-22,50,5.65+i*.13,7.2,{font:SANS}));
+  // The first bar grows to fill the frame, then closes back down to a single line.
+  const grow=at(t,7.6,8.35),shut=at(t,10.6,11.25),mark=at(t,11.1,11.75);
+  const MX=80,MW=250,MY=560;
+  if(grow>0){
+    const top=mix(mix(bars[0].y-BH/2,0,grow),MY-7,shut),bot=mix(mix(bars[0].y+BH/2,H,grow),MY+7,shut);
+    const l=mix(mix(80,0,grow),MX,mark),r=mix(mix(80+bars[0].w,W,grow),MX+MW,mark);
+    cx.fillStyle=HOT;cx.fillRect(l,top,r-l,bot-top);
+  }
+  text(t,['Built around','your team.','Tested before','launch.'],80,480,140,8.2,10.3);
+  // Logo: the thread is its middle line, and the two curves draw on from the left.
+  const d=at(t,11.55,12.2);
+  if(d>0){cx.lineWidth=14;cx.strokeStyle=INK;for(const s of[-1,1]){cx.beginPath();
+    for(let q=0;q<=80*d;q++){const u=q/80,y=MY+s*mix(-88,60,ss(u*1.05));q?cx.lineTo(MX+u*MW,y):cx.moveTo(MX,y)}cx.stroke()}
+    cx.fillStyle=HOT;cx.fillRect(MX,MY-7,MW,14)}
+  text(t,['Clarke','Advisory'],74,850,196,11.85,99,{lh:1});
+  text(t,['Your team’s work, rebuilt with AI'],80,1160,56,12.25,99,{font:SANS});
+}
+const ready=Promise.all([document.fonts.load('500 100px "Funnel Display"'),document.fonts.load('500 50px "Funnel Sans"')]);
+if(!location.hash)ready.then(()=>{const s=performance.now();(function go(n){seek(((n-s)/1000)%END);requestAnimationFrame(go)})(s)});
+</script></body></html>
