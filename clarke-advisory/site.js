@@ -85,7 +85,7 @@ function draw(t){
     cx.beginPath();
     for(let q=0;q<=step;q++){
       const x=mix(x0,x1,q/step),u=x/W;let y=mid;
-      if(u<pin){const d=(pin-u)/pin;if(!hot)y+=d*fh*((o.s-.5)*.95+.15*Math.sin(u*o.f*6+o.a+t*.00026)+.08*Math.sin(u*o.f*13-o.a+t*.00035))} // tangled, closing in
+      if(u<pin){const d=(pin-u)/pin;y+=hot?smooth(d*1.25)*fh*(.19*Math.sin(u*23+.6+t*.0003)+.07*Math.sin(u*43+t*.0004)):d*fh*((o.s-.5)*.95+.15*Math.sin(u*o.f*6+o.a+t*.00026)+.08*Math.sin(u*o.f*13-o.a+t*.00035))} // tangled, closing in; pink eases into the point so it leaves straight
       else y+=slotOf(i)*fh*.27*(u-pin)/(1-pin); // straight out, in order
       y=mix(y,tidy,open);
       y=mix(y,by,k)+drop;q?cx.lineTo(x,y):cx.moveTo(x,y);
@@ -145,8 +145,8 @@ How our People team works. Read this before you help with anything.
 $('#fanRows').innerHTML=FILE.map((t,i)=>`<li class="${t[0]==='#'?'h':''}${i===ON?' on':''}"><span>${t}</span></li>`).join('');
 const fan=$('#fan'),rowY=i=>(i+.5)*100/FILE.length;fan.innerHTML=FILE.map((_,i)=>`<path${i===ON?' class="hot"':''}/>`).join('');
 const strands=[...fan.children];fan.append(strands[ON]);
-function drawFan(t){strands.forEach((e,i)=>{const h=rowY(ON),pt=.42;if(i===ON){e.setAttribute('d',`M0 ${h}H100`);return}let d='';
-  for(let q=0;q<=30;q++){const u=pt*q/30,k=1-q/30,y=h+k*((rnd(i+3)-.62)*105+12*Math.sin(u*15+rnd(i)*6.3+t)+6*Math.sin(u*31+rnd(i+40)*6.3-t*1.3));d+=(q?'L':'M')+(u*100).toFixed(1)+' '+y.toFixed(2)}e.setAttribute('d',d+`L100 ${rowY(i)}`)})}
+function drawFan(t){strands.forEach((e,i)=>{const h=rowY(ON),pt=.42;let d='';
+  for(let q=0;q<=30;q++){const u=pt*q/30,k=1-q/30,y=h+(i===ON?smooth(k*1.25)*(13*Math.sin(u*19+.6+t)+5*Math.sin(u*37-t*1.3)):k*((rnd(i+3)-.62)*105+12*Math.sin(u*15+rnd(i)*6.3+t)+6*Math.sin(u*31+rnd(i+40)*6.3-t*1.3)));d+=(q?'L':'M')+(u*100).toFixed(1)+' '+y.toFixed(2)}e.setAttribute('d',d+`L100 ${rowY(i)}`)})}
 let fanRaf=0,fanSeen=false;const sway=t=>{fanRaf=0;drawFan(t*.0004);if(fanSeen&&!calm.matches)fanRaf=requestAnimationFrame(sway)};
 const fanWatch=new IntersectionObserver(e=>{fanSeen=e[0].isIntersecting;if(fanSeen&&!calm.matches)fanRaf||=requestAnimationFrame(sway)});drawFan(0);fanWatch.observe(fan);
 const copyText=async(text,shown)=>{try{await navigator.clipboard.writeText(text);return true}catch{if(shown){const r=document.createRange();r.selectNodeContents(shown);const s=getSelection();s.removeAllRanges();s.addRange(r)}return false}};

@@ -57,7 +57,7 @@ footer{background:var(--ink);color:var(--field);padding:34px max(5vw,16px);font-
 <main id="top">
 <svg id="thread" aria-hidden="true"><path id="tp"/></svg>
 
-<section style="padding-top:clamp(26px,4vw,52px);padding-bottom:clamp(40px,5vw,70px)"><div class="w head" style="margin:0 auto"><h1>Your sketch is the logo</h1><p>Lots of lines come in. One point sorts them out. The pink goes straight through, because it’s the line that matters most.</p></div>
+<section style="padding-top:clamp(26px,4vw,52px);padding-bottom:clamp(40px,5vw,70px)"><div class="w head" style="margin:0 auto"><h1>Your sketch is the logo</h1><p>Lots of lines come in. One point sorts them out. The pink is the one that matters most, so it’s the one you follow.</p></div>
 <div class="file" id="file"><svg class="ln" id="hero" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Tangled lines meet at one point, then fan out, and each becomes a line of text in a people.md file"></svg><ul id="rows"></ul></div></section>
 
 <section style="background:var(--field);padding-top:24px"><div class="w"><div class="head"><h2>Three versions of it</h2><p>The first is closest to yours, and it’s my pick. Choose any of them, and the examples further down will change to match.</p></div><div class="marks" id="marks"></div><div class="fewer up"><div class="gap"><h3>Fewer lines as it gets smaller</h3><p>Thirteen lines look great on a poster and turn to mush in a browser tab. So there are three drawings, and you use the one that fits.</p></div><ul id="fewer"></ul></div></div></section>
@@ -76,7 +76,7 @@ footer{background:var(--ink);color:var(--field);padding:34px max(5vw,16px);font-
 
 <section style="background:var(--panel)" id="names"><div class="w tree"><div class="gap" style="align-content:start"><h2>Every product is a file</h2><p>This was in your strategy doc, and the thread makes it stronger. The menu reads like a folder, and each file is one stop along the line.</p><p class="soft">It also gives new products a name straight away.</p></div><ul id="tree"></ul></div></section>
 
-<section><div class="w two"><div class="gap" style="align-content:start"><h2>Lines that go with it</h2><p>Keep your favourite as the main one. The other two are for posts and page headings, where the thread does the talking.</p></div><div><p class="big">Teach AI how your People team works.</p><p class="big">Find the thread. Follow it.</p><p class="big">Lots comes in. One line goes straight through.</p></div></div></section>
+<section><div class="w two"><div class="gap" style="align-content:start"><h2>Lines that go with it</h2><p>Keep your favourite as the main one. The other two are for posts and page headings, where the thread does the talking.</p></div><div><p class="big">Teach AI how your People team works.</p><p class="big">Find the thread. Follow it.</p><p class="big">Lots comes in. One line comes through.</p></div></div></section>
 
 <section style="background:var(--panel)"><div class="w two"><h2>Where I’d be careful</h2><div class="gap"><p><b>Always write it people.md, with the dot.</b> “PeopleMD” looks like a doctor, and another organisation appears to sell an HR certificate under that name.</p><p><b>The name is hard to own.</b> .md is a common file ending, so others can use names like it. The thread is the part that’s yours, so use it everywhere.</p><p><b>Not everyone knows what .md means.</b> Say it once, early: “the file that teaches AI about your people”.</p><p><b>Pink is for shapes and big blocks.</b> It’s too light for small text on white, so keep words dark.</p></div></div></section>
 </main>
@@ -118,8 +118,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 /* First picture: each tangled line ends at a line of text */
 const FILE=['# people.md','## How we sound','Warm, direct, plain English','Say “team member”, not “employee”','## Where answers live','The handbook first, then the People team','## Always hand to a person','Dismissals, grievances, health and pay','## What good looks like','Two examples you’re proud of'],HOTROW=6;
 $('#rows').innerHTML=FILE.map((t,i)=>`<li class="${t[0]==='#'?'h':''}${i===HOTROW?' hot':''}"><span${i===HOTROW?' id="from"':''}>${t}</span></li>`).join('');
-const wave=(n,i,t,seed,hot=-1)=>{const mid=hot<0?50:(hot+.5)*100/n,y1=(i+.5)*100/n,pt=.4,end=hot<0?mid+(y1-mid)*.62:y1;if(i===hot)return`M0 ${mid}H100`;let d='';
-  for(let q=0;q<=30;q++){const u=pt*q/30,k=1-q/30,y=mid+k*((rnd(i*3+seed)-(hot<0?.5:.62))*105+12*Math.sin(u*15+rnd(i+seed)*6.3+t)+6*Math.sin(u*31+rnd(i+seed+40)*6.3-t*1.3));d+=(q?'L':'M')+(u*100).toFixed(1)+' '+y.toFixed(2)}return d+`L100 ${end.toFixed(2)}`};
+const wave=(n,i,t,seed,hot=-1)=>{const mid=hot<0?50:(hot+.5)*100/n,y1=(i+.5)*100/n,pt=.4,end=hot<0?mid+(y1-mid)*.62:y1;let d='';
+  for(let q=0;q<=30;q++){const u=pt*q/30,k=1-q/30,y=mid+(i===hot?smooth(k*1.25)*(13*Math.sin(u*19+.6+t)+5*Math.sin(u*37-t*1.3)):k*((rnd(i*3+seed)-(hot<0?.5:.62))*105+12*Math.sin(u*15+rnd(i+seed)*6.3+t)+6*Math.sin(u*31+rnd(i+seed+40)*6.3-t*1.3)));d+=(q?'L':'M')+(u*100).toFixed(1)+' '+y.toFixed(2)}return d+`L100 ${end.toFixed(2)}`};
 const hero=$('#hero');hero.innerHTML=FILE.map((_,i)=>`<path style="${i===HOTROW?'stroke:var(--hot);stroke-width:5':'stroke-width:1.5'}"/>`).join('');const hp=[...hero.children];hero.append(hp[HOTROW]);
 all('[data-ln]').forEach((s,k)=>{const n=+s.dataset.ln;s.innerHTML=R(n).map(i=>`<path stroke-width="1.1" d="${wave(n,i,0,k+3)}"/>`).join('')});
 let raf=0,seen=true;const drawHero=t=>hp.forEach((p,i)=>p.setAttribute('d',wave(FILE.length,i,t*.00045,0,HOTROW)));
