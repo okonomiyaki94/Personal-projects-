@@ -46,7 +46,7 @@ const TEAMS={
     T('Negotiating terms',4,2,['Documents'],'Past terms gathered in one place')]
 };
 const LANES=[['Hand to AI','same every time'],['AI drafts, you check','needs a read-through'],['Keep with a person','needs judgement']];
-const FITS=['Routine','Needs a check','Judgement call'],STAGES=['Idea','Building','Testing','Live'];
+const FITS=['Routine','Needs a check','Judgement'],STAGES=['Idea','Building','Testing','Live'];
 const WHEN=['When I ask','Every day','Every Monday','At month end','When something arrives'],SRC=['Email','Calendar','Spreadsheets','Documents','Chat messages','Our main system'],STOP=['Pay','Health','Complaints','Contracts','Anything it isn’t sure about'];
 
 /* ---------- State, kept in this browser only ---------- */
