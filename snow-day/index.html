@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Golden retriever snow day</title>
-<meta name="claude:search" content="An interactive 3D scene of a golden retriever in a Santa coat and hat, playing fetch in a snowy cornfield. Drag to rotate, scroll or pinch to zoom, click the snow to throw the ball, and use the buttons to change the weather (sunny snow, clear, blizzard, rain, fog) or switch between day and night. A cosy Christmas dog toy made with three.js.">
+<meta name="claude:search" content="An interactive 3D scene of a woman and her golden retriever, dressed in a Santa coat and hat, playing fetch in a snowy cornfield. Walk her around by tapping the snow or with WASD, throw the ball, and pet the dog. Rotate and zoom the camera, change the weather (sunny snow, clear, blizzard, rain, fog) and switch between day and night. A cosy Christmas dog game made with three.js.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700&display=swap">
 <style>
@@ -20,30 +20,34 @@ canvas:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
 #hint.gone{opacity:0}
 #bar{position:fixed;left:12px;right:12px;bottom:14px;margin:0 auto;width:fit-content;max-width:calc(100% - 24px);display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .set{display:flex;gap:2px;padding:4px;border-radius:18px;background:var(--paper);box-shadow:0 3px 0 #0002}
-button{font:inherit;font-size:15px;color:inherit;border:0;background:none;min-height:44px;min-width:44px;padding:4px 12px;border-radius:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+button{font:inherit;font-size:15px;color:inherit;border:0;background:none;min-height:44px;min-width:44px;padding:4px 10px;border-radius:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
 button:hover{background:#f0dfcb}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
 button[aria-pressed=true]{background:var(--red);color:#fff}
-#throw{background:#24563a;color:#fff}
-#throw:hover{background:#2f6d4a}
+#side{position:fixed;right:12px;top:50%;transform:translateY(-60%);flex-direction:column}
+#side button{padding:4px 6px}
+#throw,#pet{background:#24563a;color:#fff}
+#throw:hover,#pet:hover{background:#2f6d4a}
 svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:640px){#weather button{flex-direction:column;gap:1px;font-size:13px;padding:5px 8px;min-width:58px}}
+@media(max-width:640px){#bar{gap:6px}#hint{right:72px}#weather button{flex-direction:column;gap:1px;font-size:13px;padding:5px 8px;min-width:58px}}
 </style>
 </head>
 <body>
-<canvas id="view" tabindex="0" aria-label="3D scene: a golden retriever in a Santa coat and hat playing fetch in a snowy cornfield. Arrow keys rotate, plus and minus zoom."></canvas>
-<div id="msg" role="status">Dressing the dog…</div>
-<div id="hint">Drag to rotate, scroll or pinch to zoom, tap the snow to throw the ball</div>
+<canvas id="view" tabindex="0" aria-label="3D scene: a woman playing fetch with a golden retriever in a Santa coat and hat, in a snowy cornfield. W, A, S and D walk her around, arrow keys rotate, plus and minus zoom."></canvas>
+<div id="msg" role="status">Getting everyone ready…</div>
+<div id="hint" class="gone" role="status"></div>
+<div class="set" id="side" role="group" aria-label="Camera">
+  <button id="look" title="Choose who the camera follows"></button>
+  <button id="zin" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button id="zout" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button id="spin" aria-pressed="true" aria-label="Automatic camera" title="Automatic camera"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5"/></svg></button>
+  <button id="pause"></button>
+</div>
 <div id="bar">
   <div class="set" id="weather" role="group" aria-label="Weather"></div>
   <div class="set"><button id="night"></button></div>
-  <div class="set">
-    <button id="throw">Throw ball</button>
-    <button id="spin" aria-pressed="true" aria-label="Automatic camera" title="Automatic camera"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5"/></svg></button>
-    <button id="zin" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-    <button id="zout" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-    <button id="pause"></button>
-  </div>
+  <div class="set" role="group" aria-label="What tapping the snow does"><button id="tapwalk">Tap to walk</button><button id="tapthrow">Tap to throw</button></div>
+  <div class="set"><button id="throw">Throw ball</button><button id="pet">Pet the dog</button></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script>
@@ -77,7 +81,7 @@ function start() {
   const cam = new T.PerspectiveCamera(38, 1, .08, 400);
 
   /* ---------- shared shader bits ---------- */
-  const U = { time: { value: 0 }, wind: { value: .3 }, cam: { value: V(0, 0, 0) }, focus: { value: V(0, 0, 0) }, night: { value: 0 }, wet: { value: 0 } };
+  const U = { time: { value: 0 }, wind: { value: .3 }, cam: { value: V(0, 0, 0) }, focus: { value: V(0, 0, 0) }, night: { value: 0 }, wet: { value: 0 }, glow: { value: 0 }, spots: { value: Array.from({ length: 8 }, () => new T.Vector4()) } };
   const NOISE = `
 float h31(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
 float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
@@ -100,9 +104,9 @@ mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+
   /* ---------- lights ---------- */
   const sun = new T.DirectionalLight(0xffffff, 3), hemi = new T.HemisphereLight(0xffffff, 0xffffff, 1);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
+  sun.shadow.mapSize.setScalar(small ? 2048 : 4096);
   Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 5, far: 70 });
-  sun.shadow.bias = -.0006; sun.shadow.normalBias = .025;
+  sun.shadow.bias = -.0006; sun.shadow.normalBias = .018; sun.shadow.radius = 2.2;
   scene.add(sun, sun.target, hemi);
 
   /* ---------- sky ---------- */
@@ -126,8 +130,10 @@ float disc=smoothstep(.99915,.9993,m);
 c=mix(c,vec3(1.5,1.5,1.4)*(.75+.35*n3(r*70.)),disc*night*clear);
 vec2 u=r.xz/(r.y+.16);vec3 p=vec3(u*1.5+time*.008,time*.01);
 float f=n3(p)*.5+n3(p*2.1)*.27+n3(p*4.3)*.14+n3(p*8.7)*.07;
+vec2 su=normalize(mix(sunDir.xz,moonDir.xz,step(.5,night))+.001)*.22;vec3 p2=p+vec3(su,0.);
+f+=(n3(p*17.)-.5)*.05+(n3(p*35.)-.5)*.025;float f2=n3(p2)*.5+n3(p2*2.1)*.27+n3(p2*4.3)*.14+.035;float lit=clamp(.5+(f-f2)*3.2,0.,1.);
 float k=smoothstep(.72-cloud*.62,.98-cloud*.42,f)*smoothstep(.0,.16,r.y);
-vec3 cc=mix(low,vec3(1.),.45*(1.-night)*(1.-cloud*.6));cc*=mix(1.08,.75,smoothstep(.4,.9,f)*cloud);
+vec3 cc=mix(low,vec3(1.),.45*(1.-night)*(1.-cloud*.6));cc*=mix(1.08,.75,smoothstep(.4,.9,f)*cloud);cc*=mix(.74,1.28,lit);cc+=glow*lit*.16*(1.-cloud);
 c=mix(c,cc,k*.88);
 gl_FragColor=vec4(c,1.);
 #include <tonemapping_fragment>
@@ -158,11 +164,11 @@ gl_FragColor=vec4(c,1.);
     }
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setIndex(ix); g.computeVertexNormals();
     const m = patch(new T.MeshStandardMaterial({ color: 0xf3f7ff, roughness: .85 }), 'ground',
-      { prints: { value: prints }, wet: U.wet, uNight: U.night }, 'varying vec3 vW;\n', [['begin_vertex', 'vW=position;']],
-      `varying vec3 vW;uniform sampler2D prints;uniform float wet,uNight;
+      { prints: { value: prints }, wet: U.wet, uNight: U.night, spots: U.spots }, 'varying vec3 vW;\n', [['begin_vertex', 'vW=position;']],
+      `varying vec3 vW;uniform sampler2D prints;uniform float wet,uNight;uniform vec4 spots[8];
 float pr(vec2 p){vec2 u=p/${PRINT}.+.5;if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)return 0.;return texture2D(prints,vec2(u.x,1.-u.y)).r;}
 float gh(vec2 p){return n3(vec3(p*1.1,1.))*.16+n3(vec3(p*3.7,4.))*.035+n3(vec3(p*17.,2.))*.0045-pr(p)*.045;}\n`,
-      [['color_fragment', 'float dp=pr(vW.xz);diffuseColor.rgb*=mix(vec3(1.),vec3(.7,.79,.93),dp);diffuseColor.rgb*=mix(vec3(1.),vec3(.8,.84,.88),wet);'],
+      [['color_fragment', 'float occ=1.;for(int i=0;i<8;i++){vec2 q=(vW.xz-spots[i].xy)/spots[i].z;occ*=1.-spots[i].w*exp(-dot(q,q));}diffuseColor.rgb*=mix(vec3(.34,.42,.6),vec3(1.),occ);diffuseColor.rgb*=mix(vec3(.86,.92,1.),vec3(1.),smoothstep(.3,.65,n3(vec3(vW.xz*1.1,1.))));float dp=pr(vW.xz);diffuseColor.rgb*=mix(vec3(1.),vec3(.7,.79,.93),dp);diffuseColor.rgb*=mix(vec3(1.),vec3(.8,.84,.88),wet);'],
        ['roughnessmap_fragment', 'roughnessFactor=mix(roughnessFactor,.45,wet);'],
        ['normal_fragment_maps', `{float e=.02,fd=smoothstep(26.,6.,length(vViewPosition));float a=gh(vW.xz);
 vec3 g=vec3(gh(vW.xz+vec2(e,0.))-a,0.,gh(vW.xz+vec2(0.,e))-a)/e;normal=normalize(normal-(viewMatrix*vec4(g*fd,0.)).xyz);}`],
@@ -216,7 +222,7 @@ float tw=fract(s*57.+dot(v,vec3(5.,7.,3.)));totalEmissiveRadiance+=vec3(.9,.95,1
     }
     const M = new T.Matrix4(), Q = new T.Quaternion(), E = new T.Euler();
     for (const [list, det] of [[near, 1], [far, 0]]) {
-      const m = patch(new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: .8 }), 'corn', { uT: U.time, uWind: U.wind, uCam: U.cam, uFocus: U.focus },
+      const m = patch(new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: .8 }), 'corn', { uT: U.time, uWind: U.wind, uCam: U.cam, uFocus: U.focus, uGlow: U.glow },
         'varying vec3 vP;varying float vUp;uniform float uT,uWind;uniform vec3 uCam,uFocus;\n',
         [['begin_vertex', `vP=position+instanceMatrix[3].xyz;vUp=normalize(mat3(instanceMatrix)*normal).y;
 vec3 o=instanceMatrix[3].xyz;float b=transformed.y*transformed.y*.013;
@@ -225,11 +231,11 @@ transformed.z+=cos(uT*1.9+o.z*.6)*b*(.4+uWind*.6);
 vec2 sg=uFocus.xz-uCam.xz;float tt=clamp(dot(o.xz-uCam.xz,sg)/max(dot(sg,sg),.01),0.,1.);
 float away=length(o.xz-uCam.xz-sg*tt),lineY=mix(uCam.y,uFocus.y,tt);
 transformed*=max(smoothstep(.8,1.7,away),smoothstep(3.2,4.4,lineY));`]],
-        'varying vec3 vP;varying float vUp;\n',
+        'varying vec3 vP;varying float vUp;uniform float uGlow;\n',
         [['color_fragment', `diffuseColor.rgb*=.75+.5*n3(vP*vec3(9.,3.,9.));
-float sn=smoothstep(.62,.86,abs(vUp)+n3(vP*8.)*.6-.3);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.93,.96,1.),sn*.95);`]]);
+float sn=smoothstep(.62,.86,abs(vUp)+n3(vP*8.)*.6-.3);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.93,.96,1.),sn*.95);`], ['emissivemap_fragment', 'totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.8,.45)*uGlow;']]);
       const I = new T.InstancedMesh(plant(det), m, list.length);
-      list.forEach(([x, z], i) => { const s = .6 + rnd() * .22; Q.setFromEuler(E.set((rnd() - .5) * .16, rnd() * 6.3, (rnd() - .5) * .16)); M.compose(V(x, groundH(x, z) - .04, z), Q, V(s, s, s)); I.setMatrixAt(i, M); });
+      list.forEach(([x, z], i) => { const s = .7 + rnd() * .24; Q.setFromEuler(E.set((rnd() - .5) * .16, rnd() * 6.3, (rnd() - .5) * .16)); M.compose(V(x, groundH(x, z) - .04, z), Q, V(s, s, s)); I.setMatrixAt(i, M); });
       I.castShadow = !!det; I.receiveShadow = !!det; I.frustumCulled = false; scene.add(I);
     }
   }
@@ -237,17 +243,23 @@ float sn=smoothstep(.62,.86,abs(vUp)+n3(vP*8.)*.6-.3);diffuseColor.rgb=mix(diffu
   /* ---------- far pines and hills ---------- */
   {
     const parts = [[new T.CylinderGeometry(.2, .3, 1.4, 5).translate(0, .7, 0), 0x4b3526]];
-    [[2, 2.8, 2.2], [1.55, 2.5, 3.8], [1.05, 2.3, 5.3]].forEach(([r, h, y]) => {
-      parts.push([new T.ConeGeometry(r, h, 8).translate(0, y, 0), 0x2b4d3c], [new T.ConeGeometry(r * .5, h * .46, 8).translate(.04, y + h * .29, 0), 0xe9f1f8]);
-    });
-    const n = 420, I = new T.InstancedMesh(merge(parts), new T.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 1 }), n), M = new T.Matrix4();
+    const tree = merge(parts), add = (g, name) => { const o = tree.attributes[name].array, q = new Float32Array(o.length + g.length); q.set(o); q.set(g, o.length); tree.setAttribute(name, new T.BufferAttribute(q, 3)); };
+    const TP = [], TN = [], TC = [], NB = 18; // ragged drooping tiers, snow heaviest on the upper side of each
+    for (let t = 0; t < 7; t++) {
+      const y = 1.1 + t * .82, R1 = 2.1 * (1 - t / 7.6), tip = Array.from({ length: NB }, (_, i) => { const a = (i + t * .5) / NB * 6.283, r = R1 * (i % 2 ? .62 : 1) * (.85 + rnd() * .3); return [Math.cos(a) * r, y - (i % 2 ? -.12 : .22) - rnd() * .15, Math.sin(a) * r]; });
+      for (let i = 0; i < NB; i++) { const A = [0, y + 1.55, 0], B1 = tip[i], C1 = tip[(i + 1) % NB], mid = q => [q[0] * .5, mix(q[1], A[1], .42), q[2] * .5], m1 = mid(B1), m2 = mid(C1);
+        for (const [tri, sn] of [[[A, m2, m1], .8], [[m1, m2, C1], .35], [[m1, C1, B1], .35]]) for (const v of tri) { TP.push(...v); const n = V(v[0], .9, v[2]).normalize(); TN.push(n.x, n.y, n.z); const k = rnd() < sn ? .75 + rnd() * .25 : 0, dk = .6 + rnd() * .6; TC.push(mix(.018 * dk, .82, k), mix(.055 * dk, .88, k), mix(.035 * dk, .95, k)); } }
+    }
+    add(TP, 'position'); add(TN, 'normal'); add(TC, 'color');
+    const n = 420, I = new T.InstancedMesh(tree, new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: 1 }), n), M = new T.Matrix4();
     for (let i = 0; i < n; i++) { const a = rnd() * 6.283, r = 56 + rnd() * 38, s = .55 + rnd() * .75, x = Math.cos(a) * r, z = Math.sin(a) * r; M.makeScale(s, s * (1 + rnd() * .3), s).setPosition(x, groundH(x, z) - .3, z); I.setMatrixAt(i, M); }
     I.frustumCulled = false; scene.add(I);
     [[115, 13, 3, 0xdbe7f4], [160, 27, 9, 0xc4d6ea]].forEach(([r, h, f, c]) => {
       const p = [], ix = [], N = 160;
       for (let i = 0; i <= N; i++) { const a = i / N * Math.PI * 2, y = h * (.55 + .28 * Math.sin(a * 3 + f) + .2 * Math.sin(a * 7 + f * 2) + .08 * Math.sin(a * 17)); [[r, -2], [r + 14, y * .6], [r + 26, y]].forEach(([q, yy]) => p.push(Math.cos(a) * q, yy, Math.sin(a) * q)); if (i < N) for (const o of [0, 1]) { const b = i * 3 + o; ix.push(b, b + 3, b + 1, b + 1, b + 3, b + 4); } }
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setIndex(ix); g.computeVertexNormals();
-      scene.add(new T.Mesh(g, new T.MeshStandardMaterial({ color: c, roughness: 1, side: T.DoubleSide })));
+      scene.add(new T.Mesh(g, patch(new T.MeshStandardMaterial({ color: c, roughness: 1, side: T.DoubleSide }), 'hill', {}, 'varying vec3 vR;\n', [['begin_vertex', 'vR=position;']], 'varying vec3 vR;\n',
+        [['color_fragment', 'float wd=smoothstep(.5,.62,n3(vR*.09)*.6+n3(vR*.32)*.3+n3(vR*1.7)*.22-vR.y*.004);diffuseColor.rgb*=mix(vec3(1.),vec3(.3,.42,.47),wd*(.6+.4*n3(vR*vec3(3.,.8,3.))));']])));
     });
   }
 
@@ -442,11 +454,99 @@ float nr=smoothstep(7.,1.6,length(vViewPosition));float root=vL<.006?1.:mix(mix(
   const tongue = pin('jaw', tongueG, wetM(0xd8566a, .35), .83, 1.086, 0);
   scene.add(dogG);
 
+  /* ================= HER =================
+     Same method as the dog, modelled in metres and scaled up. Faces +x, her right is +z. */
+  const PB = [['hips', null, 0, .93, 0], ['spine', 'hips', 0, 1.06, 0], ['chest', 'spine', 0, 1.2, 0], ['neck', 'chest', -.01, 1.42, 0], ['head', 'neck', 0, 1.49, 0], ['hair', 'head', -.03, 1.56, 0]];
+  const ARM = [[0, 1.365, .15], [-.015, 1.1, .2], [.02, .86, .222]], SHIN = [[0, .9, .082], [.012, .49, .088], [-.012, .085, .09]];
+  for (const s of [1, -1]) { const n = s > 0 ? 'R' : 'L'; ARM.forEach((p, i) => PB.push(['arm' + n + i, i ? 'arm' + n + (i - 1) : 'chest', p[0], p[1], p[2] * s])); SHIN.forEach((p, i) => PB.push(['leg' + n + i, i ? 'leg' + n + (i - 1) : 'hips', p[0], p[1], p[2] * s])); }
+  const herG = new T.Group();
+  PB.forEach(([n, p, x, y, z], i) => { n = 'p_' + n; bi[n] = i; const b = new T.Bone(); rest[n] = V(x, y, z); b.position.copy(rest[n]); if (p) { b.position.sub(rest['p_' + p]); bone['p_' + p].add(b); } else herG.add(b); bone[n] = b; });
+  herG.updateMatrixWorld(true);
+  const pskel = new T.Skeleton(PB.map(b => bone['p_' + b[0]]));
+  const face = { uOpen: { value: 1 } };
+  {
+    const wear = (sdf, lo, hi, s, parts, m) => { const q = new T.SkinnedMesh(weigh(skin(sdf, lo, hi, s), parts), m); q.frustumCulled = false; q.castShadow = q.receiveShadow = true; herG.add(q); q.bind(pskel, new T.Matrix4()); return q; };
+    const cloth = (key, color, frag, rough = .85, live = 0) => patch(new T.MeshStandardMaterial({ color, roughness: rough }), key, face, 'varying vec3 vR;\n', [['begin_vertex', 'vR=position;']], 'varying vec3 vR;uniform float uOpen;\n', [['color_fragment', frag], ['emissivemap_fragment', live ? 'totalEmissiveRadiance+=diffuseColor.rgb*vec3(.2,.13,.1);' : '']]);
+    const S = [1, -1], side = s => s > 0 ? 'R' : 'L', f = small ? 1.2 : 1;
+    // body volumes
+    const chest = [ell('p_chest', 0, 1.27, 0, .092, .13, .13), ell('p_chest', .025, 1.27, 0, .085, .085, .112), ...S.map(s => cone('p_chest', -.005, 1.385, s * .045, -.002, 1.358, s * .142, .05, .046))];
+    const waist = [ell('p_spine', 0, 1.09, 0, .08, .15, .108)];
+    const hips = [ell('p_hips', -.005, .93, 0, .1, .11, .142)];
+    const arms = S.map(s => { const n = 'p_arm' + side(s), a = ARM; return [cone(n + 0, a[0][0], a[0][1], a[0][2] * s, a[1][0], a[1][1], a[1][2] * s, .044, .036), cone(n + 1, a[1][0], a[1][1], a[1][2] * s, a[2][0], a[2][1] + .01, a[2][2] * s, .036, .029)]; });
+    const legsP = S.map(s => { const n = 'p_leg' + side(s), a = SHIN; return [cone(n + 0, a[0][0], a[0][1], a[0][2] * s, a[1][0], a[1][1], a[1][2] * s, .084, .06), cone(n + 1, a[1][0], a[1][1], a[1][2] * s, a[2][0], .2, a[2][2] * s, .06, .056)]; });
+    // brown draped top with a slanted neckline
+    const neckline = (x, y, z) => y - (1.392 + 1.2 * Math.max(-x, 0) - .34 * Math.max(x, 0) + .08 * z - 1.2 * Math.max(x, 0) * Math.max(-z, 0));
+    const topSd = (x, y, z) => { let d = smin(uni(chest, x, y, z, .05), waist[0].f(x, y, z), .06); d = smin(d, hips[0].f(x, y, z) - .004, .05); d = smax(d, .985 - y, .01); d = smax(d, neckline(x, y, z), .012); for (const a of arms) d = smin(d, uni(a, x, y, z, .02), .03); return smax(d, .885 - y, .008); };
+    wear(topSd, [-.16, .86, -.29], [.18, 1.46, .29], .0098 * f, [...chest, ...waist, ...hips, ...arms.flat()], cloth('top', 0x6b4a38, 'float fold=sin((vR.y*1.1-vR.z*.55+n3(vR*7.)*.05)*70.)*smoothstep(.17,.1,abs(vR.z));diffuseColor.rgb*=.9+.1*fold+.14*(n3(vR*12.)-.5);'));
+    // cream trousers with a brown belt
+    const trouSd = (x, y, z) => { let d = smin(hips[0].f(x, y, z), waist[0].f(x, y, z) - .004, .05); for (const l of legsP) d = smin(d, uni(l, x, y, z, .02), .035); return smax(smax(d, y - 1.012, .008), .3 - y, .01); };
+    wear(trouSd, [-.15, .27, -.2], [.16, 1.03, .2], .0105 * f, [...hips, ...waist, ...legsP.flat()], cloth('trousers', 0xe9dfcf, 'diffuseColor.rgb*=.9+.16*n3(vR*vec3(30.,6.,30.));diffuseColor.rgb*=1.-.22*smoothstep(.0035,.001,abs(abs(vR.z)-.088))*step(vR.y,.8)*step(0.,vR.x);if(vR.y>.975)diffuseColor.rgb=vec3(.12,.055,.03);'));
+    // boots
+    const boot = S.flatMap(s => { const n = 'p_leg' + side(s), z = SHIN[2][2] * s; return [cone(n + 1, 0, .33, z, -.012, .1, z, .067, .052), cone(n + 2, -.012, .1, z, -.012, .055, z, .05, .046), ell(n + 2, .045, .045, z * 1.03, .118, .042, .046), ell(n + 2, -.03, .035, z, .045, .036, .04)]; });
+    wear((x, y, z) => smax(smax(uni(boot, x, y, z, .03), y - .35, .015), .004 - y, .006), [-.12, -.01, -.18], [.2, .38, .18], .0095 * f, boot, cloth('boots', 0x5a3420, 'diffuseColor.rgb*=.8+.35*n3(vR*22.);if(vR.y<.022)diffuseColor.rgb*=.35;if(vR.y>.325)diffuseColor.rgb=vec3(.85,.8,.72);', .55));
+    // head, neck and collarbones; the face is painted per pixel
+    const headP = [ell('p_head', -.008, 1.592, 0, .092, .098, .076), ell('p_head', .022, 1.545, 0, .066, .082, .06), ell('p_head', .058, 1.483, 0, .025, .021, .026), ...S.map(s => ell('p_head', .05, 1.535, s * .03, .033, .03, .027))];
+    const nose = [cone('p_head', .083, 1.568, 0, .1, 1.541, 0, .006, .0088), ...S.map(s => ell('p_head', .092, 1.537, s * .008, .008, .006, .006))];
+    const lipsV = [ell('p_head', .083, 1.513, 0, .012, .0075, .02), ell('p_head', .081, 1.502, 0, .012, .0075, .017)];
+    const neckP = [cone('p_neck', -.022, 1.52, 0, -.014, 1.39, 0, .044, .05)];
+    const skinSd = (x, y, z) => { let d = 9; if (y > 1.42) { d = uni(headP, x, y, z, .035); if (x > .05) { d = smin(d, uni(nose, x, y, z, .008), .014); d = smin(d, uni(lipsV, x, y, z, .004), .01); } } d = smin(d, neckP[0].f(x, y, z), .025); return y < 1.45 ? smax(smin(d, smax(uni(chest, x, y, z, .05) + .011, Math.abs(z) - .1, .02), .035), 1.3 - y, .01) : d; };
+    const SKIN = 0xcd9068;
+    wear(skinSd, [-.13, 1.25, -.2], [.14, 1.71, .2], .0062 * f, [...headP, ...nose, ...lipsV, ...neckP, ...chest], cloth('face', SKIN, `
+float a=abs(vR.z),y=vR.y,aa=.0006;vec3 k=diffuseColor.rgb;
+if(vR.x>.03&&y>1.47){
+k=mix(k,vec3(.58,.17,.1),.22*smoothstep(.024,.004,length(vec2(a-.043,(y-1.535)*1.3))));
+k=mix(k,vec3(.4,.15,.08),.2*smoothstep(.02,.004,length(vec2(a-.031,(y-1.572)*1.5))));
+float ux=(a-.0315)/.0165,uy=y-1.563-.05*(a-.0315),q=max(1.-ux*ux,0.),up=.0094*q*uOpen,lo=-.0062*q*uOpen;
+float in1=smoothstep(-aa,aa,up-uy)*smoothstep(-aa,aa,uy-lo)*step(abs(ux),1.);
+float r=length(vec2(a-.0315,uy-.0008));vec3 e=vec3(.7,.67,.65);
+e=mix(e,mix(vec3(.075,.028,.011),vec3(.022,.008,.004),smoothstep(.004,.0075,r)),smoothstep(.0079,.0071,r));
+e=mix(e,vec3(.004),smoothstep(.0036,.003,r));
+e=mix(e,vec3(1.5),smoothstep(.0021,.0014,length(vec2(vR.z-sign(vR.z)*.0315+.0028,uy-.0036))));
+e*=mix(.6,1.,smoothstep(0.,.004,up-uy));k=mix(k,e,in1);
+float lash=smoothstep(aa,-aa,abs(uy-up-.0008-.0022*max(ux-.75,0.)*3.)-(.0012+.0011*smoothstep(-1.,1.,ux)))*step(-1.,ux)*step(ux,1.28);
+k=mix(k,vec3(.012,.006,.005),lash);
+k=mix(k,vec3(.12,.05,.03),.55*smoothstep(aa,-aa,abs(uy-lo)-.0005)*step(abs(ux),1.));
+float bx=(a-.0125)/.041,by=y-(1.5862+.0062*sin(clamp(bx,0.,1.)*2.5));
+k=mix(k,vec3(.025,.012,.008),.92*smoothstep(aa*2.,-aa,abs(by)-.0037*(1.-.68*bx))*smoothstep(-.02,.05,bx)*smoothstep(1.02,.97,bx));
+float w=a/.0262,mq=max(1.-w*w,0.),ly=y-1.5065-.0085*w*w;
+float topE=.0078*pow(mq,.7)*(1.-.16*smoothstep(.2,0.,w)),botE=-.0095*pow(mq,.75);
+float lips=smoothstep(-aa,aa,topE-ly)*smoothstep(-aa,aa,ly-botE)*step(w,1.);
+k=mix(k,vec3(.36,.075,.05)*(1.+.25*smoothstep(-.002,-.006,ly)),lips);
+float tm=max(1.-w*w*1.35,0.),teeth=smoothstep(-aa,aa,.0034*tm-ly)*smoothstep(-aa,aa,ly+.0026*tm)*step(.01,tm);
+k=mix(k,vec3(.78,.75,.72),teeth);}
+diffuseColor.rgb=k;`, .52, 1));
+    // hair: side parting, soft waves to the shoulders
+    const lock = (b, s, pts, r) => pts.slice(1).map((p, i) => cone(b, pts[i][0], pts[i][1], pts[i][2] * s, p[0], p[1], p[2] * s, r[i], r[i + 1]));
+    const fringe = [], tips = [];
+    for (const s of [1, -1]) for (let i = 0; i < 6; i++) { // overlapping locks from temple to nape
+      const q = i / 5, x0 = mix(.02, -.085, q), z0 = mix(.082, .045, q), x1 = mix(.03, -.1, q), z1 = mix(.1, .05, q), e = 1.335 + .022 * ((i * 7) % 3) - .012 * q, flick = i % 2 ? .02 : -.012;
+      tips.push(...lock('p_hair', s, [[x0, 1.585, z0], [x0 - .012, 1.5, z0 + .012], [x1 - .018, 1.42, z1], [x1 + flick, e, z1 - .004 + flick * .4]], [.024, .026, .023, .005]));
+    }
+    for (const [s, pts] of [[1, [[.035, 1.685, -.026], [.068, 1.668, .018], [.066, 1.625, .058], [.034, 1.555, .082]]], [-1, [[.035, 1.685, .026], [.06, 1.664, .05], [.05, 1.61, .074], [.026, 1.545, .084]]]]) fringe.push(...lock('p_head', s, pts, [.012, .0135, .0135, .015]));
+    const hairP = [ell('p_head', -.02, 1.603, 0, .097, .097, .084), ell('p_hair', -.052, 1.5, 0, .052, .12, .078), ...fringe, ...tips];
+    const open = ell('p_head', .11, 1.565, 0, .088, .094, .0635);
+    wear((x, y, z) => { const low = ss(1.6, 1.42, y), th = Math.atan2(z, x + .02); x += low * .008 * Math.sin(y * 58 + z * 20); z += low * .007 * Math.sin(y * 52 + x * 24); return smax(uni(hairP, x, y, z, .013), -open.f(x, y, z), .008) - .0011 * Math.sin(th * 46 + y * 22) - .0008 * Math.sin(th * 23 - y * 31); },
+      [-.17, 1.28, -.16], [.13, 1.72, .16], .0062 * f, hairP, patch(new T.MeshStandardMaterial({ color: 0x120c0a, roughness: .62 }), 'hair', {}, 'varying vec3 vR;\n', [['begin_vertex', 'vR=position;']], 'varying vec3 vR;\n',
+        [['color_fragment', 'float ha=atan(vR.z,vR.x+.02)*70.+sin(vR.y*50.)*1.6,st=n3(vec3(ha,vR.y*7.,3.)),s2=n3(vec3(ha*2.7,vR.y*11.,8.));diffuseColor.rgb*=.45+1.1*st*st+.5*s2;'],
+         ['normal_fragment_maps', 'normal=normalize(normal+vec3(st-.5,0.,s2-.5)*.75);'],
+         ['emissivemap_fragment', '{vec3 v=normalize(vViewPosition);float band=pow(max(1.-abs(dot(normal,normalize(v+vec3(0.,.75,0.)))-.93)*7.,0.),2.);totalEmissiveRadiance+=vec3(.11,.085,.075)*band*st;}']]));
+    // hands
+    S.forEach(s => {
+      const n = 'p_arm' + side(s) + 2, z = .226 * s, H = [cone(n, .019, .875, z * .99, .024, .845, z, .024, .023), ell(n, .029, .808, z, .035, .04, .0155), ...[0, 1, 2, 3].map(i => cone(n, .004 + i * .0165, .782, z, .006 + i * .0175, .782 - [.052, .064, .066, .056][i], z - s * .012, .0092, .0072)), cone(n, .055, .825, z - s * .004, .078, .785, z - s * .016, .0105, .008)];
+      const p = wear((x, y, q) => uni(H, x, y, q, .007), [-.035, .69, z - .055], [.115, .91, z + .055], .0052 * f, H, cloth('hand', SKIN, 'if(vR.y<.735)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.55,.02,.03),0.);', .55, 1)); p.castShadow = true;
+    });
+    const trinket = (b, g, x, y, z) => { const q = new T.Mesh(g, goldM); q.position.set(x, y, z).sub(rest[b]); q.castShadow = true; bone[b].add(q); return q; };
+    trinket('p_armL1', new T.TorusGeometry(.031, .0052, 8, 28).rotateX(Math.PI / 2), .018, .882, -.221);
+    trinket('p_chest', new T.CylinderGeometry(.0058, .0058, .036, 14).rotateX(.7), .068, 1.335, -.117);
+    trinket('p_neck', new T.SphereGeometry(.0065, 12, 10), .072, 1.362, 0);
+  }
+  const TALL = 1.62; herG.scale.setScalar(TALL); scene.add(herG);
+
   /* ---------- ball ---------- */
   const ball = new T.Mesh(new T.SphereGeometry(.068, 24, 18), patch(new T.MeshStandardMaterial({ color: 0xc9ee25, roughness: .9 }), 'ball', {}, 'varying vec3 vR;\n', [['begin_vertex', 'vR=position;']], 'varying vec3 vR;\n',
     [['color_fragment', 'vec3 b=normalize(vR);float sm=abs(b.y-.55*sin(2.*atan(b.z,b.x))*sqrt(max(1.-b.y*b.y,0.)));diffuseColor.rgb=mix(vec3(.9),diffuseColor.rgb*(.75+.4*n3(vR*170.)),smoothstep(.05,.09,sm));']]));
   ball.castShadow = true; scene.add(ball);
-  const B = { p: V(1.1, .068, .5), v: V(0, 0, 0), held: false, air: false };
+  const B = { p: V(1.1, .068, .5), v: V(0, 0, 0), held: false, air: false }; // held = in the dog's mouth;
 
   /* ---------- falling snow, rain, kicked-up snow ---------- */
   const BOX = 15;
@@ -463,13 +563,19 @@ float z=max(-m.z,.1);gl_PointSize=min((.016+.022*k)*(1.+min(abs(windX),4.)*.22)*
     vertexShader: wrap + `void main(){float e=step(1.5,s),k=s-2.*e;vec3 v=vec3(windX,-13.-k*3.,0.);vec3 w=fall(position,v)+v*e*.04;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);vA=step(k,amt)*step(0.,w.y)*(.25+.45*e);}`,
     fragmentShader: 'uniform vec3 tint;varying float vA;void main(){if(vA<=0.)discard;gl_FragColor=vec4(tint,vA);}' }));
   flakes.frustumCulled = rain.frustumCulled = false; scene.add(flakes, rain);
-  const NP = 260, puffP = new Float32Array(NP * 3), puffA = new Float32Array(NP), puffV = Array.from({ length: NP }, () => V(0, 0, 0)); let pi = 0;
-  const puffG = new T.BufferGeometry(); puffG.setAttribute('position', new T.BufferAttribute(puffP, 3)); puffG.setAttribute('s', new T.BufferAttribute(puffA, 1));
+  const NP = 260, puffP = new Float32Array(NP * 3), puffA = new Float32Array(NP), puffK = new Float32Array(NP), puffV = Array.from({ length: NP }, () => V(0, 0, 0)); let pi = 0;
+  const puffG = new T.BufferGeometry(); puffG.setAttribute('position', new T.BufferAttribute(puffP, 3)); puffG.setAttribute('s', new T.BufferAttribute(puffA, 1)); puffG.setAttribute('k', new T.BufferAttribute(puffK, 1));
   const puffs = new T.Points(puffG, new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { px: { value: 1 }, tint: { value: C(0xffffff) } },
-    vertexShader: 'attribute float s;uniform float px;varying float vA;void main(){vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;gl_PointSize=s>0.?(.03+.05*(1.-s))*px/max(-m.z,.2):0.;vA=s;}',
+    vertexShader: 'attribute float s,k;uniform float px;varying float vA;void main(){vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;gl_PointSize=s>0.?mix(.03+.05*(1.-s),.05+.5*(.42-s),k)*px/max(-m.z,.2):0.;vA=mix(s,s*.26*smoothstep(1.4,4.,-m.z),k);}',
     fragmentShader: 'uniform vec3 tint;varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.1,d)*vA*.75;if(a<.02)discard;gl_FragColor=vec4(tint,a);}' }));
   puffs.frustumCulled = false; scene.add(puffs);
-  function puff(x, z, n, pow) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.3, r = Math.random(); puffP.set([x, .03, z], pi * 3); puffA[pi] = .6 + Math.random() * .4; puffV[pi].set(Math.cos(a) * r * pow, (.4 + Math.random()) * pow, Math.sin(a) * r * pow); pi = (pi + 1) % NP; } }
+  function puff(x, z, n, pow) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.3, r = Math.random(); puffP.set([x, .03, z], pi * 3); puffK[pi] = 0; puffA[pi] = .6 + Math.random() * .4; puffV[pi].set(Math.cos(a) * r * pow, (.4 + Math.random()) * pow, Math.sin(a) * r * pow); pi = (pi + 1) % NP; } }
+
+  let breathT = 0;
+  function breathe(dt) {
+    breathT -= dt; if (breathT > 0) return; breathT = .16; const her = Math.sin(U.time.value * 1.9) > .55, dog = Math.sin(U.time.value * 4.5) > .1 && !B.held;
+    for (const [on, b, x, y] of [[dog, 'head', .95, 1.1], [her, 'p_head', .12, 1.505]]) if (on) { const w = V(x, y, 0).sub(rest[b]), o = V(x + .3, y - .03, 0).sub(rest[b]); bone[b].localToWorld(w); bone[b].localToWorld(o); puffP.set([w.x, w.y, w.z], pi * 3); puffA[pi] = .42; puffK[pi] = 1; puffV[pi].copy(o.sub(w)).multiplyScalar(1.1); pi = (pi + 1) % NP; }
+  }
 
   /* ---------- weather and time of day ---------- */
   const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, CLOUD = '<path d="M7 14a4 4 0 0 1 .5-8 5 5 0 0 1 9.4 1.2A3.5 3.5 0 0 1 17 14z"/>';
@@ -481,7 +587,7 @@ float z=max(-m.z,.1);gl_PointSize=min((.016+.022*k)*(1.+min(abs(windX),4.)*.22)*
     rain: { n: 'Rain', i: CLOUD + '<path d="m8 17-1 4M12.5 17l-1 4M17 17l-1 4"/>', snow: 0, rain: 1, cloud: 1, light: .16, fog: .022, wind: .8 },
     fog: { n: 'Fog', i: '<path d="M4 7h12M8 11h12M4 15h13M8 19h9"/>', snow: 0, rain: 0, cloud: .75, light: .3, fog: .085, wind: .08 } };
   let weather = 'sunsnow', night = false; const E = { ...W.sunsnow, night: 0 };
-  const DAY = { top: C(0x2f7fd0), low: C(0xa6d3f6) }, GREY = { top: C(0x8d9db0), low: C(0xc6d0da) }, NIGHT = { top: C(0x040a1e), low: C(0x182b55) }, NGREY = { top: C(0x10182a), low: C(0x2a3a55) }, DUSK = C(0xf08a5a), t1 = C(0), t2 = C(0);
+  const DAY = { top: C(0x2f7fd0), low: C(0xa6d3f6) }, GREY = { top: C(0x8d9db0), low: C(0xc6d0da) }, NIGHT = { top: C(0x060b18), low: C(0x1c2b47) }, NGREY = { top: C(0x10182a), low: C(0x2a3a55) }, DUSK = C(0xf08a5a), t1 = C(0), t2 = C(0);
   function applySky() {
     const n = E.night, c = E.cloud, dusk = Math.pow(Math.sin(n * Math.PI), 2) * (1 - c * .7);
     skyU.top.value.copy(t1.copy(DAY.top).lerp(GREY.top, c)).lerp(t2.copy(NIGHT.top).lerp(NGREY.top, c), n);
@@ -492,24 +598,28 @@ float z=max(-m.z,.1);gl_PointSize=min((.016+.022*k)*(1.+min(abs(windX),4.)*.22)*
     skyU.glow.value.set(0xffd9a0).lerp(DUSK, dusk).multiplyScalar(1 - ss(.6, .9, n));
     const day = n < .5, k = day ? ss(.5, .2, n) : ss(.5, .85, n);
     sun.position.copy(day ? skyU.sunDir.value : skyU.moonDir.value); sun.position.y = Math.max(sun.position.y, .12); sun.position.normalize().multiplyScalar(35).add(sun.target.position);
-    sun.color.set(day ? 0xffe9c8 : 0xa9c4ff); if (day) sun.color.lerp(DUSK, dusk * .8); sun.intensity = k * E.light * (day ? 3.1 : 1.35);
-    hemi.color.copy(skyU.top.value).lerp(C(0xffffff), mix(.45, .12, n)); hemi.groundColor.set(0xdfe6f0).lerp(C(0x33456e), n); hemi.intensity = mix(mix(.72, 1.05, c), mix(1.9, 1.5, c), n);
-    R.toneMappingExposure = mix(.88, 1.75, n); U.night.value = n; U.wet.value = E.rain; U.wind.value = E.wind;
-    for (const o of [flakes, rain, puffs]) o.material.uniforms.tint.value.set(o === rain ? 0xe6eef7 : 0xffffff).multiplyScalar(mix(1, .85, n));
+    sun.color.set(day ? 0xffe9c8 : 0xa9c4ff); if (day) sun.color.lerp(DUSK, dusk * .8); sun.intensity = k * E.light * (day ? 2.45 : 1.5);
+    hemi.color.copy(skyU.top.value).lerp(C(0xffffff), mix(.45, .12, n)); hemi.groundColor.set(0xdfe6f0).lerp(C(0x33456e), n); hemi.intensity = mix(mix(1.12, 1.15, c), mix(2, 1.6, c), n);
+    R.toneMappingExposure = mix(.69, 1.35, n); U.glow.value = .13 * k * E.light * (day ? 1 : .15); U.night.value = n; U.wet.value = E.rain; U.wind.value = E.wind;
+    for (const o of [flakes, rain, puffs]) o.material.uniforms.tint.value.set(o === rain ? 0xe6eef7 : 0xffffff).multiplyScalar(mix(1.25, .42, n));
     flakes.material.uniforms.amt.value = E.snow; rain.material.uniforms.amt.value = E.rain;
   }
   function ui() {
     for (const b of $('weather').children) b.setAttribute('aria-pressed', b.dataset.w === weather);
-    $('night').innerHTML = night ? ic(SUN) + 'Switch to day' : ic('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>') + 'Switch to night';
+    $('night').title = $('night').ariaLabel = night ? 'Switch to day' : 'Switch to night'; $('night').innerHTML = night ? ic(SUN) + 'Day' : ic('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>') + 'Night';
+    $('tapwalk').setAttribute('aria-pressed', !tapThrow); $('tapthrow').setAttribute('aria-pressed', tapThrow); $('look').textContent = views[view]; $('look').ariaLabel = 'Camera follows: ' + views[view];
     $('spin').setAttribute('aria-pressed', C0.spin);
     $('pause').innerHTML = ic(paused ? '<path d="M7 4v16l13-8z"/>' : '<path d="M8 5v14M16 5v14"/>'); $('pause').ariaLabel = $('pause').title = paused ? 'Play' : 'Pause';
   }
 
   /* ---------- camera ---------- */
-  const C0 = { az: .62, el: .06, dist: 4.1, az1: .62, el1: .06, dist1: 4.1, spin: !calm }, focus = V(0, .72, 0);
+  const C0 = { az: .62, el: .07, dist: 5.6, az1: .62, el1: .07, dist1: 5.6, spin: !calm }, focus = V(-.4, 1.1, .45);
   let paused = calm;
   const zoom = f => { C0.dist1 = clamp(C0.dist1 * f, 1.25, 26); };
-  const turn = (a, e) => { C0.az1 += a; C0.el1 = clamp(C0.el1 + e, -.04, 1.45); C0.spin = false; $('hint').className = 'gone'; ui(); };
+  const turn = (a, e) => { C0.az1 += a; C0.el1 = clamp(C0.el1 + e, -.04, 1.45); if (C0.spin) { C0.spin = false; ui(); } };
+  const views = ['Both', 'Dog', 'Her']; let view = 0, tapThrow = false;
+  addEventListener('keydown', e => { const k = e.key.toLowerCase(); if ('wasd'.includes(k) && k.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) { keys.add(k); wake(); } });
+  addEventListener('keyup', e => keys.delete(e.key.toLowerCase())); addEventListener('blur', () => keys.clear());
   const pts = new Map(); let moved = 0, pinch = 0;
   canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); if (!pts.size) moved = 0; pts.set(e.pointerId, [e.clientX, e.clientY]); pinch = 0; });
   canvas.addEventListener('pointermove', e => {
@@ -521,47 +631,131 @@ float z=max(-m.z,.1);gl_PointSize=min((.016+.022*k)*(1.+min(abs(windX),4.)*.22)*
   const up = e => {
     if (!pts.delete(e.pointerId)) return; pinch = 0; if (e.type !== 'pointerup' || moved > 6 || pts.size) return;
     ray.setFromCamera({ x: e.clientX / innerWidth * 2 - 1, y: 1 - e.clientY / innerHeight * 2 }, cam);
-    if (ray.ray.distanceToPoint(V(D.x, .75 + D.hopY, D.z)) < .42) { D.hopT = 0; return; }
-    const hit = ray.ray.intersectPlane(new T.Plane(V(0, 1, 0), 0), V(0, 0, 0)); if (hit) toss(hit.x, hit.z);
+    if (ray.ray.distanceToPoint(V(D.x + Math.cos(D.yaw) * .1, .75, D.z - Math.sin(D.yaw) * .1)) < .45) return pet();
+    const hit = ray.ray.intersectPlane(new T.Plane(V(0, 1, 0), 0), V(0, 0, 0)); if (hit) (tapThrow ? toss : walkTo)(hit.x, hit.z);
   };
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
   canvas.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(clamp(e.deltaY * (e.deltaMode ? 30 : 1), -120, 120) * .0016)); }, { passive: false });
   canvas.addEventListener('keydown', e => { const k = { ArrowLeft: () => turn(-.15, 0), ArrowRight: () => turn(.15, 0), ArrowUp: () => turn(0, .08), ArrowDown: () => turn(0, -.08), '+': () => zoom(.85), '=': () => zoom(.85), '-': () => zoom(1.18) }[e.key]; if (k) { e.preventDefault(); k(); } });
 
-  /* ---------- behaviour: fetch, return, play ---------- */
-  const D = { x: 0, z: 0, yaw: -.15, v: 0, ph: 0, st: 'play', t: 0, bow: 0, sit: 0, dip: 0, hopT: 9, hopY: 0, look: 0, turn: 0, gal: 0, down: [1, 1, 1, 1], blink: 2, amp: 0 };
-  const go = s => { D.st = s; D.t = 0; };
-  function toss(x, z) {
-    if (x === undefined) { const a = Math.random() * 6.3, r = 2.6 + Math.random() * 2; x = Math.cos(a) * r; z = Math.sin(a) * r; }
+  /* ---------- behaviour: she throws, the dog fetches, she takes it back and pets ---------- */
+  const D = { x: -.5, z: 1.1, yaw: 1.4, v: 0, ph: 0, st: 'petted', t: 0, bow: 0, sit: 1, dip: 0, hopT: 9, hopY: 0, look: 0, turn: 0, gal: 0, down: [1, 1, 1, 1], blink: 2, amp: 0 };
+  const H = { x: -.28, z: -.18, yaw: -1.74, v: 0, turn: 0, ph: 0, amp: 0, st: 'pet', t: 0, has: true, goal: null, aim: null, wantPet: false, rest: 0, crouch: 1, reach: 1, hold: 1, look: 0, nod: 0, down: [1, 1], blink: 1 };
+  const NEAR = 1.42, keys = new Set();
+  const go = s => { D.st = s; D.t = 0; }, act = s => { H.st = s; H.t = 0; };
+  const wrapA = a => Math.atan2(Math.sin(a), Math.cos(a)), bearing = (o, x, z) => wrapA(Math.atan2(o.z - z, x - o.x) - o.yaw);
+  const wake = () => { if (paused) { paused = false; ui(); } };
+  let hintT = 0;
+  const say = (t, sec = 3.5) => { $('hint').textContent = t; $('hint').className = ''; clearTimeout(hintT); hintT = setTimeout(() => $('hint').className = 'gone', sec * 1000); };
+  function toss(x, z) { // ask her to throw, to a spot if one is given
+    if (x === undefined) { const a = H.yaw + (Math.random() - .5) * 2.4, r = 3 + Math.random() * 1.8; x = H.x + Math.cos(a) * r; z = H.z - Math.sin(a) * r; if (Math.hypot(x, z) > 4.9) { const b = Math.random() * 6.3; x = Math.cos(b) * 3; z = Math.sin(b) * 3; } }
     const r = Math.hypot(x, z); if (r > 4.9) { x *= 4.9 / r; z *= 4.9 / r; }
-    if (B.held) B.held = false;
-    const t = .95; B.v.set((x - B.p.x) / t, 4.9 * t - B.p.y / t, (z - B.p.z) / t); B.air = true; go('chase'); if (paused) { paused = false; ui(); }
+    H.aim = V(x, 0, z); H.goal = null; H.wantPet = false; wake(); if (!H.has) say('She will throw as soon as she has the ball back');
   }
-  const wrapA = a => Math.atan2(Math.sin(a), Math.cos(a));
+  function pet() { H.wantPet = true; H.goal = null; wake(); if (!H.has) say('She will pet the dog when it comes back'); }
+  function walkTo(x, z) { const r = Math.hypot(x, z), m = 5.3; if (r > m) { x *= m / r; z *= m / r; } H.goal = V(x, 0, z); wake(); }
   function steer(tx, tz, max, dt) {
-    const dx = tx - D.x, dz = tz - D.z, dist = Math.hypot(dx, dz), diff = wrapA(Math.atan2(-dz, dx) - D.yaw), w = clamp(diff * 5, -4.2, 4.2);
+    const dist = Math.hypot(tx - D.x, tz - D.z), diff = bearing(D, tx, tz), w = clamp(diff * 5, -4.2, 4.2);
     D.turn = damp(D.turn, w, 8, dt); D.yaw += D.turn * dt; D.v = damp(D.v, max * clamp(Math.cos(diff), .12, 1) * clamp(dist * .9 + .1, 0, 1), 3.5, dt); return dist;
   }
+  const HP = V(0, 0, 0);
+  function thinkHer(dt) {
+    H.t += dt; H.rest += dt; let crouch = 0, reach = 0, vx = 0, vz = 0, face = null, max = 0;
+    const f = (keys.has('w') ? 1 : 0) - (keys.has('s') ? 1 : 0), rt = (keys.has('d') ? 1 : 0) - (keys.has('a') ? 1 : 0);
+    if (f || rt) { const fx = focus.x - cam.position.x, fz = focus.z - cam.position.z, l = Math.hypot(fx, fz); vx = (fx * f - fz * rt) / l; vz = (fz * f + fx * rt) / l; H.goal = null; max = 2.3; }
+    else if (H.goal) { vx = H.goal.x - H.x; vz = H.goal.z - H.z; const d = Math.hypot(vx, vz); if (d < .12) H.goal = null; else max = clamp(d * 1.6, .5, 2.3); }
+    if (max) { H.rest = 0; if (H.st === 'take' || H.st === 'pet') act('idle'); }
+    if (H.st === 'throw') {
+      max = 0; const off = bearing(H, H.aim.x, H.aim.z); face = off; if (H.t < 5 && Math.abs(off) > .15) H.t = 0; // turn first, then swing
+      if (H.t > .52 && H.has) { const t = .95; H.has = false; B.v.set((H.aim.x - B.p.x) / t, 4.9 * t - B.p.y / t, (H.aim.z - B.p.z) / t); B.air = true; go('chase'); }
+      if (H.t > 1.05) { H.aim = null; act('idle'); }
+    } else if (H.st === 'take') { crouch = .85; reach = 1; face = bearing(H, D.x, D.z); if (D.st !== 'offer' && !H.has) act('idle'); if (H.t > .85 && B.held) { B.held = false; H.has = true; } if (H.t > 1.15) { act('idle'); if (!H.aim) H.wantPet = true; go('face'); } }
+    else if (H.st === 'pet') { crouch = 1; reach = 1; face = bearing(H, D.x, D.z); if (H.t > 4.6 || H.aim) { act('idle'); if (D.st === 'petted') go('play'); } }
+    else if (!max) {
+      const o = D.st === 'chase' ? B.p : D; face = bearing(H, o.x, o.z); if (Math.abs(face) < .3) face = 0;
+      if (H.aim && H.has && Math.hypot(H.aim.x - H.x, H.aim.z - H.z) > .6) act('throw'); else if (H.aim && H.has) H.aim = null;
+    }
+    const want = max ? wrapA(Math.atan2(-vz, vx) - H.yaw) : face || 0;
+    H.turn = damp(H.turn, clamp(want * 6, -4.5, 4.5), 12, dt); H.yaw += H.turn * dt; H.v = damp(H.v, max * clamp(Math.cos(want), 0, 1), 7, dt);
+    H.x += Math.cos(H.yaw) * H.v * dt; H.z -= Math.sin(H.yaw) * H.v * dt; const r = Math.hypot(H.x, H.z); if (r > 5.4) { H.x *= 5.4 / r; H.z *= 5.4 / r; }
+    H.crouch = damp(H.crouch, crouch, 4.5, dt); H.reach = damp(H.reach, reach, 5, dt); H.hold = damp(H.hold, H.has && H.st !== 'pet' ? 1 : 0, 6, dt);
+  }
   function think(dt) {
-    D.t += dt; let bow = 0, sit = 0, dip = 0;
+    thinkHer(dt); D.t += dt; let bow = 0, sit = 0, dip = 0; const hd = Math.hypot(H.x - D.x, H.z - D.z), toH = bearing(D, H.x, H.z), still = H.v < .3 && !H.goal && !keys.size;
     if (D.st === 'chase') {
       const d = Math.hypot(B.p.x - D.x, B.p.z - D.z); steer(B.p.x, B.p.z, 5, dt);
       if (d < 1.5) D.v = Math.min(D.v, .5 + Math.max(d - .9, 0) * 4);
-      const ahead = Math.abs(wrapA(Math.atan2(D.z - B.p.z, B.p.x - D.x) - D.yaw));
       if (d < .55) D.v = damp(D.v, -1.2, 9, dt); // too close: back up
-      else if (d < 1.02 && !B.air && ahead < .16) go('grab');
-    } else if (D.st === 'grab') { D.v = damp(D.v, 0, 12, dt); D.turn = 0; dip = D.t < .5 ? 1 : 0; if (D.t > .42) B.held = true; if (D.t > .8) go('back'); }
-    else if (D.st === 'back') { if (steer(0, 0, 2.5, dt) < .55) go('face'); }
-    else if (D.st === 'face') { const a = wrapA(Math.PI / 2 * 0 + Math.atan2(-(cam.position.z - D.z), cam.position.x - D.x) + .55 - D.yaw); D.turn = clamp(a * 3, -2.4, 2.4); D.yaw += D.turn * dt; D.v = damp(D.v, Math.abs(a) > .15 ? .35 : 0, 6, dt); if (Math.abs(a) < .12 || D.t > 3) go('drop'); }
-    else if (D.st === 'drop') { D.v = damp(D.v, 0, 10, dt); D.turn = 0; dip = D.t < .55 ? 1 : 0; if (D.t > .45 && B.held) { B.held = false; B.v.set(Math.cos(D.yaw) * .5, 0, -Math.sin(D.yaw) * .5); B.air = true; } if (D.t > .9) go('play'); }
-    else { D.v = damp(D.v, 0, 10, dt); D.turn = 0; const t = D.t; bow = t < 2.4 ? 1 : 0; if (t > 2.6 && t - dt <= 2.6) D.hopT = 0; sit = t > 3.9 && t < 7.4 ? 1 : 0; if (t > 8.1) toss(); }
-    D.x += Math.cos(D.yaw) * D.v * dt; D.z -= Math.sin(D.yaw) * D.v * dt;
-    D.bow = damp(D.bow, bow, 6, dt); D.sit = damp(D.sit, sit, 5, dt); D.dip = damp(D.dip, dip, 11, dt);
-    // ball
-    if (!B.held) {
-      if (B.air) { B.v.y -= 9.8 * dt; B.p.addScaledVector(B.v, dt); ball.rotation.x += B.v.z * dt * 9; ball.rotation.z -= B.v.x * dt * 9;
-        if (B.p.y < .06) { B.p.y = .06; if (B.v.y < -1) { puff(B.p.x, B.p.z, 14, 1); stamp(B.p.x, B.p.z, 0, .06); } B.v.y *= -.32; B.v.x *= .45; B.v.z *= .45; if (Math.abs(B.v.y) < .35) { B.air = false; B.v.set(0, 0, 0); } } }
+      else if (d < 1.02 && !B.air && Math.abs(bearing(D, B.p.x, B.p.z)) < .16) go('grab');
+    } else if (D.st === 'grab') { D.v = damp(D.v, 0, 12, dt); D.turn = 0; dip = D.t < .5 ? 1 : 0; if (D.t > .42) B.held = true; if (D.t > .8) go('come'); }
+    else if (D.st === 'come') { // trot to a spot just in front of her
+      const k = NEAR / Math.max(hd, .01), d = steer(H.x + (D.x - H.x) * k, H.z + (D.z - H.z) * k, hd > 3 ? 3.4 : 2.5, dt); if (d < .22 || hd < NEAR) go('face');
+    } else if (D.st === 'face') {
+      D.turn = clamp(toH * 4, -2.8, 2.8); D.yaw += D.turn * dt; D.v = damp(D.v, hd < NEAR - .12 ? -.7 : hd > NEAR + .1 && Math.abs(toH) < .5 ? .7 : 0, 7, dt);
+      if (hd > 2.2) go('come'); else if (still && Math.abs(toH) < .12 && Math.abs(hd - NEAR) < .2) go(B.held ? 'offer' : H.wantPet ? 'petted' : 'play');
+    } else if (D.st === 'offer' || D.st === 'petted') {
+      D.v = damp(D.v, 0, 10, dt); D.turn = 0; sit = 1; if (hd > 1.9) go('come');
+      else if (D.t > .5 && H.st === 'idle' && still) { if (D.st === 'offer') { if (B.held) act('take'); } else if (H.wantPet) { H.wantPet = false; act('pet'); } else go('play'); }
+    } else { // play: bow, hop, sit, then ask for another throw
+      D.v = damp(D.v, 0, 10, dt); D.turn = clamp(Math.abs(toH) > .5 ? toH * 3 : 0, -2.4, 2.4); D.yaw += D.turn * dt; const t = D.t;
+      bow = t > .3 && t < 2.3 ? 1 : 0; if (t > 2.5 && t - dt <= 2.5) D.hopT = 0; sit = t > 3.8 ? 1 : 0;
+      if (hd > 2.7) go('come'); else if (H.wantPet && still) go('face'); else if (t > 5.2 && H.rest > 5 && H.st === 'idle' && H.has && !H.aim) toss();
     }
+    D.x += Math.cos(D.yaw) * D.v * dt; D.z -= Math.sin(D.yaw) * D.v * dt;
+    { const dx = D.x - H.x, dz = D.z - H.z, d = Math.hypot(dx, dz) || .01; if (d < .95) { const k = (.95 - d) * Math.min(1, dt * 9) / d, s = D.st === 'chase' ? 1.2 : 0; D.x += (dx - dz * s) * k; D.z += (dz + dx * s) * k; } } // never walk through her
+    D.bow = damp(D.bow, bow, 6, dt); D.sit = damp(D.sit, sit, 5, dt); D.dip = damp(D.dip, dip, 11, dt);
+    if (B.air) { B.v.y -= 9.8 * dt; B.p.addScaledVector(B.v, dt); ball.rotation.x += B.v.z * dt * 9; ball.rotation.z -= B.v.x * dt * 9;
+      if (B.p.y < .06) { B.p.y = .06; if (B.v.y < -1) { puff(B.p.x, B.p.z, 14, 1); stamp(B.p.x, B.p.z, 0, .06); } B.v.y *= -.32; B.v.x *= .45; B.v.z *= .45; if (Math.abs(B.v.y) < .35) { B.air = false; B.v.set(0, 0, 0); } } }
+  }
+
+  // Three-joint limb solver in her own space: bends a -> b -> c so that c reaches the target.
+  const inv = new T.Matrix4(), mA = new T.Matrix4(), qP = new T.Quaternion(), q1 = new T.Quaternion(), q2 = new T.Quaternion(), qE = new T.Quaternion(), vS = V(0, 0, 0), vT = V(0, 0, 0), vD = V(0, 0, 0), vK = V(0, 0, 0), vX = V(0, 0, 0), ONE = V(1, 1, 1);
+  function limb3(n, target, pole, end) {
+    const a = bone[n + 0], b = bone[n + 1], c = bone[n + 2], r1 = b.position, r2 = c.position, L1 = r1.length(), L2 = r2.length();
+    mA.multiplyMatrices(inv, a.parent.matrixWorld); mA.decompose(vX, qP, vK); vS.copy(a.position).applyMatrix4(mA);
+    vD.copy(target).sub(vS); const d = clamp(vD.length(), .12, (L1 + L2) * .998); vD.normalize();
+    const x = (L1 * L1 - L2 * L2 + d * d) / (2 * d), h = Math.sqrt(Math.max(L1 * L1 - x * x, 0));
+    vK.copy(pole).addScaledVector(vD, -pole.dot(vD)).normalize().multiplyScalar(h).addScaledVector(vD, x); // elbow or knee, from the shoulder or hip
+    q1.setFromUnitVectors(vX.copy(r1).normalize(), vT.copy(vK).normalize()); q2.setFromUnitVectors(vX.copy(r2).normalize(), vT.copy(vD).multiplyScalar(d).sub(vK).normalize());
+    a.quaternion.copy(qP).invert().multiply(q1); b.quaternion.copy(q1).invert().multiply(q2); if (end) c.quaternion.copy(q2).invert().multiply(end); else c.quaternion.identity();
+  }
+  const AXZ = V(0, 0, 1), tgt = V(0, 0, 0), pol = V(0, 0, 0), wp = V(0, 0, 0), hand = V(.036, .785, .2);
+  function poseHer(dt, t) {
+    const sp = H.v / TALL, freq = .75 + sp * .28, c = H.crouch, W2 = Math.PI * 2; H.ph = (H.ph + (sp > .03 || Math.abs(H.turn) > .5 ? freq * dt : 0)) % 1;
+    const amp = H.amp = damp(H.amp, clamp(sp / .4 + Math.abs(H.turn) * .12), 9, dt), cy = H.ph * W2, b = n => bone['p_' + n];
+    const u = H.st === 'throw' ? H.t : 0, wind = ss(0, .34, u) * ss(.62, .4, u), fol = ss(.4, .58, u) * ss(1.05, .7, u), breath = Math.sin(t * 1.9);
+    b('hips').position.set(-.1 * c + .03 * fol, .915 - .34 * c + amp * .013 * Math.cos(cy * 2) - .006 * amp - .02 * fol, amp * .012 * Math.sin(cy));
+    b('hips').rotation.set(amp * .03 * Math.sin(cy), amp * .1 * Math.cos(cy) - wind * .25 + fol * .2, -.2 * c - .03 * amp);
+    b('spine').rotation.set(0, -amp * .08 * Math.cos(cy) - wind * .2 + fol * .22, -.24 * c + .1 * wind - .16 * fol); b('chest').rotation.set(0, -amp * .1 * Math.cos(cy) - wind * .3 + fol * .25, -.2 * c + breath * .008 + .12 * wind - .12 * fol);
+    const lean = .64 * c + .3 * fol - .2 * wind, o = D.st === 'chase' && !H.goal ? B.p : D, lk = H.v > .5 ? H.turn * .1 : clamp(bearing(H, o.x, o.z), -.9, .9), low = H.v > .5 ? 0 : clamp(1.5 / Math.max(Math.hypot(o.x - H.x, o.z - H.z), 1), .2, 1) * .42;
+    H.look = damp(H.look, lk, 5, dt); H.nod = damp(H.nod, low, 4, dt);
+    b('neck').rotation.set(0, H.look * .4, lean * .35 - H.nod * .3); b('head').rotation.set(.1 * c * Math.sin(t * 1.3), H.look * .55, lean * .35 - H.nod * .55 + .02 * breath);
+    b('hair').rotation.set(-H.turn * .03 + .025 * Math.sin(t * 1.7) * (1 + U.wind.value), 0, -.12 * c - amp * .05 * Math.sin(cy * 2) + H.nod * .3);
+    herG.position.set(H.x, 0, H.z); herG.rotation.y = H.yaw; herG.updateMatrixWorld(true); inv.copy(herG.matrixWorld).invert();
+    for (const s of [1, -1]) {
+      const R = s > 0, i = R ? 0 : 1, k = (H.ph + (R ? 0 : .5)) % 1, duty = .6, S = sp * duty / freq, st = k < duty; let x, y = 0, pitch;
+      if (st) { const q = k / duty; x = mix(.5, -.5, q) * S; pitch = (.22 * ss(.2, 0, q) - .55 * ss(.7, 1, q)) * amp; } else { const q = (k - duty) / (1 - duty), e = q * q * (3 - 2 * q); x = mix(-.5, .5, e) * S; y = Math.sin(q * Math.PI) * .085 * amp; pitch = mix(-.55, .22, e) * amp; }
+      if (st && !H.down[i] && amp > .3) { const cc = Math.cos(H.yaw), sn = Math.sin(H.yaw), fx = (x + .05) * TALL, fz = s * .09 * TALL; for (const q of [.1, -.02, -.12]) stamp(H.x + cc * (fx + q) + sn * fz, H.z - sn * (fx + q) + cc * fz, H.yaw, .062); }
+      H.down[i] = st; pitch -= R ? c * .75 : 0; x += (R ? -.17 : .17) * c + (R ? -.06 : .1) * (wind + fol); if (R) pitch -= .4 * fol;
+      tgt.set(-.012 + x, .085 + y + Math.max(-pitch, 0) * .1, s * .09); limb3('p_leg' + (R ? 'R' : 'L'), tgt, pol.set(1, 0, s * .12), qE.setFromAxisAngle(AXZ, pitch));
+      // arms
+      const n = 'p_arm' + (R ? 'R' : 'L'), sw = (R ? -1 : 1) * Math.cos(cy) * amp * .17 * (R ? 1 - .6 * H.hold : 1);
+      tgt.set(.02 + sw, .885 + Math.abs(sw) * .25 + breath * .003, s * .235); if (R) tgt.lerp(wp.set(.2 + sw * .5, 1.03, .2), H.hold);
+      tgt.lerp(wp.set(.2, .67, s * .13), c * (1 - (R ? H.hold : 0) * .6)); pol.set(-1, -.1, s * .35);
+      if (R) { tgt.lerp(wp.set(-.2, 1.62, .33), wind); tgt.lerp(wp.set(.4, 1.5 - .75 * ss(.55, .8, u), .1), fol); pol.lerp(wp.set(-.2, -.3, 1), Math.max(wind, fol)); }
+      else tgt.lerp(wp.set(.36, 1.3, -.2), wind);
+      if (H.reach > .01 && (H.st !== 'take' || R)) { // reach for the ball, or stroke the dog's cheek and ear
+        if (H.st === 'take') wp.copy(B.p).add(vX.set(0, .05, 0)); else { const a = t * 3.4 + (R ? 0 : 1.9); wp.set(.51 + .04 * Math.cos(a), 1.17 + .055 * Math.sin(a), -s * .172).sub(rest.head); bone.head.localToWorld(wp); }
+        wp.applyMatrix4(inv); const sh = R ? .15 : -.15; vX.set(wp.x - .14, wp.y - 1.0, wp.z - sh).normalize(); wp.addScaledVector(vX, -.085); tgt.lerp(wp, H.reach); pol.set(-.2, -.7, s * .8);
+      }
+      limb3(n, tgt, pol);
+    }
+    H.blink -= dt; if (H.blink < 0) H.blink = 2 + Math.random() * 3; face.uOpen.value = H.blink < .13 ? 0 : 1 - .3 * (H.st === 'pet' ? c : 0);
+    herG.updateMatrixWorld(true);
+    const sp8 = U.spots.value; ['FL2', 'FR2', 'HL2', 'HR2', 'p_legR2', 'p_legL2'].forEach((q, i) => { bone[q].getWorldPosition(wp); const her = i > 3; if (her) { wp.x += Math.cos(H.yaw) * .07; wp.z -= Math.sin(H.yaw) * .07; } sp8[i].set(wp.x, wp.z, her ? .19 : .1, .62 * ss(her ? .5 : .45, .16, wp.y)); });
+    sp8[6].set(D.x, D.z, .55, .3 + .25 * D.sit); sp8[7].set(H.x, H.z, .42, .22 + .2 * c);
+    if (H.has) { bone.p_armR2.localToWorld(B.p.copy(hand).sub(rest.p_armR2)); }
+    ball.position.copy(B.p);
   }
 
   function pose(dt, t) {
@@ -595,59 +789,96 @@ float z=max(-m.z,.1);gl_PointSize=min((.016+.022*k)*(1.+min(abs(windX),4.)*.22)*
       bone[l.nm + 0].rotation.z = A1 - par; bone[l.nm + 1].rotation.z = A2 - A1; bone[l.nm + 2].rotation.z = meta - A2;
     });
     // head, ears, tail, hat
-    const bx = B.p.x - D.x, bz = B.p.z - D.z, bd = Math.hypot(bx, bz), toCam = wrapA(Math.atan2(-(cam.position.z - D.z), cam.position.x - D.x) - D.yaw), toBall = wrapA(Math.atan2(-bz, bx) - D.yaw), want = D.st === 'chase' ? toBall : D.st === 'play' && Math.abs(toCam) < 1.7 ? toCam : D.turn * .15;
-    D.look = damp(D.look, clamp(want, -.95, .95) * (1 - D.dip), 5, dt); const tilt = D.sit * .32 * Math.sin(t * 1.4), body = P + CP;
+    const bx = B.p.x - D.x, bz = B.p.z - D.z, bd = Math.hypot(bx, bz), toHer = bearing(D, H.x, H.z), toBall = wrapA(Math.atan2(-bz, bx) - D.yaw), want = D.st === 'chase' ? toBall : D.v < .6 && Math.abs(toHer) < 1.7 ? toHer : D.turn * .15;
+    D.look = damp(D.look, clamp(want, -.95, .95) * (1 - D.dip), 5, dt); const happy = D.st === 'petted' && H.st === 'pet' ? 1 : 0, up = D.v < .6 && D.st !== 'grab' && D.st !== 'chase' ? .16 : 0, tilt = D.sit * mix(.26, .1, happy) * Math.sin(t * 1.4), body = P + CP;
     bone.neck.rotation.set(0, D.look * .4, -body * .6 - .6 * D.dip - .22 * g * amp + .06 * Math.sin(cyc * 2) * amp * (1 - g) + .1 * D.bow);
-    bone.head.rotation.set(tilt, D.look * .6, -body * .4 - .45 * D.dip + .16 * g * amp - .08 * D.sit);
+    bone.head.rotation.set(tilt, D.look * .6, -body * .4 - .45 * D.dip + .16 * g * amp - .08 * D.sit + up);
     const pant = B.held ? -.05 : (breath - .5) * .11; bone.jaw.rotation.z = pant; tongue.visible = !B.held; tongue.rotation.z = -.05 + pant * .6;
     const flop = g * amp * .5 * Math.sin(cyc + 1) + amp * (1 - g) * .16 * Math.sin(cyc * 2) + D.hopY * 1.6 + .05 * Math.sin(t * 2);
     bone.earL.rotation.set(-Math.max(flop, -.06) - .04, 0, -flop * .5 - tilt * .2); bone.earR.rotation.set(Math.max(flop, -.06) + .04, 0, -flop * .5 + tilt * .2);
-    const wag = mix(.55, .16, g) * (1 - .3 * D.sit), wf = 13; bone.tail1.rotation.set(0, Math.sin(t * wf) * wag, -.42 * (1 - g) * (1 - D.sit) - P * .7 - .35 * D.bow + .2 * g); bone.tail2.rotation.set(0, Math.sin(t * wf - .8) * wag * .8, -.16 * (1 - D.sit)); bone.tail3.rotation.set(0, Math.sin(t * wf - 1.6) * wag * .8, -.12);
+    const wag = (1 + .5 * happy) * mix(.55, .16, g) * (1 - .3 * D.sit), wf = 13; bone.tail1.rotation.set(0, Math.sin(t * wf) * wag, -.42 * (1 - g) * (1 - D.sit) - P * .7 - .35 * D.bow + .2 * g); bone.tail2.rotation.set(0, Math.sin(t * wf - .8) * wag * .8, -.16 * (1 - D.sit)); bone.tail3.rotation.set(0, Math.sin(t * wf - 1.6) * wag * .8, -.12);
     bone.hat.rotation.set(-tilt * .5 + Math.sin(t * 3.1) * .05, D.look * -.15, flop * .5 + .04 * Math.sin(t * 2.3)); bell.rotation.set(Math.sin(t * 7) * .1 * (1 + amp * 2), 0, Math.sin(cyc * 2) * .25 * amp - body);
-    D.blink -= dt; if (D.blink < 0) D.blink = 1.8 + Math.random() * 3; const bl = D.blink < .14 ? 1 : 0; lids.forEach(l => l.rotation.x = mix(-.45, 1.15, bl));
+    D.blink -= dt; if (D.blink < 0) D.blink = 1.8 + Math.random() * 3; const bl = D.blink < .14 ? 1 : happy * .55; lids.forEach(l => l.rotation.x = mix(-.45, 1.15, bl));
     dogG.position.set(D.x, 0, D.z); dogG.rotation.set(0, D.yaw, 0); dogG.rotateX(clamp(-D.turn * sp * .016, -.2, .2)); dogG.updateMatrixWorld(true);
     if (B.held) bone.head.localToWorld(B.p.set(.875, 1.083, 0).sub(rest.head));
-    ball.position.copy(B.p);
+  }
+
+  /* ---------- reflections: the sky itself, captured for shiny materials ---------- */
+  const pm = new T.PMREMGenerator(R), envScene = new T.Scene(), shiny = []; let envRT = null, envAge = 9, envKey = '';
+  scene.traverse(o => { const m = o.material; if (m && m.isMeshStandardMaterial && (m.metalness > .3 || m.roughness < .3) && !shiny.includes(m)) shiny.push(m); });
+  function reflect(dt) {
+    envAge += dt; const key = [E.night, E.cloud].map(v => v.toFixed(2)).join(); if (key === envKey || envAge < .4) return; envKey = key; envAge = 0;
+    const at = sky.position.clone(); sky.position.set(0, 0, 0); envScene.add(sky); const n = pm.fromScene(envScene, 0, .1, 400); scene.add(sky); sky.position.copy(at);
+    for (const m of shiny) { if (!m.envMap) m.needsUpdate = true; m.envMap = n.texture; m.envMapIntensity = m.metalness > .3 ? .9 : .35; } if (envRT) envRT.dispose(); envRT = n;
+  }
+
+  /* ---------- lens: glow, colour grade, vignette ---------- */
+  const HF = { type: T.HalfFloatType, depthBuffer: false }, main = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, samples: 4 }), mips = Array.from({ length: 6 }, () => new T.WebGLRenderTarget(4, 4, HF));
+  const quadCam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), VQ = 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', quad = new T.Mesh(new T.PlaneGeometry(2, 2)); quad.frustumCulled = false; const quadS = new T.Scene(); quadS.add(quad);
+  const pass = (f, u, extra) => new T.ShaderMaterial({ vertexShader: VQ, fragmentShader: f, uniforms: u, depthTest: false, depthWrite: false, ...extra });
+  const downU = { t: { value: null }, px: { value: new T.Vector2() } }, upU = { t: { value: null }, px: { value: new T.Vector2() } };
+  const down = pass('varying vec2 u;uniform sampler2D t;uniform vec2 px;void main(){vec3 c=vec3(0.);for(int i=0;i<4;i++){vec2 o=vec2(i<2?-1.:1.,(i==0||i==2)?-1.:1.);c+=min(texture2D(t,u+o*px).rgb,vec3(14.))*.2;}c+=min(texture2D(t,u).rgb,vec3(14.))*.2;gl_FragColor=vec4(c,1.);}', downU);
+  const upM = pass('varying vec2 u;uniform sampler2D t;uniform vec2 px;void main(){vec3 c=texture2D(t,u).rgb*.25;for(int i=0;i<4;i++){vec2 d=vec2(i<2?-1.:1.,(i==0||i==2)?-1.:1.);c+=texture2D(t,u+d*px).rgb*.0625+texture2D(t,u+(i<2?vec2(d.y,0.):vec2(0.,d.y))*px).rgb*.125;}gl_FragColor=vec4(c*.75,1.);}', upU, { blending: T.AdditiveBlending, transparent: true });
+  const endU = { t: { value: main.texture }, b: { value: mips[0].texture }, glow: { value: .1 }, night: U.night, time: U.time, asp: { value: 1 } };
+  const end = pass(`varying vec2 u;uniform sampler2D t,b;uniform float glow,night,time,asp;
+void main(){vec3 c=mix(texture2D(t,u).rgb,texture2D(b,u).rgb*.3,glow);
+vec2 q=(u-.5)*vec2(min(asp,1.4),1.);c*=1.-.42*smoothstep(.25,.95,length(q));
+gl_FragColor=vec4(c,1.);
+#include <tonemapping_fragment>
+#include <encodings_fragment>
+vec3 g=gl_FragColor.rgb;float l=dot(g,vec3(.3,.59,.11));g=mix(vec3(l),g,1.13);
+g=mix(g,g*g*(3.-2.*g),.24);g+=mix(vec3(-.012,-.002,.02),vec3(.016,.006,-.014),smoothstep(.1,.85,l))*(1.-night*.6);
+g+=(fract(sin(dot(u+fract(time),vec2(12.9898,78.233)))*43758.5453)-.5)*.014;gl_FragColor=vec4(g,1.);}`, endU, { toneMapped: true });
+  const blit = (m, to) => { quad.material = m; R.setRenderTarget(to); R.render(quadS, quadCam); };
+  function draw3D() {
+    const auto = R.autoClear; R.setRenderTarget(main); R.render(scene, cam);
+    let src = main; for (const m of mips) { downU.t.value = src.texture; downU.px.value.set(1 / src.width, 1 / src.height); blit(down, m); src = m; }
+    R.autoClear = false; for (let i = mips.length - 1; i > 0; i--) { upU.t.value = mips[i].texture; upU.px.value.set(1 / mips[i].width, 1 / mips[i].height); blit(upM, mips[i - 1]); } R.autoClear = auto;
+    endU.glow.value = mix(.1, .2, E.night) + E.fog; blit(end, null);
   }
 
   /* ---------- main loop ---------- */
   let last = 0, fade = 0, slow = 0, ratio = Math.min(devicePixelRatio || 1, small ? 1.75 : 2);
-  function size() { R.setPixelRatio(ratio); R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < .8 ? 50 : 38; cam.updateProjectionMatrix(); const px = innerHeight * ratio / (2 * Math.tan(cam.fov * Math.PI / 360)); for (const o of [flakes, puffs]) o.material.uniforms.px.value = px; }
+  function size() { R.setPixelRatio(ratio); R.setSize(innerWidth, innerHeight, false); { let w = canvas.width, h = canvas.height; main.setSize(w, h); for (const m of mips) { w = Math.max(2, w >> 1); h = Math.max(2, h >> 1); m.setSize(w, h); } endU.asp.value = innerWidth / innerHeight; } cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < .8 ? 50 : 38; cam.updateProjectionMatrix(); const px = innerHeight * ratio / (2 * Math.tan(cam.fov * Math.PI / 360)); for (const o of [flakes, puffs]) o.material.uniforms.px.value = px; }
   addEventListener('resize', size); size();
   const flow = { snow: 0, rain: 0 };
   function step(dt, draw = true) {
     const k = paused ? 0 : dt;
-    U.time.value += k; if (k) think(k); pose(k, U.time.value);
+    U.time.value += k; if (k) think(k); pose(k, U.time.value); poseHer(k, U.time.value);
     for (const f of ['snow', 'rain', 'cloud', 'light', 'fog', 'wind']) E[f] = damp(E[f], W[weather][f], 1.8, dt);
     E.night = clamp(E.night + Math.sign((night ? 1 : 0) - E.night) * Math.min(dt / 2.4, Math.abs((night ? 1 : 0) - E.night)));
-    for (let i = 0; i < NP; i++) if (puffA[i] > 0) { puffA[i] -= k * 1.6; puffV[i].y -= 4 * k; for (let a = 0; a < 3; a++) puffP[i * 3 + a] += puffV[i].getComponent(a) * k; }
-    puffG.attributes.position.needsUpdate = puffG.attributes.s.needsUpdate = true;
+    for (let i = 0; i < NP; i++) if (puffA[i] > 0) { puffA[i] -= k * (puffK[i] ? .45 : 1.6); puffV[i].y += (puffK[i] ? .15 : -4) * k; if (puffK[i]) puffV[i].multiplyScalar(1 - k * 1.8); for (let a = 0; a < 3; a++) puffP[i * 3 + a] += puffV[i].getComponent(a) * k; }
+    puffG.attributes.position.needsUpdate = puffG.attributes.s.needsUpdate = puffG.attributes.k.needsUpdate = true; if (k) breathe(k);
     fade += k * (.25 + E.snow * 1.2); if (fade > 1.2) { fade = 0; pg.fillStyle = 'rgba(0,0,0,.03)'; pg.fillRect(0, 0, pc.width, pc.height); prints.needsUpdate = true; }
     if (C0.spin && !paused) C0.az1 += dt * .1;
     C0.az = damp(C0.az, C0.az1, 9, dt); C0.el = damp(C0.el, C0.el1, 9, dt); C0.dist = damp(C0.dist, C0.dist1, 8, dt);
-    const near = ss(16, 4, C0.dist); focus.set(damp(focus.x, D.x * near, 3.2, dt), damp(focus.y, mix(1, .7, ss(1.3, 3.2, C0.dist)) + D.hopY * .3 - .1 * D.bow, 3, dt), damp(focus.z, D.z * near, 3.2, dt));
-    const c = Math.cos(C0.el), lift = innerWidth < 700 ? .02 : -.01; cam.position.set(focus.x + Math.sin(C0.az + .6) * c * C0.dist, Math.max(focus.y + Math.sin(C0.el) * C0.dist, .22), focus.z + Math.cos(C0.az + .6) * c * C0.dist);
-    cam.lookAt(focus.x, focus.y - C0.dist * lift, focus.z);
+    const near = ss(16, 4, C0.dist); const w = view === 1 ? 0 : view === 2 ? 1 : .5, fy = [mix(1, 1.15, near), mix(1, .7, ss(1.3, 3.2, C0.dist)) + D.hopY * .3 - .1 * D.bow, mix(2.52, 1.4, ss(1.6, 5, C0.dist)) - H.crouch * mix(.95, .4, ss(1.6, 5, C0.dist))][view];
+    focus.set(damp(focus.x, mix(D.x, H.x, w) * near, 3.2, dt), damp(focus.y, fy, 3, dt), damp(focus.z, mix(D.z, H.z, w) * near, 3.2, dt));
+    if (!view) C0.fit = damp(C0.fit || 1, clamp(Math.hypot(D.x - H.x, D.z - H.z) / 4, 1, 1.5), 1.5, dt); else C0.fit = damp(C0.fit || 1, 1, 3, dt); // step back when they are apart
+    const dd = C0.dist * C0.fit * (cam.aspect < .8 && !view ? 1.35 : 1), c = Math.cos(C0.el), lift = innerWidth < 700 ? .02 : -.01; cam.position.set(focus.x + Math.sin(C0.az + .6) * c * dd, Math.max(focus.y + Math.sin(C0.el) * dd, .22), focus.z + Math.cos(C0.az + .6) * c * dd);
+    cam.lookAt(focus.x, focus.y - dd * lift, focus.z);
     U.cam.value.copy(cam.position); U.focus.value.copy(focus); sky.position.copy(cam.position);
     for (const o of [flakes, rain]) { const u = o.material.uniforms; u.windX.value = flow[o === flakes ? 'snow' : 'rain']; cam.getWorldDirection(u.mid.value).multiplyScalar(5.5).add(cam.position); }
-    applySky(); if (draw) R.render(scene, cam);
+    applySky(); if (draw) { reflect(dt); draw3D(); }
   }
   function setWeather(w) { weather = w; flow.snow = W[w].wind > 1 ? 4.5 : .35; flow.rain = 1.6; ui(); }
   $('weather').innerHTML = Object.entries(W).map(([k, w]) => `<button data-w="${k}">${ic(w.i)}${w.n}</button>`).join('');
   $('weather').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setWeather(b.dataset.w); });
   $('night').onclick = () => { night = !night; ui(); };
-  $('throw').onclick = () => toss();
+  $('throw').onclick = () => toss(); $('pet').onclick = pet;
+  $('tapwalk').onclick = () => { tapThrow = false; ui(); }; $('tapthrow').onclick = () => { tapThrow = true; ui(); };
+  $('look').onclick = () => { view = (view + 1) % 3; ui(); };
   $('spin').onclick = () => { C0.spin = !C0.spin; ui(); };
   $('pause').onclick = () => { paused = !paused; ui(); };
   $('zin').onclick = () => zoom(.8); $('zout').onclick = () => zoom(1.25);
   setWeather('sunsnow');
-  window.snowDay = { D, B, C0, E, step, toss, setWeather, hold: false }; // handy in the console
+  window.snowDay = { D, H, B, pet, walkTo, keys, setView: v => { view = v; ui(); }, C0, E, step, toss, setWeather, hold: false }; // handy in the console
   function frame(now) {
     requestAnimationFrame(frame); if (window.snowDay.hold) return;
     const raw = (now - last) / 1000; last = now; step(clamp(raw, .001, .05));
     if (raw > .034 && raw < .3) { if (++slow > 50 && ratio > 1) { ratio = Math.max(1, ratio * .8); slow = 0; size(); } } else slow = Math.max(0, slow - 1);
   }
-  step(.016); $('msg').className = 'gone'; setTimeout(() => $('hint').className = 'gone', 9000);
+  step(.016); $('msg').className = 'gone'; say('Tap the snow and she walks there. Tap the dog to pet it. Drag to rotate, scroll or pinch to zoom.', 11);
   requestAnimationFrame(t => { last = t; frame(t); });
 }
 // let the loading line paint before the mesh is built
