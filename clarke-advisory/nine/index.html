@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nine squares website</title>
+<meta name="claude:search" content="A concept website for people.md, AI kits for HR teams, built around a moving three by three box of letters and people. The box flips through nine letter HR words, gathers scattered files, sorts tasks, sorts work into a nine box grid, fills up as you build a kit, turns into lessons and becomes a sliding puzzle. A panel switches between six colour schemes and four kinds of movement. Also: nine box site, split flap landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#home" aria-label="people.md, home"><span class="mk" id="mk" aria-hidden="true"></span><b>people.md</b></a>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#where">Where to start</a><a href="#kit">Shop</a><a href="#learn">Learn</a><a href="#ask">Questions</a></nav>
+  <a class="btn" href="#kit">Build your kit</a>
+</header>
+<main>
+
+<section class="hero" id="home">
+  <div class="say">
+    <h1>Teach AI how your People team works</h1>
+    <p class="big">Kits for HR teams. Find what’s worth handing to AI, build it yourselves, then keep it in check.</p>
+    <p class="row"><a class="btn" href="#kit">Build your kit</a><a class="btn line" href="#where">Find where to start</a></p>
+    <div class="now"><p>HR is full of nine letter words.</p><p id="cap"><b>people.md</b> <span>One plain file that holds how you do it all.</span></p>
+    <p class="row"><button type="button" class="btn line" id="pause">Pause</button><button type="button" class="btn line" id="next">Next word</button><input id="own" maxlength="9" placeholder="Or type your name" aria-label="Type your name, up to nine letters" autocomplete="off" spellcheck="false"></p></div>
+  </div>
+  <div class="box pic" id="hero" aria-hidden="true"></div>
+</section>
+
+<section class="mess" id="mess">
+  <div class="stick">
+    <div class="say"><h2>Your rules live in nine different places</h2>
+      <p class="big">Old emails. Someone’s head. A file called Final v7. AI can’t follow what it can’t find.</p>
+      <p class="big">people.md pulls it all into one plain text file. AI reads it before it does anything, so drafts sound like you.</p></div>
+    <div class="stage" id="stage" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="w">
+    <h2>One box, three jobs</h2>
+    <div class="cols">
+      <div class="hold"><div class="box" id="job" role="img" aria-label="A three by three box that changes with each step"></div><p class="note" id="key">Sample team, hours a week</p></div>
+      <div class="steps">
+        <article data-s="scan"><h3>First, it sorts</h3><p class="big">The Scanner asks each person about their week. The jobs that eat the most time slide to the top.</p><p><b>Scanner, £750.</b> Run it again whenever work changes.</p><button type="button" class="btn line">Sort it again</button></article>
+        <article data-s="build"><h3>Then it fills up</h3><p class="big">The Builder takes one job and asks about it, a question at a time. Each answer fills a square until it’s ready to use.</p><p><b>Builder, £450.</b> If you can explain a job to a new starter, you can do this.</p><button type="button" class="btn line">Fill it again</button></article>
+        <article data-s="track"><h3>Then it keeps watch</h3><p class="big">The Tracker shows every automation you have. When one is due a check, its square lights up.</p><p><b>Tracker, £350.</b> Who owns it, what it covers and when it was last looked at.</p><button type="button" class="btn line">Check them again</button></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="where" id="where">
+  <div class="w">
+    <div class="head"><h2>A nine box for tasks, not people</h2><p class="big">You know the nine box from talent reviews. This one sorts work, so you know what to hand over first. Pick a square, or drop in a job of your own.</p></div>
+    <div class="cols">
+      <div class="axis"><p class="y"><span>Less time</span><span>More time</span></p><div class="grid9" id="grid"></div><p class="x"><span>Same every time</span><span>Needs a read</span><span>Needs judgement</span></p></div>
+      <div class="side"><div id="cell" aria-live="polite"></div>
+        <form id="drop"><h3>Where does yours go?</h3>
+          <label for="job-n">The job</label><input id="job-n" maxlength="48" placeholder="Chasing right to work checks" autocomplete="off">
+          <div class="two"><div><label for="job-t">Time it takes</label><select id="job-t"><option value="0">Hours every week</option><option value="1">An hour or so</option><option value="2">Not much</option></select></div>
+          <div><label for="job-k">What it needs</label><select id="job-k"><option value="0">Same every time</option><option value="1">A read through</option><option value="2">Judgement</option></select></div></div>
+          <button class="btn">Drop it in</button></form></div>
+    </div>
+  </div>
+</section>
+
+<section class="kit" id="kit">
+  <div class="w">
+    <div class="head"><h2>Fill the box</h2><p class="big">Each tool colours in a row. Take all three and the box is complete, and you save £300.</p></div>
+    <div class="cols">
+      <div class="box" id="kitbox" aria-hidden="true"></div>
+      <div><div id="tools"></div>
+        <div class="total" aria-live="polite"><p id="sum"></p><button type="button" class="btn" id="all"></button></div>
+        <p class="note">Once, per team, plus VAT. This is a mock-up, so you can’t pay here yet.</p></div>
+    </div>
+    <ul class="more"><li><h3>Learning hub</h3><p>Every lesson for your whole team, and who’s done what. 12 month minimum.</p><b>£500 a month</b></li><li><h3>Project scope</h3><p>A written plan for a bigger job, a cost range and a plain yes or no.</p><b>£950</b></li><li><h3>HR Assistant Test Pack</h3><p>150 realistic employee questions, good answers and a scoring sheet.</p><b>£2,500, then £1,200 a year</b></li></ul>
+  </div>
+</section>
+
+<section class="learn" id="learn">
+  <div class="lessons" id="lessons"></div>
+  <div class="say"><h2>Small lessons that fit between meetings</h2>
+    <p class="big">90 seconds to three minutes each. Turn a square to see what you’ll have made by the end.</p>
+    <p class="price"><b>£19.99</b> a month, including VAT</p>
+    <p>Membership is for HR people learning on their own. You get every lesson, a new ready to install skill each month and a short note on what changed in AI. The first two weeks are free.</p>
+    <p class="row"><button type="button" class="btn" id="turn">Turn them all</button></p></div>
+</section>
+
+<section class="play" id="play">
+  <div class="w cols">
+    <div class="say"><h2>One for your coffee break</h2><p class="big">Slide the squares to spell people.md. The dot is the gap, and it drops in when you’re done.</p>
+      <p class="row"><button type="button" class="btn" id="mix">Mix it up</button><button type="button" class="btn line" id="solve">Solve it for me</button></p><p id="moves" aria-live="polite"></p></div>
+    <div class="puz" id="puz"></div>
+  </div>
+</section>
+
+<section class="ask" id="ask">
+  <div class="w cols"><h2>Before you buy</h2><div>
+    <details open><summary>What do we need?</summary><p>Claude, on a plan that lets you add skills. The set-up page shows which settings to switch on.</p></details>
+    <details><summary>Do we need someone technical?</summary><p>No. If you can explain a job to a new starter, you can build an automation for it.</p></details>
+    <details><summary>Do you see our data?</summary><p>No. The kit runs inside your own Claude account, so your files and answers stay there.</p></details>
+    <details><summary>Should we automate everything?</summary><p>No. Dismissals, health, grievances and pay decisions stay with people. The Builder asks where your line is and writes it into every automation.</p></details>
+    <details><summary>What if we get stuck?</summary><p>Every step has a worked example and a help page. If that doesn’t sort it, email us.</p></details>
+  </div></div>
+</section>
+</main>
+
+<footer>
+  <div class="thanks" id="thanks" role="img" aria-label="Thank you"></div>
+  <div class="w foot"><p><b>people.md</b></p><nav aria-label="Footer"><a href="#how">How it works</a><a href="#where">Where to start</a><a href="#kit">Shop</a><a href="#learn">Learn</a><a href="#ask">Questions</a></nav><p>people.md is a trading name of Clarke Advisory Ltd, registered in England and Wales. Website mock-up, December 2026.</p></div>
+</footer>
+
+<div class="tray" id="tray"><button type="button" id="open" aria-expanded="false" aria-controls="panel"><span class="mk" aria-hidden="true"></span><span>Colour<span class="wide"> and movement</span></span></button>
+  <div id="panel" hidden><p>Colours</p><div id="schemes" role="group" aria-label="Colours"></div><p>How the box moves</p><div id="movesets" role="group" aria-label="How the box moves"></div><button type="button" class="btn" id="spin">Next colours</button></div></div>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+<script src="letters.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
